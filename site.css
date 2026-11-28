@@ -467,10 +467,10 @@ dialog .btn{width:100%}
   .pkm{display:grid;gap:14px;list-style:none;margin:0;padding:0}
   /* Стикер первой плитки заходит вверх, под него место от заголовка */
   #perks h2{margin-bottom:42px}
-  .pkm-i{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;height:146px;padding:16px 18px 16px 20px;border-radius:28px;background:var(--berry)}
+  .pkm-i{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;height:146px;padding:14px 18px 14px 20px;border-radius:28px;background:var(--berry)}
   .pkm-i.is-lime{background:var(--lime)}
-  /* Текст 23px слева от 3D. Без картинки на всю ширину плитки */
-  .pkm-i p{position:relative;z-index:1;margin:0;max-width:64%;color:var(--white);font-size:23px;font-weight:600;line-height:1.15;text-wrap:balance}
+  /* Текст 24px слева от 3D. Без картинки на всю ширину плитки */
+  .pkm-i p{position:relative;z-index:1;margin:0;max-width:64%;color:var(--white);font-size:24px;font-weight:600;line-height:1.12;text-wrap:balance}
   .pkm-i:not(:has(img)) p{max-width:none}
   .pkm-i.is-lime p{color:#000}
   /* На лаймовой плитке лаймовый стикер не виден, он здесь синий */
@@ -481,6 +481,11 @@ dialog .btn{width:100%}
   .pkm-i .stk-group{position:absolute;z-index:2;left:14px;top:-14px;margin:0;font-size:24px}
   .pkm-i:has(.stk-group){justify-content:flex-end;padding-bottom:18px}
   .pkm-i .pkm-year{top:10px;font-size:32px}
+  .pkm-i.is-lime p{max-width:68%}
+  .pkm-i.is-lime img{width:30%}
+  /* Остаток: длинное слово сверху на всю ширину, кошелёк в правом нижнем углу под ним */
+  .pkm-i:has(.pkm-wallet) p{max-width:none}
+  .pkm-i img.pkm-wallet{top:auto;bottom:10px;right:8px;width:38%;max-width:170px;transform:none}
 }
 
 @media (max-width:720px){
@@ -601,7 +606,7 @@ dialog .btn{width:100%}
 @media (min-width:561px) and (max-width:685px){
   .pkm{grid-template-columns:1fr 1fr;column-gap:14px;row-gap:34px}
   .pkm-i{height:150px;padding-left:18px}
-  .pkm-i p{font-size:20px;max-width:62%}
+  .pkm-i p{font-size:22px;max-width:62%}
   .pkm-i .stk-group{font-size:22px}
   .pkm-i .pkm-year{font-size:28px}
 }
@@ -717,8 +722,8 @@ dialog .btn{width:100%}
 .fstep[aria-selected="true"]{background:var(--bg-brand);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--action)}
 .fstep[aria-selected="true"] span{background:var(--action);color:var(--white)}
 /* Телефон: обе вкладки одной ширины внутри белой подложки, «поздравление» и «отправка» помещаются */
-@media (max-width:560px){.fstep{gap:6px;padding:8px 6px;font-size:14px}.fstep span{width:22px;height:22px;font-size:12px}}
-@media (max-width:340px){.fstep{font-size:13px}}
+@media (max-width:560px){.fstep{gap:8px;padding:8px 6px;font-size:14px;text-align:left}.fstep span{width:22px;height:22px;font-size:12px}}
+@media (max-width:374px){.fstep{padding:8px 4px;font-size:13px}}
 .fnext{width:100%;min-height:56px;font-size:18px}
 .fnext svg,.fback svg{width:22px;height:22px;flex:none}
 .pay-row{display:flex;gap:12px}
