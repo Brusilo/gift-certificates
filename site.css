@@ -462,26 +462,25 @@ dialog .btn{width:100%}
 @media (max-width:685px){
   /* Вместо сцены плитки стопкой (на планшете по две), как в мобильном макете «Тутуленда» */
   .pk{display:none}
-  /* Плитки стопкой, все одной ширины и высоты, как в мобильном «Тутуленде»: текст слева, 3D справа по центру.
-     Высота строк одинаковая (1fr), поэтому плитки без стикера не короче плиток со стикером */
-  .pkm{display:grid;grid-auto-rows:1fr;gap:22px;list-style:none;margin:0;padding:0}
+  /* Плитки как в образце «Тутуленда»: все одной невысокой высоты, текст слева по центру, 3D справа по центру,
+     стикер выходит за верхний край плитки */
+  .pkm{display:grid;gap:32px;list-style:none;margin:0;padding:0}
   /* Стикер первой плитки заходит вверх, под него место от заголовка */
   #perks h2{margin-bottom:42px}
-  .pkm-i{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:10px;min-height:180px;padding:20px 22px 22px;border-radius:28px;background:var(--berry)}
-  /* Со стикером текст прижат книзу, сам стикер лежит на верхнем крае */
-  /* Стикер и текст одним блоком по центру плитки. Стикер наклонён, поэтому правый край чуть выходит за верх плитки */
+  .pkm-i{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;height:146px;padding:16px 18px 16px 20px;border-radius:28px;background:var(--berry)}
   .pkm-i.is-lime{background:var(--lime)}
-  /* Текст крупно, 23px, внизу плитки на всю ширину: 3D стоит в правом верхнем углу и текст не дробится */
-  .pkm-i p{position:relative;z-index:1;margin:0;color:var(--white);font-size:23px;font-weight:600;line-height:1.15;text-wrap:balance}
+  /* Текст 23px слева от 3D. Без картинки на всю ширину плитки */
+  .pkm-i p{position:relative;z-index:1;margin:0;max-width:64%;color:var(--white);font-size:23px;font-weight:600;line-height:1.15;text-wrap:balance}
+  .pkm-i:not(:has(img)) p{max-width:none}
   .pkm-i.is-lime p{color:#000}
   /* На лаймовой плитке лаймовый стикер не виден, он здесь синий */
   .pkm-i.is-lime .stk-lime{color:var(--white)}
   .pkm-i.is-lime .stk-lime::before{background:var(--blueberry)}
-  .pkm-i img{position:absolute;right:14px;top:14px;width:30%;max-width:130px;object-fit:contain}
-  /* Стикер крупный и заходит за верхний край плитки, как в «Тутуленде» */
-  .pkm-i .stk-group{position:relative;z-index:2;margin:0 0 0 -6px;font-size:27px}
-  /* «1 год» крупнее и правее, текст под ним в три строки, календарь крупнее */
-  .pkm-i .pkm-year{margin-left:2px;font-size:34px}
+  .pkm-i img{position:absolute;right:6px;top:50%;width:34%;max-width:160px;max-height:88%;object-fit:contain;transform:translateY(-50%)}
+  /* Стикер лежит на верхнем крае плитки и выходит за него, текст под стикером */
+  .pkm-i .stk-group{position:absolute;z-index:2;left:14px;top:-14px;margin:0;font-size:24px}
+  .pkm-i:has(.stk-group){justify-content:flex-end;padding-bottom:18px}
+  .pkm-i .pkm-year{top:-8px;font-size:32px}
 }
 
 @media (max-width:720px){
@@ -597,12 +596,10 @@ dialog .btn{width:100%}
 /* Узкий планшет и большой телефон: плитки по две в ряд, текст помельче */
 @media (min-width:561px) and (max-width:685px){
   .pkm{grid-template-columns:1fr 1fr;column-gap:14px;row-gap:34px}
-  .pkm-i{min-height:150px;padding-left:18px}
-  .pkm-i p{font-size:21px}
-  /* 3D внутри плитки, по центру своей правой части */
-  .pkm-i img{width:32%}
-  .pkm-i .stk-group{font-size:27px}
-  .pkm-i .pkm-year{font-size:30px}
+  .pkm-i{height:150px;padding-left:18px}
+  .pkm-i p{font-size:20px;max-width:62%}
+  .pkm-i .stk-group{font-size:22px}
+  .pkm-i .pkm-year{font-size:28px}
 }
 
 /* Планшет и небольшой ноутбук: поля по краям шире, как на индийском лендинге,
