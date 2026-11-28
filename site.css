@@ -166,14 +166,14 @@ main > section:last-child{padding-bottom:56px}
 /* Отступы до соседних блоков считаются от плиток, как везде; кошелек свисает в отступ снизу */
 .pk{position:relative;container-type:inline-size;aspect-ratio:1336/508}
 .pk-bg{position:absolute;inset:0;width:100%;height:100%;fill:var(--berry)}
-.pk-t{position:absolute;z-index:2;margin:0;color:var(--white);font-size:3.2cqw;font-weight:700;line-height:1.08}
+.pk-t{position:absolute;z-index:2;margin:0;color:var(--white);font-size:3.07cqw;font-weight:700;line-height:1.08}
 /* Размеры и места сняты с плиток tutu.ru: текст около 3% ширины, крупный стикер на стыке левых плиток,
    в середине стикер над краем и 3D на треть ширины снизу, справа 3D сверху внутри плитки и текст под ним */
 /* Текст по высоте в середине своей плитки */
 .pk-a{left:2.8%;top:13%;width:29.5%}
 .pk-b{left:2.8%;top:71%;width:39.5%}
 .pk-c{left:37.5%;top:30%;width:34.5%;text-align:center}
-.pk-d{left:69.5%;top:55.5%;width:30%;text-align:center}
+.pk-d{left:70%;top:63%;width:30%;text-align:center}
 .pk-s{position:absolute;z-index:3}
 .pk-s-b{left:1.8%;top:49%;font-size:6cqw}
 .pk-s-c{left:39.5%;top:-4%;font-size:4.9cqw}
