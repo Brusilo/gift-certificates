@@ -482,9 +482,8 @@ dialog .btn{width:100%}
   .pkm-i.is-lime p{max-width:68%}
   .pkm-i.is-lime img{width:30%}
   /* Остаток: длинное слово сверху на всю ширину, кошелёк в правом нижнем углу под ним */
-  .pkm-i:has(.pkm-wallet){justify-content:flex-start;padding-top:24px}
   .pkm-i:has(.pkm-wallet) p{max-width:none}
-  .pkm-i img.pkm-wallet{top:auto;bottom:8px;right:6px;width:43%;max-width:190px;transform:none}
+  .pkm-i img.pkm-wallet{top:auto;bottom:8px;right:6px;width:36%;max-width:170px;transform:none}
 }
 
 @media (max-width:720px){
