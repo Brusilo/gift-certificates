@@ -6,6 +6,8 @@ const CONFIG = {
   defaultDesign: 'meadow',
   defaultTicket: 'meadow',
   validityMonths: 12,
+  // Отложенную отправку можно назначить не дальше, чем на 3 месяца: срок сертификата идёт со дня покупки
+  sendAheadMonths: 3,
   // Сколько одинаковых сертификатов можно оформить в форме. Больше — через блок «Компаниям»
   maxQty: 20,
   // Под суммами в форме: на что примерно хватит номинала, по уровням, без конкретных направлений.
@@ -311,7 +313,7 @@ function initWhen() {
   const changed = (el) => { el.dispatchEvent(new Event('input', { bubbles: true })); sync(); };
 
   function drawCal() {
-    const min = parse(date.min), max = new Date(min); max.setFullYear(max.getFullYear() + 1);
+    const min = parse(date.min), max = new Date(min); max.setMonth(max.getMonth() + CONFIG.sendAheadMonths);
     const y = view.getFullYear(), m = view.getMonth();
     const lead = (new Date(y, m, 1).getDay() + 6) % 7;
     const days = new Date(y, m + 1, 0).getDate();
