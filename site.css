@@ -480,10 +480,10 @@ dialog .btn{width:100%}
   .pkm-i:has(.stk-group){justify-content:flex-end;padding-bottom:22px}
   .pkm-i .pkm-year{top:19px;font-size:37px}
   .pkm-i.is-lime p{max-width:68%}
-  .pkm-i.is-lime img{width:35%;right:0}
+  .pkm-i.is-lime img{width:35%;right:-8px}
   /* Остаток: длинное слово сверху на всю ширину, кошелёк в правом нижнем углу под ним */
   .pkm-i:has(.pkm-wallet) p{max-width:none}
-  .pkm-i img.pkm-wallet{top:auto;bottom:8px;right:6px;width:36%;max-width:170px;transform:none}
+  .pkm-i img.pkm-wallet{right:-4px;width:40%;max-width:180px}
 }
 
 @media (max-width:720px){
@@ -605,7 +605,8 @@ dialog .btn{width:100%}
 @media (min-width:561px) and (max-width:685px){
   .pkm{grid-template-columns:1fr 1fr;column-gap:14px;row-gap:34px}
   .pkm-i{height:150px;padding-left:18px}
-  .pkm-i p{font-size:22px;max-width:62%}
+  .pkm-i p{font-size:20px;max-width:62%}
+  .pkm-i img,.pkm-i.is-lime img,.pkm-i img.pkm-wallet{width:29%}
   .pkm-i .stk-group{font-size:22px}
   .pkm-i .pkm-year{font-size:28px}
 }
