@@ -61,7 +61,7 @@ const CONFIG = {
   giftCards: [
     { title: 'Родителям', text: 'Отдых там, где они давно мечтают побывать', photo: 'assets/who/parents-tea.webp', pos: '50% 0%', size: 'auto 70%', bg: '#F1ECE6' },
     { title: 'Любителям путешествий', text: 'Они знают, куда отправиться в следующий раз', photo: 'assets/who/airport.webp', pos: '58% 100%', size: 'auto 114%' },
-    { title: 'Виновникам торжества', text: 'Универсальный подарок, который запомнится надолго', photo: 'assets/who/holiday-pizza.webp', pos: '50% 80%' },
+    { title: 'Виновникам торжества', text: 'Универсальный подарок к любому празднику', photo: 'assets/who/holiday-pizza.webp', pos: '50% 80%' },
     { title: 'Тем, кто живёт далеко', text: 'Чтобы встретиться как можно скорее', photo: 'assets/who/far-couple-train.jpg', pos: '70% 22%' }
   ],
   // Блок «Сколько подарить»: только суммы, каждая на своей открытке для письма. Клик выбирает сумму и открытку
