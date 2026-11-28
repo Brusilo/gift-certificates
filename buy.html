@@ -11,8 +11,8 @@
 <meta name="theme-color" content="#986FF7">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="site.css?v=20261128201757">
-<link rel="stylesheet" href="ticket.css?v=20261128201757">
+<link rel="stylesheet" href="site.css?v=20261128205226">
+<link rel="stylesheet" href="ticket.css?v=20261128205226">
 <style>
 /* Форма-мастер: один шаг на экран */
 /* Запас высоты блока уходит вниз, а не между предпросмотром и формой */
@@ -225,7 +225,7 @@
             <ol class="letter-steps">
               <li>Выберите билеты, отель или авто на&nbsp;<a href="https://www.tutu.ru/" target="_blank" rel="noopener">Туту</a></li>
               <li>При оплате введите код сертификата</li>
-              <li>Если заказ стоит дороже, доплатите картой, если дешевле, остаток пришлём новым сертификатом</li>
+              <li>Если заказ стоит больше сертификата, доплатите картой, если меньше, остаток пришлём новым сертификатом</li>
             </ol>
             <div class="letter-any">
               <p>Любое направление и&nbsp;любые даты</p>
@@ -370,8 +370,8 @@
   <form method="dialog"><button class="btn btn-primary">Понятно</button></form>
 </dialog>
 
-<script src="ticket.js?v=20261128201757"></script>
-<script src="shared.js?v=20261128201757"></script>
+<script src="ticket.js?v=20261128205226"></script>
+<script src="shared.js?v=20261128205226"></script>
 <script>
 // Начальные значения приходят с лендинга: buy.html?amount=5000&design=meadow&template=birthday или ?amount=other
 const params = new URLSearchParams(location.search);
@@ -580,7 +580,7 @@ $('form').addEventListener('submit', (e) => {
   showProto('Здесь будет оплата', [
     state.qty > 1 ? `${certs(state.qty)} по ${fmt(state.amount)}, итого ${fmt(state.qty * state.amount)}` : 'Номинал: ' + fmt(state.amount),
     toRecipient ? 'Открытка: ' + d.name : a4 ? 'Односторонний, открытка: ' + d.name : 'Двусторонний билет: ' + findTicket(state.ticket).name,
-    toRecipient ? 'Отправка получателю: ' + whenText() : state.qty > 1 ? 'Все сертификаты одним PDF на почту покупателю' : 'PDF на почту покупателю',
+    toRecipient ? 'Отправка получателю: ' + whenText() : state.qty > 1 ? 'Все сертификаты одним PDF вам на почту' : 'PDF вам на почту',
   ]);
 });
 $('backBtn').addEventListener('click', () => goTo(state.step - 1));
