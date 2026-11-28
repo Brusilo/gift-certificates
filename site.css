@@ -477,8 +477,8 @@ dialog .btn{width:100%}
   .pkm-i img{position:absolute;right:6px;top:50%;width:34%;max-width:160px;max-height:88%;object-fit:contain;transform:translateY(-50%)}
   /* Стикер лежит на верхнем крае плитки и выходит за него, текст под стикером */
   .pkm-i .stk-group{position:absolute;z-index:2;left:14px;top:-14px;margin:0;font-size:24px}
-  .pkm-i:has(.stk-group){justify-content:flex-end;padding-bottom:18px}
-  .pkm-i .pkm-year{top:16px;font-size:35px}
+  .pkm-i:has(.stk-group){justify-content:flex-end;padding-bottom:22px}
+  .pkm-i .pkm-year{top:19px;font-size:37px}
   .pkm-i.is-lime p{max-width:68%}
   .pkm-i.is-lime img{width:30%}
   /* Остаток: длинное слово сверху на всю ширину, кошелёк в правом нижнем углу под ним */
