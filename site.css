@@ -171,11 +171,11 @@ main > section:last-child{padding-bottom:56px}
    в середине стикер над краем и 3D на треть ширины снизу, справа 3D сверху внутри плитки и текст под ним */
 /* Текст по высоте в середине своей плитки */
 .pk-a{left:2.8%;top:16%;width:29.5%}
-.pk-b{left:2.8%;top:73.5%;width:39.5%}
+.pk-b{left:2.8%;top:75%;width:39.5%}
 .pk-c{left:37.5%;top:30%;width:34.5%;text-align:center}
 .pk-d{left:69%;top:55.5%;width:30%;text-align:center}
 .pk-s{position:absolute;z-index:3}
-.pk-s-b{left:1.1%;top:48%;font-size:6.3cqw}
+.pk-s-b{left:1.1%;top:51.5%;font-size:6cqw}
 .pk-s-c{left:39.5%;top:-4%;font-size:4.9cqw}
 .pk-3d{position:absolute;z-index:1;pointer-events:none}
 .pk-3d-c{left:39.5%;top:61%;width:30%}
@@ -465,8 +465,6 @@ dialog .btn{width:100%}
   /* Плитки как в образце «Тутуленда»: все одной невысокой высоты, текст слева по центру, 3D справа по центру,
      стикер выходит за верхний край плитки */
   .pkm{display:grid;gap:14px;list-style:none;margin:0;padding:0}
-  /* Стикер первой плитки заходит вверх, под него место от заголовка */
-  #perks h2{margin-bottom:42px}
   .pkm-i{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;height:146px;padding:14px 18px 14px 20px;border-radius:28px;background:var(--berry)}
   .pkm-i.is-lime{background:var(--lime)}
   /* Текст 24px слева от 3D. Без картинки на всю ширину плитки */
@@ -480,12 +478,12 @@ dialog .btn{width:100%}
   /* Стикер лежит на верхнем крае плитки и выходит за него, текст под стикером */
   .pkm-i .stk-group{position:absolute;z-index:2;left:14px;top:-14px;margin:0;font-size:24px}
   .pkm-i:has(.stk-group){justify-content:flex-end;padding-bottom:18px}
-  .pkm-i .pkm-year{top:10px;font-size:32px}
+  .pkm-i .pkm-year{top:16px;font-size:35px}
   .pkm-i.is-lime p{max-width:68%}
   .pkm-i.is-lime img{width:30%}
   /* Остаток: длинное слово сверху на всю ширину, кошелёк в правом нижнем углу под ним */
   .pkm-i:has(.pkm-wallet) p{max-width:none}
-  .pkm-i img.pkm-wallet{top:auto;bottom:10px;right:8px;width:38%;max-width:170px;transform:none}
+  .pkm-i img.pkm-wallet{top:auto;bottom:8px;right:6px;width:43%;max-width:190px;transform:none}
 }
 
 @media (max-width:720px){
