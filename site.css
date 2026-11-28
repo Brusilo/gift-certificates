@@ -481,9 +481,6 @@ dialog .btn{width:100%}
   .pkm-i .stk-group{position:absolute;z-index:2;left:14px;top:-14px;margin:0;font-size:24px}
   .pkm-i:has(.stk-group){justify-content:flex-end;padding-bottom:18px}
   .pkm-i .pkm-year{top:10px;font-size:32px}
-  /* Кошелёк на плитке про остаток меньше, длинное слово «Неиспользованный» помещается слева */
-  .pkm-i img.pkm-wallet{width:23%;right:6px}
-  .pkm-i:has(.pkm-wallet) p{max-width:74%}
 }
 
 @media (max-width:720px){
