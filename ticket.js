@@ -74,7 +74,7 @@ function tkBackHtml(d) {
 <div class="tk-wish"><p class="tk-msg" data-f="msg"></p></div>
 <div class="tk-info">
 <div class="tk-steps"><img class="tk-arr" src="${TK}arrow-navy.svg" style="left:33.5%" alt=""><img class="tk-arr" src="${TK}arrow-navy.svg" style="left:66.5%" alt="">
-<div class="tk-step">${card}<span class="tk-n">1</span><p>Выберите билеты<br>или отель<br>на&nbsp;Туту</p></div>
+<div class="tk-step">${card}<span class="tk-n">1</span><p>Выберите билеты,<br>отель или авто<br>на&nbsp;Туту</p></div>
 <div class="tk-step">${card}<span class="tk-n">2</span><p>При оплате<br>введите код<br>сертификата</p></div>
 <div class="tk-step">${card}<span class="tk-n">3</span><p>Заказ дороже&nbsp;–<br>доплатите картой,<br>дешевле&nbsp;–<br>отправим<br>сертификат<br>на&nbsp;остаток</p></div>
 </div>

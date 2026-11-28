@@ -9,8 +9,8 @@
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="stylesheet" href="site.css?v=20261119154333">
-<link rel="stylesheet" href="ticket.css?v=20261119154333">
+<link rel="stylesheet" href="site.css?v=20261128182646">
+<link rel="stylesheet" href="ticket.css?v=20261128182646">
 <style>
 /* Шаблон письма получателю шириной 600px, как обычно верстают письма. Сверху тема и отправитель, как в почтовом ящике */
 body{background:#E9E8EF;padding:32px 16px 64px}
@@ -41,7 +41,7 @@ body{background:#E9E8EF;padding:32px 16px 64px}
       <div class="letter-code"><div class="letter-code-l"><span>Код сертификата</span><span class="letter-till" id="till"></span></div><b>XXXX-XXXX-XXXX-XXXX-XXXX</b></div>
       <p class="letter-h">Как использовать</p>
       <ol class="letter-steps">
-        <li>Выберите билеты или отель на&nbsp;<a href="https://www.tutu.ru/">Туту</a></li>
+        <li>Выберите билеты, отель или авто на&nbsp;<a href="https://www.tutu.ru/">Туту</a></li>
         <li>При оплате введите код сертификата</li>
         <li>Если заказ стоит дороже, доплатите картой, если дешевле, остаток пришлём новым сертификатом</li>
       </ol>
@@ -58,8 +58,8 @@ body{background:#E9E8EF;padding:32px 16px 64px}
     <p class="mail-foot">Вы получили это письмо, потому что Петя подарил вам сертификат на&nbsp;<a href="https://www.tutu.ru/">tutu.ru</a>.<br>ООО «Туту.ру», Москва</p>
   </div>
 </div>
-<script src="ticket.js?v=20261119154333"></script>
-<script src="shared.js?v=20261119154333"></script>
+<script src="ticket.js?v=20261128182646"></script>
+<script src="shared.js?v=20261128182646"></script>
 <script>
 const until = new Date(); until.setMonth(until.getMonth() + CONFIG.validityMonths);
 $('till').textContent = 'Действует до ' + untilText(until);
