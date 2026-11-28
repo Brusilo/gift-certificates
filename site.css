@@ -134,7 +134,7 @@ main > section:last-child{padding-bottom:56px}
 .gift-row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .gift-row::-webkit-scrollbar{display:none}
 .gift{container-type:inline-size;position:relative;isolation:isolate;flex:0 0 calc((100% - 48px) / 4);aspect-ratio:360/415;border-radius:24px;overflow:hidden;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:flex-end;background:var(--berry);color:var(--white)}
-.gift-photo{position:absolute;inset:0 0 34% 0;z-index:-2;background:center/cover no-repeat}
+.gift-photo{position:absolute;inset:0 0 24% 0;z-index:-2;background:center/cover no-repeat}
 .gift-wave{position:absolute;left:0;right:0;bottom:0;z-index:-1;width:100%;height:63%;fill:var(--berry)}
 /* Текст на волне без стикеров, одного размера и с одной высоты во всех карточках */
 .gift-body{position:absolute;left:0;right:0;top:52%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 18px}
@@ -166,23 +166,22 @@ main > section:last-child{padding-bottom:56px}
 /* Отступы до соседних блоков считаются от плиток, как везде; кошелек свисает в отступ снизу */
 .pk{position:relative;container-type:inline-size;aspect-ratio:1336/508}
 .pk-bg{position:absolute;inset:0;width:100%;height:100%;fill:var(--berry)}
-.pk-t{position:absolute;z-index:2;margin:0;color:var(--white);font-size:2.95cqw;font-weight:700;line-height:1.08}
+.pk-t{position:absolute;z-index:2;margin:0;color:var(--white);font-size:3.2cqw;font-weight:700;line-height:1.08}
 /* Размеры и места сняты с плиток tutu.ru: текст около 3% ширины, крупный стикер на стыке левых плиток,
    в середине стикер над краем и 3D на треть ширины снизу, справа 3D сверху внутри плитки и текст под ним */
 /* Текст по высоте в середине своей плитки */
-.pk-a{left:3.2%;top:17%;width:28.5%}
-.pk-b{left:3.2%;top:76%;width:39%}
+.pk-a{left:2.8%;top:13%;width:29.5%}
+.pk-b{left:2.8%;top:71%;width:39.5%}
 .pk-c{left:37.5%;top:30%;width:34.5%;text-align:center}
-.pk-d{left:71%;top:60%;width:28%;text-align:center;text-wrap:balance}
-@media (max-width:560px){.pkm-i img.pkm-hearts{width:30%;right:-6px}}
+.pk-d{left:69.5%;top:55.5%;width:30%;text-align:center}
 .pk-s{position:absolute;z-index:3}
-.pk-s-b{left:1.8%;top:53%;font-size:6cqw}
+.pk-s-b{left:1.8%;top:49%;font-size:6cqw}
 .pk-s-c{left:39.5%;top:-4%;font-size:4.9cqw}
 .pk-3d{position:absolute;z-index:1;pointer-events:none}
 .pk-3d-c{left:39.5%;top:61%;width:30%}
 /* Облачка сообщений к «Своими словами»: они выше кошелька, поэтому уже */
 .pk-3d-msg{left:43%;top:57%;width:22%}
-.pk-3d-design{left:42.8%;top:58%;width:23.5%}
+.pk-3d-design{left:44.5%;top:58%;width:23.5%}
 .pk-3d-d{left:75.5%;top:4%;width:19%}
 .pkm{display:none}
 
@@ -468,24 +467,21 @@ dialog .btn{width:100%}
   .pkm{display:grid;grid-auto-rows:1fr;gap:22px;list-style:none;margin:0;padding:0}
   /* Стикер первой плитки заходит вверх, под него место от заголовка */
   #perks h2{margin-bottom:42px}
-  .pkm-i{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;min-height:146px;padding:14px 16px 14px 20px;border-radius:28px;background:var(--berry)}
+  .pkm-i{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:10px;min-height:180px;padding:20px 22px 22px;border-radius:28px;background:var(--berry)}
   /* Со стикером текст прижат книзу, сам стикер лежит на верхнем крае */
   /* Стикер и текст одним блоком по центру плитки. Стикер наклонён, поэтому правый край чуть выходит за верх плитки */
   .pkm-i.is-lime{background:var(--lime)}
-  /* Текст крупно, 24px. Без картинки текст на всю ширину плитки */
-  .pkm-i p{position:relative;z-index:1;margin:0;max-width:74%;color:var(--white);font-size:22px;font-weight:600;line-height:1.15}
-  .pkm-i:not(:has(img)) p{max-width:none}
+  /* Текст крупно, 23px, внизу плитки на всю ширину: 3D стоит в правом верхнем углу и текст не дробится */
+  .pkm-i p{position:relative;z-index:1;margin:0;color:var(--white);font-size:23px;font-weight:600;line-height:1.15;text-wrap:balance}
   .pkm-i.is-lime p{color:#000}
   /* На лаймовой плитке лаймовый стикер не виден, он здесь синий */
   .pkm-i.is-lime .stk-lime{color:var(--white)}
   .pkm-i.is-lime .stk-lime::before{background:var(--blueberry)}
-  .pkm-i img{position:absolute;right:-14px;top:50%;width:40%;max-width:180px;max-height:96%;object-fit:contain;transform:translateY(-50%)}
+  .pkm-i img{position:absolute;right:14px;top:14px;width:30%;max-width:130px;object-fit:contain}
   /* Стикер крупный и заходит за верхний край плитки, как в «Тутуленде» */
   .pkm-i .stk-group{position:relative;z-index:2;margin:0 0 0 -6px;font-size:27px}
   /* «1 год» крупнее и правее, текст под ним в три строки, календарь крупнее */
   .pkm-i .pkm-year{margin-left:2px;font-size:34px}
-  .pkm-i:has(.pkm-year) p{max-width:56%}
-  .pkm-i:has(.pkm-year) img{width:46%;max-width:200px;max-height:112%}
 }
 
 @media (max-width:720px){
@@ -602,14 +598,11 @@ dialog .btn{width:100%}
 @media (min-width:561px) and (max-width:685px){
   .pkm{grid-template-columns:1fr 1fr;column-gap:14px;row-gap:34px}
   .pkm-i{min-height:150px;padding-left:18px}
-  .pkm-i p{font-size:19px;max-width:62%}
+  .pkm-i p{font-size:21px}
   /* 3D внутри плитки, по центру своей правой части */
-  .pkm-i img{width:42%;right:2px;max-height:92%}
+  .pkm-i img{width:32%}
   .pkm-i .stk-group{font-size:27px}
   .pkm-i .pkm-year{font-size:30px}
-  .pkm-i:has(.pkm-year) p{max-width:60%}
-  /* Календарь чуть ниже середины: сверху над ним стикер */
-  .pkm-i:has(.pkm-year) img{width:48%;max-height:100%;top:58%}
 }
 
 /* Планшет и небольшой ноутбук: поля по краям шире, как на индийском лендинге,
