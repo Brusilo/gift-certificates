@@ -507,7 +507,8 @@ dialog .btn{width:100%}
   .hero-grid > div:first-child{display:contents}
   /* Билеты лежат фоном за заголовком, полупрозрачные и чуть размытые, как чемодан на индийском лендинге */
   /* Ниже и чуть мельче: правый край наклонного стикера заходил на кнопку меню */
-  .hero-title{order:1;position:relative;z-index:1;margin:52px 0 18px;font-size:clamp(40px,13.4vw,60px)}
+  /* Стикеры на 5% крупнее и чуть левее, отступ сверху меньше на те же 5%: высота шапки прежняя */
+  .hero-title{order:1;position:relative;z-index:1;margin:47px 0 18px -8px;font-size:clamp(42px,14.07vw,63px)}
   /* Маска режет всё, что за рамкой блока, поэтому сверху у блока запас под наклонённый билет: иначе ровный срез */
   .hero-art{position:absolute;z-index:0;top:-46px;right:-100px;width:320px;max-width:none;margin:0;padding:44px 0 0;opacity:.5;filter:blur(.8px);pointer-events:none;
     -webkit-mask-image:linear-gradient(to bottom,#000 38%,transparent 76%);mask-image:linear-gradient(to bottom,#000 38%,transparent 76%)}
@@ -521,6 +522,10 @@ dialog .btn{width:100%}
   .hero-cta{order:5;width:100%;margin-top:16px}
   /* «Кому подарить»: видна одна карточка и половина следующей, первыми самые частые поводы */
   .gift{flex-basis:min(66%,250px)}
+  /* Текст карточек крупнее */
+  .gift-title{font-size:min(32px,9.8cqi)}
+  .gift-example{margin-top:10px;font-size:min(19px,7.2cqi);line-height:1.2}
+  .gift-body{top:50%;padding:0 14px}
 
   .sum-row{gap:12px}
   /* Панель до краёв экрана, как подборки на индийском лендинге */
