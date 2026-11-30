@@ -260,6 +260,8 @@ main > section:last-child{padding-bottom:56px}
 .design[aria-pressed="true"] .tk-box::after{box-shadow:inset 0 0 0 2.5px var(--action)}
 .design:focus-visible .tk-box::after{box-shadow:inset 0 0 0 2.5px var(--action-hover)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+/* Почты стоят последними перед оплатой: лишний отступ снизу не нужен, от кнопки 16px как на телефоне */
+.field .two:last-child{margin-bottom:0}
 /* Подписи над полями чуть отступают от края, чтобы не прилипать к рамке блоков */
 .label{display:block;font-size:16px;font-weight:600;color:var(--ink);margin-bottom:8px;padding-left:4px}
 /* Версия A: подписи полей чуть мельче и легче */
