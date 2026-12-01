@@ -32,19 +32,21 @@ function tkArt(d) {
 }
 
 // «Кому» и «От кого» внизу. На фото подпись непрозрачная и с тенью, на светлой ступеньке синяя
-function tkWho(d) {
+function tkWho(d, fit = 9) {
   const cls = ['tk-who', d.blob || d.photo ? 'solid' : '', d.low && d.low.toUpperCase() !== TK_BLUEBERRY ? 'lowl' : ''].join(' ').trim();
-  return `<div class="${cls}"><div class="l"><span class="tk-lab">Кому</span><b class="tk-val" data-f="to" data-fit="9"></b></div><div class="r"><span class="tk-lab">От&nbsp;кого</span><b class="tk-val" data-f="from" data-fit="9"></b></div></div>`;
+  return `<div class="${cls}"><div class="l"><span class="tk-lab">Кому</span><b class="tk-val" data-f="to" data-fit="${fit}"></b></div><div class="r"><span class="tk-lab">От&nbsp;кого</span><b class="tk-val" data-f="from" data-fit="${fit}"></b></div></div>`;
 }
 
 const tkLogo = (d) => `<img class="tk-logo" src="${TK}${[TK_BLUEBERRY, '#5F17C5'].includes(d.main.toUpperCase()) ? 'lg-on-navy.svg' : 'lg-on-violet.svg'}" alt="Туту">`;
 
-// Открытка для письма: та же основная часть билета, на красном стикере «Сертификат», на лаймовом сумма
+// Открытка для письма: та же основная часть билета, на красном стикере «Сертификат», на лаймовом сумма.
+// «Сертификат» крупнее, чем на билете (15,6 мм, до 110 мм в ширину), как в макете Figma
 function tkCardHtml(d) {
+  const stkW = d.stkW || 15.6;
   return `<div class="tk tk-card" style="--main:${d.main}">
 <div class="tk-main">${tkArt(d)}${tkLogo(d)}
-<div class="tk-stks"><span class="tk-stk tk-stk-w" data-fit="${d.stkW || 13.8}" data-max="${d.stkWMax || 92}"${d.stkW ? ` style="--fs:${d.stkW}"` : ''}>${d.sticker || 'Сертификат'}</span><span class="tk-stk tk-stk-s" data-f="amount" data-fit="${d.stkS || 20.9}" data-max="${d.stkSMax || 104}"${d.stkS ? ` style="--fs:${d.stkS}"` : ''}></span></div>
-${tkWho(d)}
+<div class="tk-stks"><span class="tk-stk tk-stk-w" data-fit="${stkW}" data-max="${d.stkWMax || 110}" style="--fs:${stkW}">${d.sticker || 'Сертификат'}</span><span class="tk-stk tk-stk-s" data-f="amount" data-fit="${d.stkS || 20.9}" data-max="${d.stkSMax || 104}"${d.stkS ? ` style="--fs:${d.stkS}"` : ''}></span></div>
+${tkWho(d, 10.5)}
 </div></div>`;
 }
 

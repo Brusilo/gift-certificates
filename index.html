@@ -12,8 +12,8 @@
 <meta name="theme-color" content="#986FF7">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="site.css?v=20261130222816">
-<link rel="stylesheet" href="ticket.css?v=20261130222816">
+<link rel="stylesheet" href="site.css?v=20261202002427">
+<link rel="stylesheet" href="ticket.css?v=20261202002427">
 </head>
 <body>
 
@@ -32,7 +32,7 @@
 
 <main>
 
-<!-- Первый экран: что это и как работает. Справа сам билет, как его получит человек -->
+<!-- Первый экран: что это и как работает. Справа открытки, как их получит человек -->
 <section class="hero">
   <div class="container hero-grid">
     <div>
@@ -92,7 +92,7 @@
     <h2>Как подарить</h2>
     <ol class="use-steps">
       <li class="use-step"><span class="use-num">1</span><h3>Выберите сумму и&nbsp;напишите поздравление</h3></li>
-      <li class="use-step"><span class="use-num">2</span><h3>Выберите открытку для письма или билет для печати</h3></li>
+      <li class="use-step"><span class="use-num">2</span><h3>Выберите открытку</h3></li>
       <li class="use-step"><span class="use-num">3</span><h3>Оплатите, и&nbsp;мы отправим письмо в&nbsp;нужный день или пришлём вам PDF для&nbsp;печати</h3></li>
     </ol>
   </div>
@@ -104,16 +104,16 @@
     <h2>Оформите сертификат</h2>
 
     <div class="builder">
-      <!-- Телефон: сверху выбранная открытка или билет, весь предпросмотр открывается отдельным экраном -->
+      <!-- Телефон: сверху выбранная открытка, весь предпросмотр открывается отдельным экраном -->
       <div class="pv-mini">
         <div class="tk-box pv-tk" id="pvMini"></div>
-        <button type="button" class="pv-open" id="pvOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Как увидит получатель</button>
+        <button type="button" class="pv-open" id="pvOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Так увидит получатель</button>
       </div>
       <form class="form form-a" id="form" novalidate>
         <!-- Два шага на этой же странице: переключаются кнопками сверху и «Далее» / «Назад» -->
         <div class="fsteps" role="tablist" aria-label="Шаги оформления">
-          <button type="button" class="fstep" data-go="1" role="tab"><span>1</span>Номинал и&nbsp;поздравление</button>
-          <button type="button" class="fstep" data-go="2" role="tab"><span>2</span>Оформление и&nbsp;отправка</button>
+          <button type="button" class="fstep" data-go="1" role="tab"><span>1</span><b class="fstep-t">Номинал и&nbsp;поздравление</b></button>
+          <button type="button" class="fstep" data-go="2" role="tab"><span>2</span><b class="fstep-t">Оформление и&nbsp;отправка</b></button>
         </div>
 
         <div class="fpart" data-part="1">
@@ -172,21 +172,10 @@
             </label>
           </div>
 
-          <!-- Вручу лично: в каком виде распечатать -->
-          <div class="sub" id="formatBlock" hidden>
-            <span class="label pick-label">Формат</span>
-            <div class="seg" role="group" aria-label="Формат">
-              <button type="button" data-format="a4">Односторонний</button>
-              <button type="button" data-format="ticket">Двусторонний</button>
-            </div>
-            <p class="seg-hint" id="formatHint"></p>
-          </div>
-
-          <!-- Оформление: открытка для письма и листа А4, билет для печати с двух сторон -->
+          <!-- Оформление: открытка для письма и листа А4 -->
           <div class="pick sub" id="designField">
             <span class="label pick-label" id="designLabel">Открытка</span>
             <div class="designs" id="designs"></div>
-            <div class="designs" id="tickets"></div>
           </div>
 
           <div class="sub" id="recipientBlock">
@@ -229,36 +218,30 @@
 
       <aside class="preview" aria-label="Предпросмотр сертификата">
         <div class="preview-head"><p class="preview-title">Так увидит получатель</p><button type="button" class="pv-close" id="pvClose" aria-label="Закрыть предпросмотр"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
-        <!-- На почту: открытка и письмо -->
+        <!-- На почту: письмо как в шаблонах писем Туту. Собрано в настоящих размерах письма (колонка 600 px) и уменьшено под ширину панели -->
         <div id="emailPreview">
-          <div class="tk-box pv-tk" id="pvFront"></div>
-          <div class="letter">
-            <p class="letter-title" id="letterTitle"></p>
-            <p class="letter-msg" id="letterMsg"></p>
-            <div class="letter-code"><div class="letter-code-l"><span>Код сертификата</span><span class="letter-till" id="certValid"></span></div><b>XXXX-XXXX-XXXX-XXXX-XXXX</b></div>
-            <p class="letter-h">Как использовать</p>
-            <ol class="letter-steps">
-              <li>Выберите билеты, отель или авто на&nbsp;<a href="https://www.tutu.ru/" target="_blank" rel="noopener">Туту</a></li>
-              <li>При оплате введите код сертификата</li>
-              <li>Если заказ стоит больше сертификата, доплатите картой, если меньше, остаток пришлём новым сертификатом</li>
-            </ol>
-            <div class="letter-any">
-              <p>Любое направление и&nbsp;любые даты</p>
-              <div class="letter-modes"><span class="letter-mode"><i><img src="assets/ticket/ic-train-w.svg" alt=""></i>Поезда</span><span class="letter-mode"><i><img src="assets/ticket/ic-plane-w.svg" alt=""></i>Самолёты</span><span class="letter-mode"><i><img src="assets/ticket/ic-bus-w.svg" alt=""></i>Автобусы</span><span class="letter-mode"><i><img src="assets/ticket/ic-bed-w.svg" alt=""></i>Отели</span></div>
+          <div class="mail-fit" id="mailFit">
+          <div class="mail" id="mail">
+            <div class="tk-box pv-tk mail-cover" id="pvFront"></div>
+            <div class="mail-card">
+              <p class="mail-wish" id="letterMsg"></p>
+              <div class="mail-code"><div class="mail-code-l"><span>Код сертификата</span><span class="mail-till" id="certValid"></span></div><b>XXXX-XXXX-XXXX-XXXX-XXXX</b></div>
+              <span class="mail-btn" aria-disabled="true">Скачать сертификат</span>
             </div>
-            <ul class="letter-info">
-              <li><a href="index.html#faq" target="_blank" rel="noopener">Подробные условия использования сертификата</a></li>
-              <li>Поддержка 24/7 в&nbsp;чате на&nbsp;<a href="https://www.tutu.ru/" target="_blank" rel="noopener">tutu.ru</a> и&nbsp;в&nbsp;<a href="https://c.tutu.ru/mobileapp" target="_blank" rel="noopener">приложении Туту</a></li>
-            </ul>
-            <span class="btn btn-primary letter-pdf" aria-disabled="true">Скачать сертификат</span>
+            <div class="mail-card">
+              <p class="mail-h">Как использовать</p>
+              <ol class="mail-steps">
+                <li><img src="assets/letter/digit-1.png" width="34" height="36" alt="1"><span>Выберите билеты, отель или авто на&nbsp;<a href="https://www.tutu.ru/" target="_blank" rel="noopener">tutu.ru</a> или в&nbsp;<a href="https://c.tutu.ru/mobileapp" target="_blank" rel="noopener">приложении Туту</a></span></li>
+                <li><img src="assets/letter/digit-2.png" width="34" height="36" alt="2"><span>При оплате введите код сертификата</span></li>
+                <li><img src="assets/letter/digit-3.png" width="34" height="36" alt="3"><span>Если заказ дороже сертификата, доплатите картой. Если дешевле, остаток отправим новым сертификатом</span></li>
+              </ol>
+            </div>
+            <div class="mail-card">
+              <p class="mail-h">Любые направления и&nbsp;даты</p>
+              <div class="mail-modes"><span><i><img src="assets/letter/train.svg" alt=""></i>Поезда</span><span><i><img src="assets/letter/plane.svg" alt=""></i>Самолёты</span><span><i><img src="assets/letter/bus.svg" alt=""></i>Автобусы</span><span><i><img src="assets/letter/bed.svg" alt=""></i>Отели</span><span><i><img src="assets/letter/car.svg" alt=""></i>Аренда авто</span></div>
+            </div>
           </div>
-        </div>
-        <!-- Вручу лично: PDF с билетом для печати с двух сторон -->
-        <div id="ticketPreview" hidden>
-          <span class="pv-side">Лицевая сторона</span>
-          <div class="tk-box pv-tk" id="pvPrintFront"></div>
-          <span class="pv-side">Оборот</span>
-          <div class="tk-box pv-tk" id="pvPrintBack"></div>
+          </div>
         </div>
         <!-- Вручу лично, лист А4: тот же лист, что уходит в PDF -->
         <div id="a4Preview" hidden>
@@ -384,13 +367,13 @@
   <form method="dialog"><button class="btn btn-primary">Понятно</button></form>
 </dialog>
 
-<script src="ticket.js?v=20261130222816"></script>
-<script src="shared.js?v=20261130222816"></script>
-<script src="landing.js?v=20261130222816"></script>
+<script src="ticket.js?v=20261202002427"></script>
+<script src="shared.js?v=20261202002427"></script>
+<script src="landing.js?v=20261202002427"></script>
 <script>
 // Версия A: форма на этой же странице
-// qty — сколько одинаковых сертификатов; format — как распечатать при «Вручу лично»: односторонний лист А4 (по умолчанию) или двусторонний билет
-const state = { step: 1, amount: CONFIG.defaultAmount, qty: 1, design: CONFIG.defaultDesign, ticket: CONFIG.defaultTicket, delivery: 'recipient', format: 'a4', when: 'now' };
+// qty — сколько одинаковых сертификатов. При «Вручу лично» всегда лист А4 на одной стороне: двусторонний билет убрали
+const state = { step: 1, amount: CONFIG.defaultAmount, qty: 1, design: CONFIG.defaultDesign, delivery: 'recipient', when: 'now' };
 
 // Несколько сертификатов приходят покупателю одним PDF, поэтому письмо получателю тогда недоступно.
 // Когда количество вернулось к одному, возвращаем способ, который был выбран до этого
@@ -402,13 +385,9 @@ initQty((n) => {
   if (n === 1 && deliveryBeforeMany) { setDelivery(deliveryBeforeMany); deliveryBeforeMany = null; }
   render();
 });
-document.querySelectorAll('[data-format]').forEach((b) =>
-  b.addEventListener('click', () => { state.format = b.dataset.format; render(); })
-);
 
-// Открытка для письма и оформление билета для печати
+// Открытка для письма и листа А4
 buildPicker('designs', CONFIG.designs, 'card', (id) => { state.design = id; render(); });
-buildPicker('tickets', CONFIG.tickets, 'front', (id) => { state.ticket = id; render(); });
 
 // Шаблоны поздравлений
 // Готовые поздравления: свой текст не теряется, кнопка «Мой текст» его возвращает
@@ -454,7 +433,6 @@ function render() {
   document.querySelectorAll('.fpart').forEach((p) => { p.hidden = +p.dataset.part !== state.step; });
   document.querySelectorAll('.fstep').forEach((b) => { b.setAttribute('aria-selected', +b.dataset.go === state.step); });
   const d = findDesign(state.design);
-  const t = findTicket(state.ticket);
   const amountOk = amountValid();
   const toRecipient = state.delivery === 'recipient';
 
@@ -471,7 +449,6 @@ function render() {
   fitButton($('payBtn'));
   const amountText = amountOk ? fmt(state.amount) : '— ₽';
   syncPicker('designs', d.id, amountText);
-  syncPicker('tickets', t.id, amountText);
 
   // Количество
   syncQty(state.qty);
@@ -484,14 +461,7 @@ function render() {
   $('selfHint').textContent = many ? `Пришлём ${certs(state.qty)} одним PDF` : 'Пришлём вам PDF, чтобы распечатать';
   $('selfEmailHint').textContent = many ? `Пришлём чек и ${certs(state.qty)} одним PDF` : 'Пришлём PDF с сертификатом и чек';
 
-  // Вручу лично: билет с двух сторон или лист А4. Для письма и листа А4 выбираем открытку, для билета — билет
-  const a4 = !toRecipient && state.format === 'a4';
-  const ticket = !toRecipient && !a4;
-  document.querySelectorAll('[data-format]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.format === state.format));
-  $('formatHint').textContent = a4 ? 'Можно просто распечатать или отправить в мессенджере' : 'Распечатайте с двух сторон листа и вырежьте по контуру';
-  $('formatBlock').hidden = toRecipient;
-  $('designs').parentElement.hidden = ticket;
-  $('tickets').parentElement.hidden = !ticket;
+  // Вручу лично: лист А4 с той же открыткой, что в письме
   $('recipientBlock').hidden = !toRecipient;
   $('selfBlock').hidden = toRecipient;
   $('dateRow').hidden = state.when !== 'date';
@@ -505,22 +475,18 @@ function render() {
   // Имя не склоняем: «для Ани» автоматически не собрать, поэтому пишем как ввели
   const fields = { amount: amountText, to: toName, from: fromName, msg, till: untilText(until) };
 
-  // Предпросмотр: на почту — открытка и письмо, билет — обе стороны, лист А4 — сам лист
+  // Предпросмотр: на почту — письмо, вручу лично — лист А4
   $('emailPreview').hidden = !toRecipient;
-  $('ticketPreview').hidden = !ticket;
-  $('a4Preview').hidden = !a4;
+  $('a4Preview').hidden = toRecipient;
   if (toRecipient) {
-    // На открытке для письма «Кому» и «От кого», как на билете для печати
+    // На открытке для письма «Кому» и «От кого»
     tkMount($('pvFront'), 'card', d); tkFill($('pvFront'), fields);
-  } else if (ticket) {
-    tkMount($('pvPrintFront'), 'front', t); tkFill($('pvPrintFront'), fields);
-    tkMount($('pvPrintBack'), 'back', t); tkFill($('pvPrintBack'), fields);
   } else {
     showA4($('pvA4'), { amountNum: amountOk ? state.amount : 0, to: toName, from: fromName, msg }, d.id);
   }
 
-  // Телефон: над формой выбранная открытка, а для билета его лицевая сторона
-  tkMount($('pvMini'), ticket ? 'front' : 'card', ticket ? t : d); tkFill($('pvMini'), fields);
+  // Телефон: над формой выбранная открытка
+  tkMount($('pvMini'), 'card', d); tkFill($('pvMini'), fields);
 
   // Письмо
   $('msgCount').textContent = $('message').value.length;
@@ -542,7 +508,7 @@ function checkEmail(id) {
   $(id).classList.toggle('is-invalid', !ok);
   return ok;
 }
-// «Кому» и «От кого» обязательны: без них открытка и билет выходят безымянными
+// «Кому» и «От кого» обязательны: без них открытка выходит безымянной
 function checkName(id) {
   const ok = $(id).value.trim().length > 0;
   $(id).classList.toggle('is-invalid', !ok);
@@ -581,12 +547,9 @@ $('form').addEventListener('submit', (e) => {
 
 
   const toRecipient = state.delivery === 'recipient';
-  const a4 = !toRecipient && state.format === 'a4';
   showProto('Здесь будет оплата', [
     state.qty > 1 ? `${certs(state.qty)} по ${fmt(state.amount)}, итого ${fmt(state.qty * state.amount)}` : 'Номинал: ' + fmt(state.amount),
-    toRecipient ? 'Открытка: ' + findDesign(state.design).name
-      : a4 ? 'Односторонний, открытка: ' + findDesign(state.design).name
-      : 'Двусторонний билет: ' + findTicket(state.ticket).name,
+    (toRecipient ? 'Открытка: ' : 'Лист А4, открытка: ') + findDesign(state.design).name,
     toRecipient ? 'Отправка получателю: ' + whenText() : state.qty > 1 ? 'Все сертификаты одним PDF вам на почту' : 'PDF вам на почту',
   ]);
 });

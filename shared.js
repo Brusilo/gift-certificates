@@ -87,16 +87,14 @@ const findDesign = (id) => findIn(CONFIG.designs, id, CONFIG.defaultDesign);
 const findTicket = (id) => findIn(CONFIG.tickets, id, CONFIG.defaultTicket);
 const untilText = (d) => d.toLocaleDateString('ru-RU');
 
-// Первый экран: лицевая сторона билета поверх оборота
+// Первый экран: две открытки для письма, одна поверх другой. Те же открытки, что приходят получателю на почту.
+// Передняя синяя: фиолетовая сливалась бы с фоном первого экрана
 function mountHero() {
-  const d = findTicket(CONFIG.defaultTicket);
-  const until = new Date();
-  until.setMonth(until.getMonth() + CONFIG.validityMonths);
-  // На лицевой стороне «Дарите впечатления», на обороте поздравление про путешествия
-  const f = { amount: fmt(10000), to: 'Маша', from: 'Петя', msg: 'Пусть впереди будет много отличных путешествий!', till: untilText(until) };
-  tkMount($('heroBack'), 'back', d); tkFill($('heroBack'), f);
-  // Лицевая сторона синяя: фиолетовая сливалась с фоном первого экрана. Логотип на синем белый, корешок тоже синий, как у оборота
-  tkMount($('heroFront'), 'front', { ...d, id: 'hero-' + d.id, sticker: 'Дарите', stkW: 16, stkWMax: 100, stkS: 15, stkSMax: 120, main: '#011F90', stub: '#011F90' }); tkFill($('heroFront'), { ...f, amount: 'Впечатления' });
+  // На задней только сумма: имена на ней всё равно закрыла бы передняя
+  tkMount($('heroBack'), 'card', { ...findDesign('meadow'), id: 'hero-back' });
+  $('heroBack').firstElementChild.classList.add('no-who');
+  tkFill($('heroBack'), { amount: fmt(5000) });
+  tkMount($('heroFront'), 'card', { id: 'hero-front', main: '#011F90', blob: 'blob-pool.jpg' }); tkFill($('heroFront'), { amount: fmt(10000), to: 'Маша', from: 'Петя' });
 }
 
 // Карточка «Кому подарить»: фото, фиолетовая волна, заголовок и подпись
@@ -248,7 +246,8 @@ function initTemplates(onChange) {
   const back = document.createElement('button');
   back.type = 'button';
   back.className = 'chip chip-own';
-  back.textContent = '↩ Мой текст';
+  // Стрелка влево из иконок сайта Туту (шрифт TutuMIcons, глиф arrow-left_outline)
+  back.innerHTML = '<svg class="chip-ic" viewBox="178 260 644 480" aria-hidden="true"><path fill="currentColor" transform="translate(0 800) scale(1 -1)" d="M821.4 335.7H315.3L418.1 438.5A71.4 71.4 0 0 1 418.1 539.5L178.5 300L418.1 60.4A71.4 71.4 0 0 1 418.1 161.4L315.3 264.2H821.4V335.7z"/></svg><span>Мой текст</span>';
   back.hidden = true;
   back.addEventListener('click', () => { msg.value = own; onChange(); });
   box.append(back);
@@ -272,13 +271,40 @@ function initTemplates(onChange) {
   };
 }
 
+// Подписи шагов формы: если подпись переносится на вторую строку, её рамка всё равно занимает всю ширину кнопки,
+// и короткие строки по центру отходят от цифры. Сужаем рамку до самой длинной строки
+function fitStepLabels() {
+  document.querySelectorAll('.fstep-t').forEach((el) => {
+    el.style.width = '';
+    const r = document.createRange(); r.selectNodeContents(el);
+    const lines = [...r.getClientRects()];
+    if (lines.length > 1) el.style.width = Math.ceil(Math.max(...lines.map((l) => l.width))) + 1 + 'px';
+  });
+}
+if (document.querySelector('.fsteps')) {
+  new ResizeObserver(fitStepLabels).observe(document.querySelector('.fsteps'));
+  document.fonts && document.fonts.ready.then(fitStepLabels);
+}
+
+// Письмо в предпросмотре собрано шириной 624 px (колонка 600 и поля под тень) и уменьшается под ширину панели
+function fitMail() {
+  const box = $('mailFit'), mail = $('mail');
+  if (!box || !mail) return;
+  if (!box.dataset.observed) { new ResizeObserver(fitMail).observe(box); box.dataset.observed = '1'; }
+  if (box.clientWidth) mail.style.zoom = Math.min(1, box.clientWidth / 624);
+}
+
 const payText = (qty, amount, amountOk) => amountOk ? 'Оплатить · ' + fmt(qty * amount) : 'Оплатить';
 
 // Письмо получателю: обращение, поздравление, код и ссылка на тот же лист А4, что уходит в PDF
 function fillLetter(f) {
-  $('letterTitle').textContent = (f.to ? f.to + ', вам' : 'Вам') + ' подарок';
+  // В новом письме (index.html) обращения нет, только поздравление крупно. В buy.html письмо прежнее, с обращением
+  if ($('letterTitle')) $('letterTitle').textContent = (f.to ? f.to + ', вам' : 'Вам') + ' подарок';
   // Без своего текста везде одно поздравление по умолчанию: в письме, на билете и на листе
   $('letterMsg').textContent = f.msg || 'Пусть впереди будет много отличных путешествий!';
+  // Длинное поздравление в письме мельче, как в макете: больше 90 знаков
+  $('letterMsg').classList.toggle('is-long', $('letterMsg').textContent.length > 90);
+  fitMail();
   $('certValid').textContent = 'Действует до ' + f.till;
 }
 
