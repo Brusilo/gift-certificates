@@ -24,14 +24,20 @@ const CONFIG = {
   ],
   // Открытки для письма: у каждого билета для печати своя открытка, в том же порядке и с тем же названием.
   // Открытка — основная часть билета без корешка: тот же фон, фото, ступенька и чемодан. Первой и по умолчанию «Чемодан в поле»
-  // full — фото во весь фон (подписи и логотип с тенью), carArt — силуэт машины из новой графики Туту
+  // art — фон открытки целиком из макета Figma (страница «Сертификаты», раздел «Отобранные»), поверх логотип, стикеры и имена.
+  // logo: 'navy' — тёмно-синий логотип на светлом фоне, 'white' — белый с тенью на фото; whoDark — «Кому» тёмно-синим;
+  // shadowL — «Кому» с тенью; bigSuit — крупный чемодан, стикеры мельче (stkW, stkS)
   designs: [
     { id: 'meadow',   name: 'Чемодан в поле',      main: '#A181FF', blob: 'blob-meadow.jpg' },
-    { id: 'car',      name: 'Чемоданы на машине',  main: '#A181FF', blob: 'blob-car.jpg' },
-    { id: 'pagoda',   name: 'Пагода',              main: '#A181FF', blob: 'blob-pagoda.jpg' },
-    { id: 'steps',    name: 'Светлая ступенька',   main: '#A181FF', suit: true, step: '#D6C8FF', low: '#D6C8FF' },
-    { id: 'poolfull', name: 'Бассейн',             main: '#011F90', full: 'full-pool.jpg' },
-    { id: 'carart',   name: 'Машина',              main: '#A181FF', carArt: true }
+    { id: 'fruit',    name: 'Пляж и фрукты',       main: '#EDEFFF', art: 'art-beach-fruit.jpg', logo: 'navy', whoDark: true },
+    { id: 'georgia',  name: 'Грузия',              main: '#D6C8FF', art: 'art-georgia.jpg', logo: 'navy', whoDark: true },
+    { id: 'dog',      name: 'Собака на пляже',     main: '#A181FF', art: 'art-dog-beach.jpg' },
+    { id: 'sky',      name: 'Чемоданы в небе',     main: '#A181FF', art: 'art-suitcases-sky.jpg' },
+    { id: 'tents',    name: 'Палатки',             main: '#011F90', art: 'art-tents-blue.jpg' },
+    { id: 'pavilion', name: 'Беседка у озера',     main: '#011F90', art: 'art-pavilion-blue.jpg' },
+    { id: 'carblue',  name: 'Машина',              main: '#011F90', art: 'art-car-blue.jpg' },
+    { id: 'lake',     name: 'Горное озеро',        main: '#011F90', art: 'art-lake.jpg', logo: 'white', shadowL: true },
+    { id: 'steps',    name: 'Светлая ступенька',   main: '#A181FF', suit: true, step: '#D6C8FF', low: '#D6C8FF', bigSuit: true, stkW: 13.4, stkS: 18 }
   ],
   // Билеты для печати («Вручу лично») из макета «Сертификат Туту – варианты оформления»:
   // main — фон основной части, stub — цвет корешка, blob — фото в большой форме, stepPhoto — фото в ступеньке,
@@ -66,12 +72,12 @@ const CONFIG = {
   // Синие и фиолетовые открытки по очереди: на розовой панели синие заметнее
   // design — какая открытка выберется в форме, look — как карточка выглядит на розовой панели (синие и фиолетовые по очереди)
   amountCards: [
-    { amount: null,  design: 'pagoda',   look: { id: 'pagoda', main: '#011F90', blob: 'blob-pagoda.jpg' } },
+    { amount: null,  design: 'georgia',   look: { id: 'pagoda', main: '#011F90', blob: 'blob-pagoda.jpg' } },
     { amount: 1000,  design: 'steps',    look: { id: 'plum', main: '#5F17C5', suit: true } },
-    { amount: 3000,  design: 'poolfull', look: { id: 'sea', main: '#011F90', blob: 'blob-pool.jpg' } },
+    { amount: 3000,  design: 'lake',     look: { id: 'sea', main: '#011F90', blob: 'blob-pool.jpg' } },
     { amount: 5000,  design: 'meadow',   look: { id: 'meadow', main: '#A181FF', blob: 'blob-meadow.jpg' } },
-    { amount: 10000, design: 'car',      look: { id: 'family', main: '#011F90', blob: 'blob-car.jpg' } },
-    { amount: 25000, design: 'carart',   look: { id: 'spb', main: '#A181FF', blob: 'blob-airport.jpg' } }
+    { amount: 10000, design: 'tents',    look: { id: 'family', main: '#011F90', blob: 'blob-car.jpg' } },
+    { amount: 25000, design: 'carblue',  look: { id: 'spb', main: '#A181FF', blob: 'blob-airport.jpg' } }
   ]
 };
 

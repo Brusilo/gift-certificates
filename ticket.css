@@ -99,6 +99,8 @@
 .tk-card .tk-suit{left:calc(108 * var(--mm));top:calc(22 * var(--mm));width:calc(50 * var(--mm))}
 /* Чемодан на открытке под стикерами и правее их: стикер с суммой его не закрывает. На светлой ступеньке, не у самого края */
 .tk-card .tk-suit{left:calc(119 * var(--mm));top:calc(11.5 * var(--mm));width:calc(40.5 * var(--mm));z-index:3}
+/* Крупный чемодан (стикеры у такой открытки мельче, см. stkW и stkS в shared.js) */
+.tk-card.tk-bigsuit .tk-suit{left:calc(105 * var(--mm));top:calc(5.3 * var(--mm));width:calc(56 * var(--mm))}
 /* Фото во весь фон: логотип белый, «Кому», «От кого» и имена с тенью */
 .tk-full{left:0;top:0;width:100%;height:100%;background:center/cover no-repeat}
 .tk-on-photo .tk-logo{filter:brightness(0) invert(1) drop-shadow(0 calc(.2 * var(--mm)) calc(.8 * var(--mm)) rgba(1,31,144,.7))}

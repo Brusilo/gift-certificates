@@ -26,6 +26,8 @@ function tkArt(d) {
       + (d.step ? `<path fill="${d.step}" d="${TK_STEP_UP}"/>` : '')
       + (d.low ? `<path fill="${d.low}" d="${TK_LOW}"/>` : '') + '</svg>';
   }
+  // Фон открытки целиком из макета Figma (графика и фото), поверх только логотип, стикеры и имена
+  if (d.art) art += `<div class="tk-art tk-full" style="background-image:url('${TK + d.art}')"></div>`;
   // Фото во весь фон
   if (d.full) art += `<div class="tk-art tk-full" style="background-image:url('${TK + d.full}')"></div>`;
   // Силуэт машины из новой графики Туту, колёса синие
@@ -37,17 +39,19 @@ function tkArt(d) {
 
 // «Кому» и «От кого» внизу. На фото подпись непрозрачная и с тенью, на светлой ступеньке синяя
 function tkWho(d, fit = 9) {
-  const cls = ['tk-who', d.blob || d.photo || d.full ? 'solid' : '', d.full ? 'solid-l' : '', d.low && d.low.toUpperCase() !== TK_BLUEBERRY ? 'lowl' : ''].join(' ').replace(/\s+/g, ' ').trim();
+  // whoDark — «Кому» тёмно-синим (светлый фон), shadowL — «Кому» с тенью (фото во весь фон)
+  const cls = ['tk-who', d.blob || d.photo || d.full || d.art ? 'solid' : '', d.full || d.shadowL ? 'solid-l' : '', (d.low && d.low.toUpperCase() !== TK_BLUEBERRY) || d.whoDark ? 'lowl' : ''].join(' ').replace(/\s+/g, ' ').trim();
   return `<div class="${cls}"><div class="l"><span class="tk-lab">Кому</span><b class="tk-val" data-f="to" data-fit="${fit}"></b></div><div class="r"><span class="tk-lab">От&nbsp;кого</span><b class="tk-val" data-f="from" data-fit="${fit}"></b></div></div>`;
 }
 
-const tkLogo = (d) => `<img class="tk-logo" src="${TK}${[TK_BLUEBERRY, '#5F17C5'].includes(d.main.toUpperCase()) ? 'lg-on-navy.svg' : 'lg-on-violet.svg'}" alt="Туту">`;
+// logo: 'navy' — весь логотип тёмно-синий (светлый и лавандовый фон), 'white' — белый с тенью (фото во весь фон)
+const tkLogo = (d) => `<img class="tk-logo" src="${TK}${d.logo === 'navy' ? 'lg-navy.svg' : [TK_BLUEBERRY, '#5F17C5'].includes(d.main.toUpperCase()) ? 'lg-on-navy.svg' : 'lg-on-violet.svg'}" alt="Туту">`;
 
 // Открытка для письма: та же основная часть билета, на красном стикере «Сертификат», на лаймовом сумма.
 // «Сертификат» крупнее, чем на билете (15,6 мм, до 110 мм в ширину), как в макете Figma
 function tkCardHtml(d) {
   const stkW = d.stkW || 15.6;
-  return `<div class="tk tk-card${d.full ? ' tk-on-photo' : ''}" style="--main:${d.main}">
+  return `<div class="tk tk-card${d.full || d.logo === 'white' ? ' tk-on-photo' : ''}${d.bigSuit ? ' tk-bigsuit' : ''}" style="--main:${d.main}">
 <div class="tk-main">${tkArt(d)}${tkLogo(d)}
 <div class="tk-stks"><span class="tk-stk tk-stk-w" data-fit="${stkW}" data-max="${d.stkWMax || 110}" style="--fs:${stkW}">${d.sticker || 'Сертификат'}</span><span class="tk-stk tk-stk-s" data-f="amount" data-fit="${d.stkS || 20.9}" data-max="${d.stkSMax || 104}"${d.stkS ? ` style="--fs:${d.stkS}"` : ''}></span></div>
 ${tkWho(d, 10.5)}
