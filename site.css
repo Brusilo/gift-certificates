@@ -198,6 +198,8 @@ main > section:last-child{padding-bottom:56px}
 .use-num{position:absolute;left:24px;bottom:-16px;display:grid;place-items:center;width:51px;height:51px;border-radius:50%;background:var(--strawberry);color:var(--white);font-size:26px;font-weight:900;line-height:1;padding-bottom:2px}
 /* Блок текста по центру фигуры, строки выровнены по левому краю */
 .use-step h3{position:relative;left:4px;max-width:9.4em;font-size:20px;font-weight:600;line-height:1.25;color:var(--white)}
+/* Второй шаг в четыре строки, узкая колонка сдвинута к центру фигуры */
+.use-step:nth-child(2) h3{max-width:8em;left:28px}
 /* На планшете и компьютере текст шагов крупнее, как было на компьютере */
 @media (min-width:721px){.use-step h3{font-size:22px}.use-steps{gap:24px}.use-step{flex-basis:350px;padding-left:84px;padding-right:24px}.use-step + .use-step::after{left:-12px}}
 .use-step p{margin:0;font-size:clamp(16px,1.35vw,18px);font-weight:500;line-height:1.3;color:var(--white)}
@@ -736,6 +738,7 @@ dialog .btn{width:100%}
   /* Текст во всех шагах с одного отступа от края фигуры, по высоте по центру */
   .use-step{padding-left:7.2cqw;padding-right:2.8cqw}
   .use-step h3{left:0}
+  .use-step:nth-child(2) h3{left:2.3cqw}
   .use-step h3{font-size:clamp(20px,1.75cqw,27px)}
   .use-num{left:1.9cqw;bottom:-1.35cqw;width:4.2cqw;height:4.2cqw;font-size:2.15cqw}
   .use-step + .use-step::after{left:-3cqw;width:5.7cqw;height:3.45cqw}
