@@ -192,16 +192,16 @@ main > section:last-child{padding-bottom:56px}
 .use-steps{list-style:none;margin:0;padding:0 0 18px;display:flex;gap:30px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
 .use-steps::-webkit-scrollbar{display:none}
 /* Синие плашки шагов, стрелки между ними фиолетовые */
-.use-step{position:relative;isolation:isolate;flex:0 0 min(360px,calc(100vw - 52px));min-height:220px;padding:28px 34px 28px 74px;scroll-snap-align:start;justify-content:center;align-items:flex-start;text-align:left;display:flex;flex-direction:column;gap:10px;color:var(--white)}
+.use-step{position:relative;isolation:isolate;flex:0 0 min(360px,calc(100vw - 52px));min-height:220px;padding:24px 34px 24px 74px;scroll-snap-align:start;justify-content:center;align-items:flex-start;text-align:left;display:flex;flex-direction:column;gap:10px;color:var(--white)}
 .use-step::before{content:"";position:absolute;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 51.2 36' preserveAspectRatio='none'%3E%3Cpath fill='%23011F90' d='M7.70,9.13 Q10.32,0.00 19.82,0.00 L45.80,0.00 Q51.20,0.00 49.71,5.19 L43.50,26.87 Q40.88,36.00 31.38,36.00 L5.40,36.00 Q0.00,36.00 1.49,30.81 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 /* Номер внизу карточки, кружок выходит за край, как «в углу» на обороте билета */
 .use-num{position:absolute;left:24px;bottom:-16px;display:grid;place-items:center;width:51px;height:51px;border-radius:50%;background:var(--strawberry);color:var(--white);font-size:26px;font-weight:900;line-height:1;padding-bottom:2px}
 /* Блок текста по центру фигуры, строки выровнены по левому краю */
-.use-step h3{position:relative;left:4px;max-width:9.4em;font-size:20px;font-weight:600;line-height:1.25;color:var(--white)}
+.use-step h3{position:relative;left:4px;max-width:9.4em;font-size:21px;font-weight:600;line-height:1.25;color:var(--white)}
 /* Второй шаг в четыре строки, узкая колонка сдвинута к центру фигуры */
 .use-step:nth-child(2) h3{max-width:8em;left:28px}
 /* На планшете и компьютере текст шагов крупнее, как было на компьютере */
-@media (min-width:721px){.use-step h3{font-size:22px}.use-steps{gap:24px}.use-step{flex-basis:350px;padding-left:84px;padding-right:24px}.use-step + .use-step::after{left:-12px}}
+@media (min-width:721px){.use-step h3{font-size:23px}.use-steps{gap:24px}.use-step{flex-basis:350px;padding-left:84px;padding-right:24px}.use-step + .use-step::after{left:-12px}}
 .use-step p{margin:0;font-size:clamp(16px,1.35vw,18px);font-weight:500;line-height:1.3;color:var(--white)}
 .use-step + .use-step::after{content:"";position:absolute;left:-15px;top:50%;width:52px;height:32px;z-index:1;transform:translate(-50%,-50%);background:var(--berry);-webkit-mask:url('assets/ticket/arrow-navy.svg') center/contain no-repeat;mask:url('assets/ticket/arrow-navy.svg') center/contain no-repeat}
 .how-cta{margin-top:32px}
@@ -734,12 +734,12 @@ dialog .btn{width:100%}
   /* «Как подарить» на всю ширину страницы, края совпадают с плитками выше. Всё внутри шагов —
      текст, кружки, стрелки — растёт вместе с шириной (в долях ширины ряда, cqw) */
   .use-steps{container-type:inline-size;gap:6cqw;overflow:visible;padding-bottom:2cqw}
-  .use-step{flex:1 1 0;min-width:0;min-height:18.6cqw;padding:2.6cqw 4.2cqw}
+  .use-step{flex:1 1 0;min-width:0;min-height:18.6cqw;padding:2.3cqw 4.2cqw}
   /* Текст во всех шагах с одного отступа от края фигуры, по высоте по центру */
   .use-step{padding-left:7.2cqw;padding-right:2.8cqw}
   .use-step h3{left:0}
   .use-step:nth-child(2) h3{left:2.3cqw}
-  .use-step h3{font-size:clamp(20px,1.75cqw,27px)}
+  .use-step h3{font-size:clamp(21px,1.85cqw,28px)}
   .use-num{left:1.9cqw;bottom:-1.35cqw;width:4.2cqw;height:4.2cqw;font-size:2.15cqw}
   .use-step + .use-step::after{left:-3cqw;width:5.7cqw;height:3.45cqw}
   /* Форма и предпросмотр примерно поровну */
