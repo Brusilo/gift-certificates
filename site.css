@@ -253,7 +253,8 @@ main > section:last-child{padding-bottom:56px}
 @media (min-width:1001px){.designs{scroll-snap-type:none}}
 .designs > .design{flex:0 0 calc((100% - 12px) / 3);scroll-snap-align:start}
 /* Билеты для двусторонней печати той же высоты, что открытки: при переключении формат форма не прыгает */
-#tickets > .design{flex-basis:calc(43.43% - 8.2px)}
+#tickets{margin-inline:calc(6.57% + 5.2px)}
+#tickets > .design{flex-basis:calc((100% - 6px) / 2)}
 .pick{margin-bottom:20px}
 .pick-label{color:var(--ink);font-weight:600;font-size:16px;margin-bottom:10px;padding-left:4px}
 /* Рамка выбора повторяет скругление карточки: радиус билета 5 мм плюс отступ рамки */
@@ -599,6 +600,7 @@ dialog .btn{width:100%}
   #recipientBlock > .two:last-child{margin-bottom:0}
   .two,.radio-cards{grid-template-columns:1fr}
   #designs > .design{flex-basis:calc((100% - 12px) / 2.4)}
+  #tickets{margin-inline:0}
   #tickets > .design{flex-basis:calc(54.29% - 9.5px)}
   /* «Компаниям» до краёв экрана и без билетов: на телефоне они только висели над плашкой */
   .biz-inner{margin-inline:-16px;border-radius:24px;padding:28px 20px}

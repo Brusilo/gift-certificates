@@ -27,13 +27,13 @@
 .tk-logo{position:absolute;z-index:4;left:calc(8 * var(--mm));top:calc(7 * var(--mm));height:calc(8.5 * var(--mm));width:auto;max-width:none}
 
 /* Стикеры: верх и низ поднимаются вправо на 8°, бока наклонены на 8° */
-.tk-stks{position:absolute;z-index:4;left:calc(5 * var(--mm));top:calc(25 * var(--mm));display:flex;flex-direction:column;align-items:flex-start;transform:skewY(-8deg);transform-origin:0 0}
+.tk-stks{position:absolute;z-index:4;left:calc(5 * var(--mm));top:calc(29 * var(--mm));display:flex;flex-direction:column;align-items:flex-start;transform:skewY(-8deg);transform-origin:0 0}
 .tk-stk{position:relative;z-index:0;display:inline-block;font-weight:900;font-style:italic;text-transform:uppercase;line-height:1;white-space:nowrap;padding:.14em .26em .18em}
 .tk-stk::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:calc(3 * var(--mm)) calc(4.2 * var(--mm)) calc(3 * var(--mm)) calc(4.2 * var(--mm));transform:skewX(-8deg)}
 /* Размер стикеров можно задать в варианте: stkW и stkS в мм (переменная --fs) */
-.tk-stk-w{color:#FFF;font-size:calc(var(--fs,13.8) * var(--mm))}
+.tk-stk-w{z-index:1;color:#FFF;font-size:calc(var(--fs,15.6) * var(--mm));margin:calc(-.3 * var(--mm)) 0 0 calc(10 * var(--mm));text-align:center}
 .tk-stk-w::before{background:#FD5623}
-.tk-stk-s{color:#000;font-size:calc(var(--fs,20.9) * var(--mm));letter-spacing:calc(-.6 * var(--mm));margin:calc(-.3 * var(--mm)) 0 0 calc(10 * var(--mm));text-align:center}
+.tk-stk-s{color:#000;font-size:calc(var(--fs,20.9) * var(--mm));letter-spacing:calc(-.6 * var(--mm))}
 .tk-stk-s::before{background:#D0FF1A}
 
 /* «Кому» и «От кого» */
@@ -49,7 +49,9 @@
 .tk-who.solid .r{text-shadow:0 calc(.2 * var(--mm)) calc(.6 * var(--mm)) rgba(1,31,144,.7),0 calc(.4 * var(--mm)) calc(2.2 * var(--mm)) rgba(1,31,144,.6)}
 .tk.no-who .tk-who{display:none}
 /* На открытке для письма «Кому» и «От кого» крупнее, чем на билете, как в макете Figma */
-.tk-card .tk-lab{font-size:calc(6.2 * var(--mm))}
+.tk-card .tk-lab{font-size:calc(6.2 * var(--mm));opacity:1}
+/* На светлом фоне подпись и имя тёмно-синие, как логотип */
+.tk-card .tk-who.lowl .l{color:#0D0B68}
 .tk-card .tk-val{font-size:calc(10.5 * var(--mm));max-width:calc(80 * var(--mm))}
 
 /* Лицевая: корешок */

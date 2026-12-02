@@ -25,19 +25,19 @@ const CONFIG = {
   // Открытки для письма: у каждого билета для печати своя открытка, в том же порядке и с тем же названием.
   // Открытка — основная часть билета без корешка: тот же фон, фото, ступенька и чемодан. Первой и по умолчанию «Чемодан в поле»
   // art — фон открытки целиком из макета Figma (страница «Сертификаты», раздел «Отобранные»), поверх логотип, стикеры и имена.
-  // logo: 'navy' — тёмно-синий логотип на светлом фоне, 'white' — белый с тенью на фото; whoDark — «Кому» тёмно-синим;
+  // logo: 'navy' — тёмно-синий логотип на светлом фоне, 'white' — белый с тенью на фото, 'plain' — белый без тени; whoDark — «Кому» тёмно-синим;
   // shadowL — «Кому» с тенью; bigSuit — крупный чемодан, стикеры мельче (stkW, stkS)
   designs: [
     { id: 'meadow',   name: 'Чемодан в поле',      main: '#A181FF', blob: 'blob-meadow.jpg' },
-    { id: 'fruit',    name: 'Пляж и фрукты',       main: '#EDEFFF', art: 'art-beach-fruit.jpg', logo: 'navy', whoDark: true },
+    { id: 'fruit',    name: 'Пляж и фрукты',       main: '#BA61FF', art: 'art-beach-fruit.jpg?v=2', logo: 'plain' },
     { id: 'georgia',  name: 'Грузия',              main: '#D6C8FF', art: 'art-georgia.jpg', logo: 'navy', whoDark: true },
     { id: 'dog',      name: 'Собака на пляже',     main: '#A181FF', art: 'art-dog-beach.jpg' },
     { id: 'sky',      name: 'Чемоданы в небе',     main: '#A181FF', art: 'art-suitcases-sky.jpg' },
     { id: 'tents',    name: 'Палатки',             main: '#011F90', art: 'art-tents-blue.jpg' },
     { id: 'pavilion', name: 'Беседка у озера',     main: '#011F90', art: 'art-pavilion-blue.jpg' },
     { id: 'carblue',  name: 'Машина',              main: '#011F90', art: 'art-car-blue.jpg' },
-    { id: 'lake',     name: 'Горное озеро',        main: '#011F90', art: 'art-lake.jpg', logo: 'white', shadowL: true },
-    { id: 'steps',    name: 'Светлая ступенька',   main: '#A181FF', suit: true, step: '#D6C8FF', low: '#D6C8FF', bigSuit: true, stkW: 13.4, stkS: 18 }
+    { id: 'lake',     name: 'Горное озеро',        main: '#011F90', art: 'art-lake.jpg?v=2', logo: 'white', shadowL: true },
+    { id: 'steps',    name: 'Светлая ступенька',   main: '#A181FF', suit: true, step: '#D6C8FF', low: '#D6C8FF', bigSuit: true, stkW: 13.4, stkS: 18, stkWMax: 90, stkSMax: 92 }
   ],
   // Билеты для печати («Вручу лично») из макета «Сертификат Туту – варианты оформления»:
   // main — фон основной части, stub — цвет корешка, blob — фото в большой форме, stepPhoto — фото в ступеньке,
@@ -119,15 +119,15 @@ function fillGiftCard(el, c) {
 
 // Карточка «Сколько подарить»: открытка для письма, на ней только сумма
 function fillAmountCard(el, c) {
-  // Без суммы: на красном стикере «Любая сумма», на лаймовом «от 100 ₽»
   const text = c.amount ? fmt(c.amount) : 'от ' + fmt(CONFIG.minAmount);
   el.className = 'sum';
   el.setAttribute('aria-label', c.amount ? 'Сертификат на ' + text : 'Сертификат на любую сумму ' + text);
   el.innerHTML = '<span class="tk-box"></span>';
   const d = c.look || findDesign(c.design);
-  tkMount(el.firstChild, 'card', { ...d, id: 'sum-' + d.id, sticker: c.amount ? 'Сертификат' : 'Любая сумма' });
+  tkMount(el.firstChild, 'card', { ...d, id: 'sum-' + d.id });
   el.firstChild.firstElementChild.classList.add('no-who');
-  tkFill(el.firstChild, { amount: text });
+  // Без суммы: «Любая сумма на путешествие»
+  tkFill(el.firstChild, { amount: c.amount ? text : 'Любая сумма' });
 }
 
 // Ряд-карусель как на индийском лендинге: на компьютере круглые стрелки лежат поверх краёв ряда по центру карточек,
@@ -139,6 +139,16 @@ function makeRail(row, loop) {
   row.before(wrap);
   const nav = document.createElement('div');
   nav.className = 'carousel-nav carousel-nav--overlay';
+  let target = null, timer = 0;
+  const stepOf = () => row.children[1].getBoundingClientRect().left - row.children[0].getBoundingClientRect().left;
+  const go = (left) => { target = left; row.scrollTo({ left, behavior: 'smooth' }); };
+  // Ряд со стрелками всегда останавливается ровно по краю карточки: и после прокрутки мышью, и после смены ширины окна
+  const align = () => {
+    target = null;
+    if (!loop || row.children.length < 2 || !row.clientWidth || getComputedStyle(nav).display === 'none') return;
+    const step = stepOf(), left = Math.round(row.scrollLeft / step) * step;
+    if (Math.abs(left - row.scrollLeft) > 1) row.scrollTo({ left, behavior: 'smooth' });
+  };
   const arrow = (dir, label, d) => {
     const b = document.createElement('button');
     b.type = 'button';
@@ -148,8 +158,11 @@ function makeRail(row, loop) {
       // Каждое нажатие сдвигает ряд ровно на одну карточку
       const items = row.children;
       if (items.length < 2) return;
-      const step = items[1].offsetLeft - items[0].offsetLeft;
-      if (!loop) { row.scrollBy({ left: dir * step, behavior: 'smooth' }); return; }
+      const step = stepOf();
+      // Если ряд ещё едет от прошлого нажатия, сразу ставим его на место, иначе он остановится посреди карточки
+      if (target !== null) row.scrollLeft = target;
+      else row.scrollLeft = Math.round(row.scrollLeft / step) * step;
+      if (!loop) { go(Math.max(0, Math.min(row.scrollWidth - row.clientWidth, row.scrollLeft + dir * step))); return; }
       // По кругу: карточка, которая ушла за край, переезжает в другой конец ряда,
       // поэтому ряд всегда едет в ту сторону, куда нажали, без отката к началу
       const k = 1, page = step;
@@ -160,7 +173,7 @@ function makeRail(row, loop) {
         for (let i = 0; i < k; i++) row.prepend(row.lastElementChild);
         row.scrollLeft += page;
       }
-      row.scrollBy({ left: dir * page, behavior: 'smooth' });
+      go(row.scrollLeft + dir * page);
     });
     return b;
   };
@@ -173,8 +186,9 @@ function makeRail(row, loop) {
     prev.disabled = row.scrollLeft < 4;
     next.disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
   };
-  row.addEventListener('scroll', update, { passive: true });
-  new ResizeObserver(update).observe(row);
+  const settle = () => { update(); clearTimeout(timer); timer = setTimeout(align, 160); };
+  row.addEventListener('scroll', settle, { passive: true });
+  new ResizeObserver(settle).observe(row);
   update();
 }
 
@@ -186,7 +200,6 @@ function buildPicker(containerId, list, side, onPick) {
     b.className = 'design';
     b.dataset.design = d.id;
     b.setAttribute('aria-label', d.name);
-    b.title = d.name;
     b.innerHTML = '<span class="tk-box"></span>';
     tkMount(b.firstChild, side, d);
     b.firstChild.firstElementChild.classList.add('no-who');

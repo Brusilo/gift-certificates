@@ -44,16 +44,20 @@ function tkWho(d, fit = 9) {
   return `<div class="${cls}"><div class="l"><span class="tk-lab">Кому</span><b class="tk-val" data-f="to" data-fit="${fit}"></b></div><div class="r"><span class="tk-lab">От&nbsp;кого</span><b class="tk-val" data-f="from" data-fit="${fit}"></b></div></div>`;
 }
 
-// logo: 'navy' — весь логотип тёмно-синий (светлый и лавандовый фон), 'white' — белый с тенью (фото во весь фон)
-const tkLogo = (d) => `<img class="tk-logo" src="${TK}${d.logo === 'navy' ? 'lg-navy.svg' : [TK_BLUEBERRY, '#5F17C5'].includes(d.main.toUpperCase()) ? 'lg-on-navy.svg' : 'lg-on-violet.svg'}" alt="Туту">`;
+// logo: 'navy' — весь логотип тёмно-синий (светлый и лавандовый фон), 'white' — белый с тенью (фото во весь фон), 'plain' — белый без тени (розово-фиолетовый фон)
+const tkLogo = (d) => `<img class="tk-logo" src="${TK}${d.logo === 'navy' ? 'lg-navy.svg?v=2' : d.logo === 'plain' ? 'lg-white.svg' : [TK_BLUEBERRY, '#5F17C5'].includes(d.main.toUpperCase()) ? 'lg-on-navy.svg?v=2' : 'lg-on-violet.svg?v=2'}" alt="Туту">`;
 
-// Открытка для письма: та же основная часть билета, на красном стикере «Сертификат», на лаймовом сумма.
-// «Сертификат» крупнее, чем на билете (15,6 мм, до 110 мм в ширину), как в макете Figma
+// Стикеры: сверху сумма на лаймовом, под ней на красном «на путешествие». Читаются вместе: «5 000 ₽ на путешествие»
+function tkStickers(d) {
+  const w = d.stkW || 15.6, s = d.stkS || 20.9;
+  return `<div class="tk-stks"><span class="tk-stk tk-stk-s" data-f="amount" data-fit="${s}" data-max="${d.stkSMax || 100}" style="--fs:${s}"></span><span class="tk-stk tk-stk-w" data-fit="${w}" data-max="${d.stkWMax || 112}" style="--fs:${w}">на&nbsp;путешествие</span></div>`;
+}
+
+// Открытка для письма: та же основная часть билета
 function tkCardHtml(d) {
-  const stkW = d.stkW || 15.6;
   return `<div class="tk tk-card${d.full || d.logo === 'white' ? ' tk-on-photo' : ''}${d.bigSuit ? ' tk-bigsuit' : ''}" style="--main:${d.main}">
 <div class="tk-main">${tkArt(d)}${tkLogo(d)}
-<div class="tk-stks"><span class="tk-stk tk-stk-w" data-fit="${stkW}" data-max="${d.stkWMax || 110}" style="--fs:${stkW}">${d.sticker || 'Сертификат'}</span><span class="tk-stk tk-stk-s" data-f="amount" data-fit="${d.stkS || 20.9}" data-max="${d.stkSMax || 104}"${d.stkS ? ` style="--fs:${d.stkS}"` : ''}></span></div>
+${tkStickers(d)}
 ${tkWho(d, 10.5)}
 </div></div>`;
 }
@@ -62,7 +66,7 @@ function tkFrontHtml(d) {
   const icon = (f, cap, cls = '') => `<div class="tk-icon"><i><img class="${cls}" src="${TK}ic-${f}-w.svg" alt=""></i><span>${cap}</span></div>`;
   return `<div class="tk tk-front" style="--main:${d.main};--stub:${d.stub}">
 <div class="tk-main">${tkArt(d)}${tkLogo(d)}
-<div class="tk-stks"><span class="tk-stk tk-stk-w" data-fit="${d.stkW || 13.8}" data-max="${d.stkWMax || 92}"${d.stkW ? ` style="--fs:${d.stkW}"` : ''}>${d.sticker || 'Сертификат'}</span><span class="tk-stk tk-stk-s" data-f="amount" data-fit="${d.stkS || 20.9}" data-max="${d.stkSMax || 104}"${d.stkS ? ` style="--fs:${d.stkS}"` : ''}></span></div>
+${tkStickers(d)}
 ${tkWho(d)}
 </div>
 <div class="tk-perf"></div>
@@ -167,24 +171,13 @@ function tkFitNames(box, mmPx) {
   els.forEach((e) => { e.style.fontSize = `calc(${(+e.dataset.fit * k).toFixed(2)} * var(--mm))`; });
 }
 
-// Стикер с суммой всегда выступает правее «Сертификата» на 6 мм. Короткая сумма не дотягивает,
-// тогда плашка удлиняется, а текст встаёт по центру
+// Нижний стикер выступает правее суммы минимум на 6 мм. Если не дотягивает, плашка удлиняется, а текст встаёт по центру
 function tkOverhang(box, mmPx) {
   const red = box.querySelector('.tk-stk-w'), lime = box.querySelector('.tk-stk-s');
   if (!red || !lime || !red.offsetWidth) return;
-  lime.style.minWidth = ''; lime.style.paddingTop = ''; lime.style.paddingBottom = '';
-  const need = red.offsetLeft + red.offsetWidth + 6 * mmPx - lime.offsetLeft;
-  // Короткая сумма: сначала крупнее, до 1,15 раза, при той же высоте плашки (поля сверху и снизу меньше),
-  // и только потом длиннее плашка. Чтобы на стикере не оставалось много пустого места
-  if (lime.offsetWidth < need && !lime.style.fontSize) {
-    const fs = parseFloat(getComputedStyle(lime).fontSize), h = lime.offsetHeight;
-    const k = Math.min(1.15, need / lime.offsetWidth);
-    const nf = fs * k, pad = Math.max(0, h - nf);
-    lime.style.fontSize = `calc(${(nf / mmPx).toFixed(2)} * var(--mm))`;
-    lime.style.paddingTop = `calc(${(pad * 0.14 / 0.32 / mmPx).toFixed(2)} * var(--mm))`;
-    lime.style.paddingBottom = `calc(${(pad * 0.18 / 0.32 / mmPx).toFixed(2)} * var(--mm))`;
-  }
-  if (lime.offsetWidth < need) lime.style.minWidth = `calc(${(need / mmPx).toFixed(2)} * var(--mm))`;
+  red.style.minWidth = '';
+  const need = lime.offsetLeft + lime.offsetWidth + 6 * mmPx - red.offsetLeft;
+  if (red.offsetWidth < need) red.style.minWidth = `calc(${(need / mmPx).toFixed(2)} * var(--mm))`;
 }
 
 // Поздравление на обороте: самый крупный размер до 9 мм, при котором текст помещается в верхнюю зону и не больше 4 строк
