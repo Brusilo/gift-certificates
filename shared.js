@@ -24,16 +24,14 @@ const CONFIG = {
   ],
   // Открытки для письма: у каждого билета для печати своя открытка, в том же порядке и с тем же названием.
   // Открытка — основная часть билета без корешка: тот же фон, фото, ступенька и чемодан. Первой и по умолчанию «Чемодан в поле»
+  // full — фото во весь фон (подписи и логотип с тенью), carArt — силуэт машины из новой графики Туту
   designs: [
     { id: 'meadow',   name: 'Чемодан в поле',      main: '#A181FF', blob: 'blob-meadow.jpg' },
     { id: 'car',      name: 'Чемоданы на машине',  main: '#A181FF', blob: 'blob-car.jpg' },
-    { id: 'airport',  name: 'Аэропорт',            main: '#A181FF', blob: 'blob-airport.jpg' },
-    { id: 'pool',     name: 'Бассейн',             main: '#A181FF', blob: 'blob-pool.jpg' },
     { id: 'pagoda',   name: 'Пагода',              main: '#A181FF', blob: 'blob-pagoda.jpg' },
-    { id: 'stack',    name: 'Башня из чемоданов',  main: '#A181FF', stepPhoto: 'ph-stack.jpg', ix: [72, 0, 132, 74] },
-    { id: 'suitcase', name: 'Оранжевый чемодан',   main: '#A181FF', suit: true },
     { id: 'steps',    name: 'Светлая ступенька',   main: '#A181FF', suit: true, step: '#D6C8FF', low: '#D6C8FF' },
-    { id: 'night',    name: 'Синий',               main: '#011F90', suit: true, step: '#D6C8FF' }
+    { id: 'poolfull', name: 'Бассейн',             main: '#011F90', full: 'full-pool.jpg' },
+    { id: 'carart',   name: 'Машина',              main: '#A181FF', carArt: true }
   ],
   // Билеты для печати («Вручу лично») из макета «Сертификат Туту – варианты оформления»:
   // main — фон основной части, stub — цвет корешка, blob — фото в большой форме, stepPhoto — фото в ступеньке,
@@ -69,11 +67,11 @@ const CONFIG = {
   // design — какая открытка выберется в форме, look — как карточка выглядит на розовой панели (синие и фиолетовые по очереди)
   amountCards: [
     { amount: null,  design: 'pagoda',   look: { id: 'pagoda', main: '#011F90', blob: 'blob-pagoda.jpg' } },
-    { amount: 1000,  design: 'suitcase', look: { id: 'plum', main: '#5F17C5', suit: true } },
-    { amount: 3000,  design: 'pool',     look: { id: 'sea', main: '#011F90', blob: 'blob-pool.jpg' } },
+    { amount: 1000,  design: 'steps',    look: { id: 'plum', main: '#5F17C5', suit: true } },
+    { amount: 3000,  design: 'poolfull', look: { id: 'sea', main: '#011F90', blob: 'blob-pool.jpg' } },
     { amount: 5000,  design: 'meadow',   look: { id: 'meadow', main: '#A181FF', blob: 'blob-meadow.jpg' } },
     { amount: 10000, design: 'car',      look: { id: 'family', main: '#011F90', blob: 'blob-car.jpg' } },
-    { amount: 25000, design: 'airport',  look: { id: 'spb', main: '#A181FF', blob: 'blob-airport.jpg' } }
+    { amount: 25000, design: 'carart',   look: { id: 'spb', main: '#A181FF', blob: 'blob-airport.jpg' } }
   ]
 };
 

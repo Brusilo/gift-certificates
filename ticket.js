@@ -26,6 +26,10 @@ function tkArt(d) {
       + (d.step ? `<path fill="${d.step}" d="${TK_STEP_UP}"/>` : '')
       + (d.low ? `<path fill="${d.low}" d="${TK_LOW}"/>` : '') + '</svg>';
   }
+  // Фото во весь фон
+  if (d.full) art += `<div class="tk-art tk-full" style="background-image:url('${TK + d.full}')"></div>`;
+  // Силуэт машины из новой графики Туту, колёса синие
+  if (d.carArt) art += `<img class="tk-art tk-car" src="${TK}car-art.svg" alt="">`;
   if (d.suit) art += `<img class="tk-art tk-suit" src="${TK}suitcase.webp" alt="">`;
   if (d.art3d) art += `<img class="tk-art tk-3d" src="${d.art3d}" alt="">`;
   return art;
@@ -33,7 +37,7 @@ function tkArt(d) {
 
 // «Кому» и «От кого» внизу. На фото подпись непрозрачная и с тенью, на светлой ступеньке синяя
 function tkWho(d, fit = 9) {
-  const cls = ['tk-who', d.blob || d.photo ? 'solid' : '', d.low && d.low.toUpperCase() !== TK_BLUEBERRY ? 'lowl' : ''].join(' ').trim();
+  const cls = ['tk-who', d.blob || d.photo || d.full ? 'solid' : '', d.full ? 'solid-l' : '', d.low && d.low.toUpperCase() !== TK_BLUEBERRY ? 'lowl' : ''].join(' ').replace(/\s+/g, ' ').trim();
   return `<div class="${cls}"><div class="l"><span class="tk-lab">Кому</span><b class="tk-val" data-f="to" data-fit="${fit}"></b></div><div class="r"><span class="tk-lab">От&nbsp;кого</span><b class="tk-val" data-f="from" data-fit="${fit}"></b></div></div>`;
 }
 
@@ -43,7 +47,7 @@ const tkLogo = (d) => `<img class="tk-logo" src="${TK}${[TK_BLUEBERRY, '#5F17C5'
 // «Сертификат» крупнее, чем на билете (15,6 мм, до 110 мм в ширину), как в макете Figma
 function tkCardHtml(d) {
   const stkW = d.stkW || 15.6;
-  return `<div class="tk tk-card" style="--main:${d.main}">
+  return `<div class="tk tk-card${d.full ? ' tk-on-photo' : ''}" style="--main:${d.main}">
 <div class="tk-main">${tkArt(d)}${tkLogo(d)}
 <div class="tk-stks"><span class="tk-stk tk-stk-w" data-fit="${stkW}" data-max="${d.stkWMax || 110}" style="--fs:${stkW}">${d.sticker || 'Сертификат'}</span><span class="tk-stk tk-stk-s" data-f="amount" data-fit="${d.stkS || 20.9}" data-max="${d.stkSMax || 104}"${d.stkS ? ` style="--fs:${d.stkS}"` : ''}></span></div>
 ${tkWho(d, 10.5)}
@@ -125,6 +129,8 @@ function tkFit(box) {
   if (!tk) return;
   const mmPx = tk.offsetWidth / (tk.classList.contains('tk-card') ? 165 : 215);
   box.querySelectorAll('[data-fit]').forEach((el) => {
+    // имена подгоняются вместе, ниже в tkFitNames
+    if (el.dataset.f === 'to' || el.dataset.f === 'from') return;
     const base = +el.dataset.fit;
     el.style.fontSize = '';
     const room = el.dataset.max ? +el.dataset.max * mmPx : el.clientWidth;
@@ -134,7 +140,27 @@ function tkFit(box) {
     el.style.fontSize = `calc(${(base * k).toFixed(2)} * var(--mm))`;
   });
   tkFitWish(box, mmPx);
+  tkFitNames(box, mmPx);
   tkOverhang(box, mmPx);
+}
+
+// «Кому» и «От кого»: если два имени вместе не помещаются в строку (или одно шире своего места),
+// уменьшаются оба одинаково, чтобы имена были одного размера
+function tkFitNames(box, mmPx) {
+  const who = box.querySelector('.tk-who');
+  if (!who || !who.offsetWidth) return;
+  const els = [...who.querySelectorAll('.tk-val')];
+  els.forEach((e) => { e.style.fontSize = ''; });
+  const ws = els.map((e) => e.scrollWidth);
+  const total = ws.reduce((a, b) => a + b, 0);
+  if (!total) return;
+  // между именами не меньше 8 мм
+  const room = who.clientWidth - 8 * mmPx;
+  let k = Math.min(1, room / total);
+  els.forEach((e, i) => { const max = parseFloat(getComputedStyle(e).maxWidth); if (max && ws[i]) k = Math.min(k, max / ws[i]); });
+  if (k >= 1) return;
+  k = Math.max(0.45, k * 0.98);
+  els.forEach((e) => { e.style.fontSize = `calc(${(+e.dataset.fit * k).toFixed(2)} * var(--mm))`; });
 }
 
 // Стикер с суммой всегда выступает правее «Сертификата» на 6 мм. Короткая сумма не дотягивает,
@@ -142,8 +168,18 @@ function tkFit(box) {
 function tkOverhang(box, mmPx) {
   const red = box.querySelector('.tk-stk-w'), lime = box.querySelector('.tk-stk-s');
   if (!red || !lime || !red.offsetWidth) return;
-  lime.style.minWidth = '';
+  lime.style.minWidth = ''; lime.style.paddingTop = ''; lime.style.paddingBottom = '';
   const need = red.offsetLeft + red.offsetWidth + 6 * mmPx - lime.offsetLeft;
+  // Короткая сумма: сначала крупнее, до 1,15 раза, при той же высоте плашки (поля сверху и снизу меньше),
+  // и только потом длиннее плашка. Чтобы на стикере не оставалось много пустого места
+  if (lime.offsetWidth < need && !lime.style.fontSize) {
+    const fs = parseFloat(getComputedStyle(lime).fontSize), h = lime.offsetHeight;
+    const k = Math.min(1.15, need / lime.offsetWidth);
+    const nf = fs * k, pad = Math.max(0, h - nf);
+    lime.style.fontSize = `calc(${(nf / mmPx).toFixed(2)} * var(--mm))`;
+    lime.style.paddingTop = `calc(${(pad * 0.14 / 0.32 / mmPx).toFixed(2)} * var(--mm))`;
+    lime.style.paddingBottom = `calc(${(pad * 0.18 / 0.32 / mmPx).toFixed(2)} * var(--mm))`;
+  }
   if (lime.offsetWidth < need) lime.style.minWidth = `calc(${(need / mmPx).toFixed(2)} * var(--mm))`;
 }
 
