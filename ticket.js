@@ -29,7 +29,7 @@ function tkArt(d) {
   // Фото во весь фон
   if (d.full) art += `<div class="tk-art tk-full" style="background-image:url('${TK + d.full}')"></div>`;
   // Силуэт машины из новой графики Туту, колёса синие
-  if (d.carArt) art += `<img class="tk-art tk-car" src="${TK}car-art.svg" alt="">`;
+  if (d.carArt) art += `<img class="tk-art tk-car" src="${TK}car-art.svg?v=2" alt="">`;
   if (d.suit) art += `<img class="tk-art tk-suit" src="${TK}suitcase.webp" alt="">`;
   if (d.art3d) art += `<img class="tk-art tk-3d" src="${d.art3d}" alt="">`;
   return art;

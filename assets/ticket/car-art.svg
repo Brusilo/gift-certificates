@@ -1,6 +1,6 @@
 <svg width="1662" height="790" viewBox="0 0 1662 790" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="Group 2136144143">
-<g id="Vector 12" filter="url(#filter0_n_6234_432)">
+<g id="Vector 12">
 <path d="M1297.59 604.654H362.874H127.967C40.4346 604.654 -9.10705 504.289 44.127 434.804L93.5025 370.356C138.472 311.66 208.201 277.24 282.143 277.24H479.053L609.766 119.189C654.911 64.6015 722.055 33 792.892 33H1146.37C1272.45 33 1342.35 179.045 1263.26 277.24H1466.4C1621.22 277.24 1704.84 458.742 1604.24 576.427C1588.93 594.34 1566.54 604.654 1542.98 604.654H1297.59Z" fill="#CAADFF"/>
 </g>
 <g id="Mask group">
@@ -26,22 +26,6 @@
 
 </g>
 <defs>
-<filter id="filter0_n_6234_432" x="22.1558" y="33" width="1625.94" height="571.654" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-<feFlood flood-opacity="0" result="BackgroundImageFix"/>
-<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-<feTurbulence type="fractalNoise" baseFrequency="0.40723183751106262 0.40723183751106262" stitchTiles="stitch" numOctaves="3" result="noise" seed="6606" />
-<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
-<feComponentTransfer in="alphaNoise" result="coloredNoise1">
-<feFuncA type="discrete" tableValues="0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
-</feComponentTransfer>
-<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
-<feFlood flood-color="rgba(222, 204, 255, 0.67)" result="color1Flood" />
-<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
-<feMerge result="effect1_noise_6234_432">
-<feMergeNode in="shape" />
-<feMergeNode in="color1" />
-</feMerge>
-</filter>
 <filter id="filter1_f_6234_432" x="-366.788" y="136.212" width="2235.21" height="811.123" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
