@@ -30,10 +30,11 @@
 .tk-stks{position:absolute;z-index:4;left:calc(5 * var(--mm));top:calc(29 * var(--mm));display:flex;flex-direction:column;align-items:flex-start;transform:skewY(-8deg);transform-origin:0 0}
 .tk-stk{position:relative;z-index:0;display:inline-block;font-weight:900;font-style:italic;text-transform:uppercase;line-height:1;white-space:nowrap;padding:.14em .26em .18em}
 .tk-stk::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:calc(3 * var(--mm)) calc(4.2 * var(--mm)) calc(3 * var(--mm)) calc(4.2 * var(--mm));transform:skewX(-8deg)}
-/* Размер стикеров можно задать в варианте: stkW и stkS в мм (переменная --fs) */
+/* Размер стикеров можно задать в варианте: stkW и stkS в мм (переменная --fs).
+   Высота плашки с суммой всегда одна: если длинная сумма станет мельче, нижний стикер не сдвинется */
 .tk-stk-w{z-index:1;color:#FFF;font-size:calc(var(--fs,15.6) * var(--mm));margin:calc(-.3 * var(--mm)) 0 0 calc(10 * var(--mm));text-align:center}
 .tk-stk-w::before{background:#FD5623}
-.tk-stk-s{color:#000;font-size:calc(var(--fs,20.9) * var(--mm));letter-spacing:calc(-.6 * var(--mm))}
+.tk-stk-s{color:#000;font-size:calc(var(--fs,20.9) * var(--mm));letter-spacing:calc(-.6 * var(--mm));display:flex;align-items:center;box-sizing:border-box;min-height:calc(1.32 * var(--fs,20.9) * var(--mm))}
 .tk-stk-s::before{background:#D0FF1A}
 
 /* «Кому» и «От кого» */

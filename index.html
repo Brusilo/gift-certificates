@@ -12,8 +12,8 @@
 <meta name="theme-color" content="#986FF7">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="site.css?v=20261202195933">
-<link rel="stylesheet" href="ticket.css?v=20261202195933">
+<link rel="stylesheet" href="site.css?v=20261202201017">
+<link rel="stylesheet" href="ticket.css?v=20261202201017">
 </head>
 <body>
 
@@ -367,9 +367,9 @@
   <form method="dialog"><button class="btn btn-primary">Понятно</button></form>
 </dialog>
 
-<script src="ticket.js?v=20261202195933"></script>
-<script src="shared.js?v=20261202195933"></script>
-<script src="landing.js?v=20261202195933"></script>
+<script src="ticket.js?v=20261202201017"></script>
+<script src="shared.js?v=20261202201017"></script>
+<script src="landing.js?v=20261202201017"></script>
 <script>
 // Версия A: форма на этой же странице
 // qty — сколько одинаковых сертификатов. При «Вручу лично» всегда лист А4 на одной стороне: двусторонний билет убрали
@@ -457,7 +457,7 @@ function render() {
   // Отправка. Несколько сертификатов приходят покупателю одним файлом, письмо получателю тогда недоступно
   const recipientRadio = document.querySelector('input[name="delivery"][value="recipient"]');
   recipientRadio.disabled = many;
-  $('recipientHint').textContent = many ? 'Только для одного сертификата' : 'Отправим сразу или в выбранный день';
+  $('recipientHint').textContent = many ? 'Только для 1 сертификата' : 'Отправим сразу или в выбранный день';
   $('selfHint').textContent = many ? `Пришлём ${certs(state.qty)} одним PDF` : 'Пришлём вам PDF, чтобы распечатать';
   $('selfEmailHint').textContent = many ? `Пришлём чек и ${certs(state.qty)} одним PDF` : 'Пришлём PDF с сертификатом и чек';
 

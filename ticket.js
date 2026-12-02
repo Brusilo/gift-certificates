@@ -50,7 +50,7 @@ const tkLogo = (d) => `<img class="tk-logo" src="${TK}${d.logo === 'navy' ? 'lg-
 // Стикеры: сверху сумма на лаймовом, под ней на красном «на путешествие». Читаются вместе: «5 000 ₽ на путешествие»
 function tkStickers(d) {
   const w = d.stkW || 15.6, s = d.stkS || 20.9;
-  return `<div class="tk-stks"><span class="tk-stk tk-stk-s" data-f="amount" data-fit="${s}" data-max="${d.stkSMax || 100}" style="--fs:${s}"></span><span class="tk-stk tk-stk-w" data-fit="${w}" data-max="${d.stkWMax || 112}" style="--fs:${w}">на&nbsp;путешествие</span></div>`;
+  return `<div class="tk-stks"><span class="tk-stk tk-stk-s" data-f="amount" data-fit="${s}" data-max="${d.stkSMax || 117}" style="--fs:${s}"></span><span class="tk-stk tk-stk-w" data-fit="${w}" data-max="${d.stkWMax || 112}" style="--fs:${w}">на&nbsp;путешествие</span></div>`;
 }
 
 // Открытка для письма: та же основная часть билета
@@ -171,12 +171,12 @@ function tkFitNames(box, mmPx) {
   els.forEach((e) => { e.style.fontSize = `calc(${(+e.dataset.fit * k).toFixed(2)} * var(--mm))`; });
 }
 
-// Нижний стикер выступает правее суммы минимум на 6 мм. Если не дотягивает, плашка удлиняется, а текст встаёт по центру
+// Нижний стикер выступает правее суммы минимум на 5 мм. Если не дотягивает, плашка удлиняется, а текст встаёт по центру
 function tkOverhang(box, mmPx) {
   const red = box.querySelector('.tk-stk-w'), lime = box.querySelector('.tk-stk-s');
   if (!red || !lime || !red.offsetWidth) return;
   red.style.minWidth = '';
-  const need = lime.offsetLeft + lime.offsetWidth + 6 * mmPx - red.offsetLeft;
+  const need = lime.offsetLeft + lime.offsetWidth + 5 * mmPx - red.offsetLeft;
   if (red.offsetWidth < need) red.style.minWidth = `calc(${(need / mmPx).toFixed(2)} * var(--mm))`;
 }
 
