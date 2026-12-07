@@ -2,8 +2,10 @@
   // qty — сколько одинаковых сертификатов. При «Вручу лично» всегда лист А4 на одной стороне: двусторонний билет убрали
   const source = /(?:^|\/)index-b\.html$/.test(location.pathname) ? 'b' : 'a';
   const checkout = window.CertificateCheckout;
-  const restore = new URLSearchParams(location.search).get('restore') === 'checkout' ||
-    performance.getEntriesByType?.('navigation')[0]?.type === 'back_forward';
+  const params = new URLSearchParams(location.search);
+  const editSection = ['amount', 'greeting', 'design', 'delivery'].find((section) => section === params.get('edit')) || '';
+  const navigationType = performance.getEntriesByType?.('navigation')[0]?.type;
+  const restore = params.get('restore') === 'checkout' || navigationType === 'back_forward';
   const savedOrder = restore ? checkout?.load() : null;
   const restoredOrder = savedOrder?.source === source ? savedOrder : null;
   const state = { step: 1, amount: CONFIG.defaultAmount, qty: 1, design: CONFIG.defaultDesign, delivery: 'recipient', when: 'now', custom: null };
@@ -15,6 +17,9 @@
     ['fromEmail', 'selfEmail'].forEach((id) => { $(id).value = restoredOrder.buyerEmail; });
     document.querySelector(`input[name="delivery"][value="${delivery}"]`).checked = true;
   }
+
+  if (navigationType === 'reload' && [1, 2].includes(history.state?.certificateFormStep)) state.step = history.state.certificateFormStep;
+  if (editSection) state.step = ['amount', 'greeting'].includes(editSection) ? 1 : 2;
 
   const greetingFields = ['toName', 'fromName', 'message'];
   const commonGreeting = { own: restoredOrder?.draft.ownMessage || '' };
@@ -195,6 +200,9 @@
   function goStep(n) {
     if (n === state.step) return;
     state.step = n;
+    if ([1, 2].includes(history.state?.certificateFormStep)) {
+      try { history.replaceState({ ...history.state, certificateFormStep: n }, ''); } catch {}
+    }
     render();
     fitButton($('payBtn'));
     const top = $('form').getBoundingClientRect().top;
@@ -253,5 +261,27 @@
   ['toName', 'fromName', 'toEmail', 'fromEmail', 'selfEmail'].forEach((id) => $(id).addEventListener('input', () => $(id).classList.remove('is-invalid')));
 
   render();
+  if (editSection) {
+    const target = {
+      amount: $('amount').closest('.nom-row') || $('amount').closest('fieldset'),
+      greeting: $('toName').closest('fieldset'),
+      design: $('designField'),
+      delivery: $('deliveryChoice').parentElement.closest('.field')
+    }[editSection];
+    // Ссылка одноразовая: browser Back / BFCache сохраняют позицию пользователя.
+    const cleanUrl = (source === 'b' ? 'index-b.html' : 'index.html') +
+      (params.get('restore') === 'checkout' ? '?restore=checkout' : '') + '#buy';
+    try { history.replaceState({ ...history.state, certificateFormStep: state.step }, '', cleanUrl); } catch {}
+    let editPending = true;
+    addEventListener('pagehide', () => { editPending = false; }, { once: true });
+    // Ждём картинки и шрифты; поздний переход к #buy не перебивает точную прокрутку.
+    const revealSection = () => Promise.resolve(document.fonts?.ready).then(() => requestAnimationFrame(() => {
+      if (!editPending) return;
+      editPending = false;
+      target?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }));
+    if (document.readyState === 'complete') revealSection();
+    else addEventListener('load', revealSection, { once: true });
+  }
   addEventListener('resize', () => fitButton($('payBtn')));
 })();

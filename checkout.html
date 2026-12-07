@@ -12,7 +12,7 @@
   <link rel="preload" href="fonts/tutu_sans_regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/tutu_sans_demibold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="ticket.css?v=figma-shape-33">
-  <link rel="stylesheet" href="checkout.css?v=checkout-2">
+  <link rel="stylesheet" href="checkout.css?v=checkout-hierarchy-1">
 </head>
 <body>
   <a class="skip-link" href="#checkoutMain">К содержимому</a>
@@ -46,46 +46,48 @@
 
       <div class="checkout-grid">
         <div class="certificate-column">
-          <section class="checkout-card certificate-card" aria-labelledby="certificateTitle">
+          <section class="checkout-card certificate-summary" aria-labelledby="certificateTitle">
             <header class="card-heading certificate-heading">
               <span class="gift-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 14h22v14H5zM3 9h26v6H3zM16 9v19M16 9C10 9 6 8 6 5a3 3 0 0 1 6-1l4 5Zm0 0c6 0 10-1 10-4a3 3 0 0 0-6-1l-4 5Z"/></svg></span>
-              <div><h2 id="certificateTitle">Ваши сертификаты</h2><p id="certificateSubtitle" class="subtle"></p></div>
-              <a class="text-link edit-certificate" href="index-b.html#buy" data-edit-link>Изменить</a>
+              <h2 id="certificateTitle">Ваши сертификаты</h2>
+              <a class="text-link" href="index-b.html?edit=amount#buy" data-edit-link="amount" aria-label="Изменить сумму и количество">Изменить</a>
             </header>
-            <figure class="certificate-figure" aria-label="Выбранное оформление сертификата">
-              <div id="checkoutCertificate" class="tk-box"></div>
-            </figure>
-            <div class="certificate-caption"><span id="designName"></span><span id="certificateCount"></span></div>
+            <dl class="summary-details">
+              <div><dt>Количество</dt><dd id="orderQuantity"></dd></div>
+              <div><dt>Номинал каждого</dt><dd id="orderNominal"></dd></div>
+              <div><dt>Общая сумма</dt><dd id="orderSubtotal"></dd></div>
+            </dl>
           </section>
 
           <div class="certificate-info-grid">
             <section class="checkout-card greeting-card" aria-labelledby="greetingTitle">
-              <header class="card-heading"><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H9l-5 4V5Z"/><path d="M8 9h8M8 13h5"/></svg><h2 id="greetingTitle">Поздравление</h2></header>
+              <header class="card-heading info-heading"><h2 id="greetingTitle">Поздравление</h2><a class="text-link" href="index-b.html?edit=greeting#buy" data-edit-link="greeting" aria-label="Изменить поздравление и имена">Изменить</a></header>
               <dl class="greeting-names" id="greetingNames"></dl>
               <p class="greeting-text" id="greetingText"></p>
               <p class="small-muted" id="sameGreeting" hidden>Одинаковое для всех сертификатов</p>
             </section>
             <section class="checkout-card delivery-card" aria-labelledby="deliveryTitle">
-              <header class="card-heading"><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><h2 id="deliveryTitle">Отправка</h2></header>
+              <header class="card-heading info-heading"><h2 id="deliveryTitle">Отправка</h2><a class="text-link" href="index-b.html?edit=delivery#buy" data-edit-link="delivery" aria-label="Изменить отправку и почту">Изменить</a></header>
               <p class="delivery-lead" id="deliveryLead"></p>
-              <p class="subtle delivery-description" id="deliveryDescription"></p>
+              <dl class="contact-list">
+                <div><dt>Почта получателя</dt><dd id="recipientEmail"></dd><dd class="contact-note" id="recipientEmailNote"></dd></div>
+                <div id="buyerContact"><dt>Ваша почта для чека</dt><dd id="buyerEmail"></dd></div>
+              </dl>
               <div class="delivery-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg><span id="deliveryTime"></span></div>
             </section>
           </div>
+
+          <section class="checkout-card design-card" aria-labelledby="designTitle">
+            <header class="card-heading"><h2 id="designTitle">Дизайн</h2><a class="text-link" href="index-b.html?edit=design#buy" data-edit-link="design" aria-label="Изменить дизайн">Изменить</a></header>
+            <figure class="certificate-figure" aria-label="Выбранное оформление сертификата">
+              <div id="checkoutCertificate" class="tk-box"></div>
+              <figcaption class="certificate-caption" id="designName"></figcaption>
+            </figure>
+          </section>
           <a class="back-link" href="index-b.html#buy" data-edit-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>Вернуться к оформлению</a>
         </div>
 
-        <aside class="payment-column" aria-label="Проверка заказа и оплата">
-          <section class="checkout-card order-card" aria-labelledby="orderTitle">
-            <header class="card-heading"><h2 id="orderTitle">Проверьте данные</h2><a class="text-link" href="index-b.html#buy" data-edit-link>Изменить</a></header>
-            <p class="order-quantity" id="orderQuantity"></p>
-            <div class="order-equation"><span id="orderEquation"></span><strong id="orderSubtotal"></strong></div>
-            <dl class="contact-list">
-              <div><dt>Ваша почта</dt><dd id="buyerEmail"></dd><dd class="contact-note" id="buyerEmailNote"></dd></div>
-              <div><dt>Почта получателя</dt><dd id="recipientEmail"></dd><dd class="contact-note" id="recipientEmailNote"></dd></div>
-            </dl>
-          </section>
-
+        <aside class="payment-column" aria-label="Оплата заказа">
           <section class="checkout-card payment-methods-card" aria-labelledby="paymentTitle">
             <h2 id="paymentTitle">Способ оплаты</h2>
             <fieldset class="payment-methods" id="paymentMethods"><legend class="sr-only">Выберите способ оплаты</legend>
@@ -186,7 +188,7 @@
   <script src="ticket.js?v=photo-crops-1"></script>
   <script src="shared.js?v=photo-crops-1"></script>
   <script src="certificate-design.js?v=photo-crops-1"></script>
-  <script src="checkout-store.js?v=checkout-1"></script>
-  <script src="checkout.js?v=checkout-1"></script>
+  <script src="checkout-store.js?v=checkout-hierarchy-1"></script>
+  <script src="checkout.js?v=checkout-hierarchy-1"></script>
 </body>
 </html>

@@ -88,8 +88,11 @@ window.CertificateCheckout = (() => {
     } catch { return null; }
   }
 
-  function sourceUrl(order, restore = true) {
-    return (order?.source === 'b' ? 'index-b.html' : 'index.html') + (restore ? '?restore=checkout' : '') + '#buy';
+  function sourceUrl(order, restore = true, section = '') {
+    const query = [];
+    if (restore) query.push('restore=checkout');
+    if (['amount', 'greeting', 'design', 'delivery'].includes(section)) query.push('edit=' + section);
+    return (order?.source === 'b' ? 'index-b.html' : 'index.html') + (query.length ? '?' + query.join('&') : '') + '#buy';
   }
 
   return { save, load, sourceUrl };

@@ -23,9 +23,10 @@
   const order = demo ? demoOrder : store?.load();
   const source = order?.source || fallbackSource;
   const sourcePage = source === 'a' ? 'index.html' : 'index-b.html';
-  const editUrl = order && !demo && store ? store.sourceUrl(order, true) : sourcePage + '#buy';
   document.querySelectorAll('[data-source-link]').forEach((link) => { link.href = sourcePage + '#buy'; });
-  document.querySelectorAll('[data-edit-link]').forEach((link) => { link.href = editUrl; });
+  document.querySelectorAll('[data-edit-link]').forEach((link) => {
+    link.href = store ? store.sourceUrl(order || { source }, !!order && !demo, link.dataset.editLink || '') : sourcePage + '#buy';
+  });
 
   if (!order) {
     byId('checkoutEmpty').hidden = false;
@@ -39,8 +40,6 @@
   byId('demoTag').hidden = !demo;
 
   byId('certificateTitle').textContent = order.qty > 1 ? 'Ваши сертификаты' : 'Ваш сертификат';
-  byId('certificateSubtitle').textContent = quantity + ' по ' + money(order.amount);
-  byId('certificateCount').textContent = order.qty > 1 ? '× ' + order.qty : '';
   const design = order.design === 'custom' && order.custom
     ? certificateDesign.renderable(order.custom) : findDesign(order.design);
   tkMount(byId('checkoutCertificate'), 'card', design);
@@ -48,14 +47,13 @@
   byId('designName').textContent = order.design === 'custom' ? 'Свой дизайн' : design.name;
 
   for (const [label, value] of [['Кому', order.toName], ['От кого', order.fromName]]) {
-    if (!value) continue;
     const row = document.createElement('div'), term = document.createElement('dt'), definition = document.createElement('dd');
     term.textContent = label;
-    definition.textContent = value;
+    definition.textContent = value || 'Не указано';
+    definition.classList.toggle('is-empty', !value);
     row.append(term, definition);
     byId('greetingNames').append(row);
   }
-  byId('greetingNames').hidden = !order.toName && !order.fromName;
   byId('greetingText').textContent = order.message || 'Без поздравления';
   byId('greetingText').classList.toggle('is-empty', !order.message);
   byId('sameGreeting').hidden = order.qty === 1 || !order.message;
@@ -68,20 +66,18 @@
     return dateText + ', ' + (order.sendTime || '09:00') + ' мск';
   }
   byId('deliveryLead').textContent = recipient ? 'На почту получателю' : order.qty > 1 ? 'Все сертификаты — вам' : 'Вручить лично';
-  byId('deliveryDescription').textContent = recipient
-    ? 'Отправим сертификат с вашим поздравлением. Чек придёт на вашу почту.'
-    : order.qty > 1 ? 'Отправим сертификаты и чек на вашу почту. Подарки можно переслать или вручить лично.'
-    : 'Отправим сертификат и чек на вашу почту. Подарок можно распечатать и вручить лично.';
   byId('deliveryTime').textContent = deliveryTime();
 
-  byId('orderQuantity').textContent = 'Вы покупаете ' + quantity;
-  byId('orderEquation').textContent = order.qty + ' × ' + money(order.amount);
+  byId('orderQuantity').textContent = quantity;
+  byId('orderNominal').textContent = money(order.amount);
   byId('orderSubtotal').textContent = money(total);
   byId('buyerEmail').textContent = order.buyerEmail;
-  byId('buyerEmailNote').textContent = recipient ? 'Пришлём чек об оплате' : 'Пришлём ' + (order.qty > 1 ? 'сертификаты' : 'сертификат') + ' и чек';
-  byId('recipientEmail').textContent = recipient ? order.recipientEmail : 'Не указана';
-  byId('recipientEmail').classList.toggle('is-empty', !recipient);
-  byId('recipientEmailNote').textContent = recipient ? deliveryTime() : 'Необязательно при отправке себе';
+  const certificateEmail = recipient ? order.recipientEmail : order.buyerEmail;
+  const sameEmail = certificateEmail.toLowerCase() === order.buyerEmail.toLowerCase();
+  byId('recipientEmail').textContent = certificateEmail;
+  byId('buyerContact').hidden = sameEmail;
+  byId('recipientEmailNote').textContent = recipient && !sameEmail ? 'Пришлём сертификат и поздравление'
+    : 'Пришлём ' + (order.qty > 1 ? 'сертификаты' : 'сертификат') + ' и чек';
   byId('totalAmount').textContent = money(total);
   byId('totalCaption').textContent = 'за ' + quantity;
   byId('detailAmount').textContent = money(order.amount);
