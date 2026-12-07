@@ -114,6 +114,7 @@ html.embed,html.embed body{background:#EDEFFF;overflow:hidden}
 
 <script src="ticket.js?v=20261202201017"></script>
 <script src="shared.js?v=20261202201017"></script>
+<script src="certificate-design.js?v=studio-b1"></script>
 <script>
 // Данные сертификата из адреса, например certificate.html?amount=5000&design=meadow&to=Маша&from=Петя&msg=...
 const p = new URLSearchParams(location.search);
@@ -128,7 +129,8 @@ const until = new Date(); until.setMonth(until.getMonth() + CONFIG.validityMonth
 const nbsp = (s) => s.replace(/(^|[\s(«])(в|во|и|к|ко|с|со|о|об|у|на|не|за|по|до|от|из|а|но|я)\s+/gi, '$1$2 ');
 // Открытка и поздравление. Форма присылает новые данные сообщением, лист перерисовывается без перезагрузки
 function renderCert(c) {
-  tkMount($('card'), 'card', findDesign(c.design || CONFIG.defaultDesign));
+  const design = embed && c.custom ? certificateDesign.renderable(c.custom) : findDesign(c.design || CONFIG.defaultDesign);
+  tkMount($('card'), 'card', design);
   tkFill($('card'), {
     amount: c.amount ? fmt(+c.amount) : '— ₽',
     to: real ? c.to : c.to || 'Маша',
@@ -143,7 +145,7 @@ function renderCert(c) {
 let ready = false;
 renderCert({ design: p.get('design'), amount: parseInt(p.get('amount'), 10) || (embed ? 0 : 3000), to: p.get('to'), from: p.get('from'), msg: p.get('msg') });
 addEventListener('message', (e) => {
-  if (e.origin === location.origin && e.data && e.data.type === 'cert') renderCert(e.data);
+  if (embed && e.source === parent && e.origin === location.origin && e.data && e.data.type === 'cert') renderCert(e.data);
 });
 $('code').textContent = p.get('code') || 'XXXX-XXXX-XXXX-XXXX-XXXX';
 $('till').textContent = 'Действует до ' + untilText(until);

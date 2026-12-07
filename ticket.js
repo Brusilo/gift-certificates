@@ -118,8 +118,11 @@ function tkFill(box, f) {
     el.classList.toggle('is-empty', !value && !!placeholder);
   };
   set('amount', f.amount);
-  set('to', f.to, 'Получатель');
-  set('from', f.from, 'Ваше имя');
+  for (const name of ['to', 'from']) {
+    set(name, f[name]);
+    const field = box.querySelector('[data-f="' + name + '"]');
+    if (field) field.parentElement.hidden = !f[name]?.trim();
+  }
   // На обороте только поздравление: имя получателя и дарителя уже есть на лицевой стороне.
   // Без поздравления там крупно «Подарок на поездку»
   const msg = box.querySelector('[data-f="msg"]');

@@ -114,3 +114,6 @@
 /* «Кому» и «От кого» в открытке поверх 3D-предметов */
 .tk-card .tk-who{z-index:6}
 .tk-3d{left:calc(108 * var(--mm));top:calc(22 * var(--mm));width:calc(50 * var(--mm));z-index:5;filter:drop-shadow(0 calc(1.2 * var(--mm)) calc(1.5 * var(--mm)) rgba(1,31,144,.25))}
+
+.tk-who > [hidden]{display:none}
+.tk-who .r{margin-left:auto}

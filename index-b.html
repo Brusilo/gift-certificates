@@ -14,6 +14,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="site.css?v=20261202201017">
 <link rel="stylesheet" href="ticket.css?v=20261202201017">
+<link rel="stylesheet" href="design-studio.css?v=studio-b1">
 </head>
 <body>
 
@@ -43,7 +44,7 @@
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11A2.5 2.5 0 0 1 5.5 4ZM3 8.4v2.4h18V8.4H3Zm3 6.2v1.6h5v-1.6H6Z"/></svg>От&nbsp;100&nbsp;₽</li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 2h2v2h6V2h2v2h1.5A2.5 2.5 0 0 1 21 6.5v12a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-12A2.5 2.5 0 0 1 5.5 4H7V2ZM5 10v8.5c0 .3.2.5.5.5h13c.3 0 .5-.2.5-.5V10H5Z"/></svg>Действует 1&nbsp;год</li>
       </ul>
-      <a class="btn btn-primary hero-cta" href="buy.html">Оформить сертификат</a>
+      <a class="btn btn-primary hero-cta" href="#buy">Оформить сертификат</a>
     </div>
     <div class="hero-art" aria-label="Подарочный сертификат Туту">
       <div class="hero-back tk-box" id="heroBack"></div>
@@ -96,7 +97,172 @@
       <li class="use-step"><span class="use-num">2</span><h3>Выберите открытку и&nbsp;вариант отправки</h3></li>
       <li class="use-step"><span class="use-num">3</span><h3>Оплатите, мы отправим письмо получателю в&nbsp;нужный день или&nbsp;вам, чтобы подарить лично</h3></li>
     </ol>
-    <a class="btn btn-primary how-cta" href="buy.html">Подарить сертификат</a>
+    <a class="btn btn-primary how-cta" href="#buy">Подарить сертификат</a>
+  </div>
+</section>
+
+<section class="section buy" id="buy">
+  <div class="container">
+    <h2>Оформите сертификат</h2>
+
+    <div class="builder">
+      <!-- Телефон: сверху выбранная открытка, весь предпросмотр открывается отдельным экраном -->
+      <div class="pv-mini">
+        <div class="tk-box pv-tk" id="pvMini"></div>
+        <button type="button" class="pv-open" id="pvOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Предпросмотр</button>
+      </div>
+      <form class="form form-a" id="form" novalidate>
+        <!-- Два шага на этой же странице: переключаются кнопками сверху и «Далее» / «Назад» -->
+        <div class="fsteps" role="tablist" aria-label="Шаги оформления">
+          <button type="button" class="fstep" data-go="1" role="tab"><span>1</span><b class="fstep-t">Номинал и&nbsp;поздравление</b></button>
+          <button type="button" class="fstep" data-go="2" role="tab"><span>2</span><b class="fstep-t">Оформление и&nbsp;отправка</b></button>
+        </div>
+
+        <div class="fpart" data-part="1">
+        <fieldset class="field">
+          <legend class="sr-only">Номинал</legend>
+          <div class="nom-row">
+            <span class="field-title nom-t" aria-hidden="true">Номинал</span>
+            <span class="field-title qty-t" id="qtyLabel">Количество</span>
+            <div class="float-field"><input class="float-input" id="amount" inputmode="numeric" autocomplete="off" placeholder=" " value="1 000"><label for="amount">Любая сумма от&nbsp;100 до&nbsp;200&nbsp;000&nbsp;₽</label></div>
+            <div class="qty-seg" role="group" aria-labelledby="qtyLabel"><button type="button" id="qtyMinus" aria-label="Меньше"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><input id="qty" inputmode="numeric" autocomplete="off" value="1" aria-label="Количество сертификатов"><button type="button" id="qtyPlus" aria-label="Больше"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+            <div class="chips" id="amountChips">
+              <button type="button" class="chip" data-amount="1000">1&nbsp;000&nbsp;₽</button>
+              <button type="button" class="chip" data-amount="3000">3&nbsp;000&nbsp;₽</button>
+              <button type="button" class="chip" data-amount="5000">5&nbsp;000&nbsp;₽</button>
+              <button type="button" class="chip" data-amount="10000">10&nbsp;000&nbsp;₽</button>
+              <button type="button" class="chip" data-amount="25000">25&nbsp;000&nbsp;₽</button>
+              <button type="button" class="chip" data-amount="50000">50&nbsp;000&nbsp;₽</button>
+            </div>
+            <p class="enough" id="amountEnough" aria-live="polite"></p>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend class="field-title greeting-heading"><span>Поздравление</span>
+            <span id="greetingOptions" class="greeting-segments" role="radiogroup" aria-label="Поздравления для сертификатов" aria-hidden="true" inert>
+              <label><input type="radio" name="greetingMode" value="common" checked><span>Одинаковые</span></label>
+              <label><input type="radio" name="greetingMode" value="individual"><span>Разные</span></label>
+            </span>
+          </legend>
+          <div id="commonFields">
+          <div class="two">
+            <div>
+              <label class="label" for="toName">Кому</label>
+              <input class="input" id="toName" maxlength="40" placeholder="Имя получателя (необязательно)">
+              <p class="err" id="toNameErr" hidden></p>
+            </div>
+            <div>
+              <label class="label" for="fromName">От кого</label>
+              <input class="input" id="fromName" maxlength="80" placeholder="Ваше имя (необязательно)">
+              <p class="err" id="fromNameErr" hidden></p>
+            </div>
+          </div>
+          <div class="msg-box"><textarea class="input" id="message" maxlength="200" aria-label="Текст поздравления" placeholder="Напишите пару слов или выберите готовый текст"></textarea><div class="counter"><span id="msgCount">0</span> / 200</div></div>
+          <div class="chips templates" id="templates"></div>
+          </div>
+          <div id="individualFields"></div>
+        </fieldset>
+        <button type="button" class="btn btn-primary fnext" data-go="2">Далее</button>
+        </div>
+
+        <div class="fpart" data-part="2" hidden>
+        <fieldset class="field">
+          <legend class="field-title">Как подарить</legend>
+          <div class="radio-cards">
+            <label class="radio-card">
+              <input type="radio" name="delivery" value="recipient" checked>
+              <b>На&nbsp;почту получателю</b>
+              <span id="recipientHint">Отправим сразу или в&nbsp;выбранный день</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="delivery" value="self">
+              <b>Вручу лично</b>
+              <span id="selfHint">Пришлём сертификат вам на почту</span>
+            </label>
+          </div>
+
+          <!-- Оформление: открытка для письма и листа А4 -->
+          <div class="pick sub" id="designField">
+            <span class="label pick-label" id="designLabel">Открытка</span>
+            <div class="designs" id="designs" role="group" aria-labelledby="designLabel"></div>
+            <div class="studio-actions">
+              <button type="button" class="chip" id="useCustomDesign" aria-pressed="false" hidden>Мой дизайн</button>
+              <button type="button" class="chip" id="openDesignStudio" aria-haspopup="dialog">Создать свой дизайн</button>
+            </div>
+          </div>
+
+          <div class="sub" id="recipientBlock">
+            <span class="label">Когда отправить</span>
+            <div class="chips" id="whenChips">
+              <button type="button" class="chip" data-when="now" aria-pressed="true">Сразу после оплаты</button>
+              <button type="button" class="chip" data-when="date" aria-pressed="false">Выбрать день и&nbsp;время</button>
+            </div>
+            <div class="when-row" id="dateRow" hidden>
+              <input type="hidden" id="sendDate">
+              <input type="hidden" id="sendTime" value="09:00">
+            </div>
+            <div class="two sub">
+              <div>
+                <label class="label" for="toEmail">Почта получателя</label>
+                <input class="input" id="toEmail" type="email" autocomplete="off" placeholder="name@mail.ru">
+                <p class="err" id="toEmailErr" hidden></p>
+              </div>
+              <div>
+                <label class="label" for="fromEmail">Ваша почта</label>
+                <input class="input" id="fromEmail" type="email" autocomplete="email" placeholder="name@mail.ru">
+                <p class="field-hint">Пришлём на&nbsp;неё чек</p><p class="err" id="fromEmailErr" hidden></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="sub" id="selfBlock" hidden>
+            <label class="label" for="selfEmail">Ваша почта</label>
+            <input class="input" id="selfEmail" type="email" autocomplete="email" placeholder="name@mail.ru">
+            <p class="field-hint" id="selfEmailHint">Пришлём ссылку на сертификат и чек</p><p class="err" id="selfEmailErr" hidden></p>
+          </div>
+        </fieldset>
+
+        <div class="pay">
+          <div class="pay-row"><button type="button" class="btn fback" data-go="1" aria-label="Назад к поздравлению"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="submit" class="btn btn-primary" id="payBtn">Оплатить</button></div>
+          <p class="pay-note">Сертификат действует 1&nbsp;год со&nbsp;дня покупки. Остаток суммы не&nbsp;сгорает. <a href="https://www.tutu.ru/2read/legal_information/sertificat/">Правила</a></p>
+        </div>
+        </div>
+      </form>
+
+      <aside class="preview" aria-label="Предпросмотр сертификата">
+        <div class="preview-head"><p class="preview-title">Так увидит получатель</p><button type="button" class="pv-close" id="pvClose" aria-label="Закрыть предпросмотр"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+        <!-- На почту: письмо как в шаблонах писем Туту. Собрано в настоящих размерах письма (колонка 600 px) и уменьшено под ширину панели -->
+        <div id="emailPreview">
+          <div class="mail-fit" id="mailFit">
+          <div class="mail" id="mail">
+            <div class="tk-box pv-tk mail-cover" id="pvFront"></div>
+            <div class="mail-card">
+              <p class="mail-wish" id="letterMsg"></p>
+              <div class="mail-code"><div class="mail-code-l"><span>Код сертификата</span><span class="mail-till" id="certValid"></span></div><b>XXXX-XXXX-XXXX-XXXX-XXXX</b></div>
+              <span class="mail-btn" aria-disabled="true">Открыть сертификат</span>
+            </div>
+            <div class="mail-card">
+              <p class="mail-h">Как использовать</p>
+              <ol class="mail-steps">
+                <li><img src="assets/letter/digit-1.png" width="34" height="36" alt="1"><span>Выберите билеты, отель или авто на&nbsp;<a href="https://www.tutu.ru/" target="_blank" rel="noopener">tutu.ru</a> или в&nbsp;<a href="https://c.tutu.ru/mobileapp" target="_blank" rel="noopener">приложении Туту</a>.</span></li>
+                <li><img src="assets/letter/digit-2.png" width="34" height="36" alt="2"><span>При оплате нажмите «Промокоды и&nbsp;сертификаты» над кнопкой «Оплатить» и&nbsp;введите код.</span></li>
+                <li><img src="assets/letter/digit-3.png" width="34" height="36" alt="3"><span>Если заказ дороже сертификата, доплатите картой. Если дешевле, остаток отправим новым сертификатом.</span></li>
+              </ol>
+            </div>
+            <div class="mail-card">
+              <p class="mail-h">Любые направления и&nbsp;даты</p>
+              <div class="mail-modes"><span><i><img src="assets/letter/train.svg" alt=""></i>Поезда</span><span><i><img src="assets/letter/plane.svg" alt=""></i>Самолёты</span><span><i><img src="assets/letter/bus.svg" alt=""></i>Автобусы</span><span><i><img src="assets/letter/bed.svg" alt=""></i>Отели</span><span><i><img src="assets/letter/car.svg" alt=""></i>Аренда авто</span></div>
+            </div>
+          </div>
+          </div>
+        </div>
+        <!-- Вручу лично, лист А4: тот же лист, что уходит в PDF -->
+        <div id="a4Preview" hidden>
+          <iframe class="pv-a4" id="pvA4" scrolling="no" title="Лист А4 для печати" loading="lazy"></iframe>
+        </div>
+      </aside>
+    </div>
   </div>
 </section>
 
@@ -110,7 +276,7 @@
       </details>
       <details>
         <summary>Как получатель узнает о&nbsp;подарке?</summary>
-        <p>Если вы отправляете сертификат на&nbsp;почту, письмо придёт получателю сразу после оплаты или в&nbsp;выбранный день, а&nbsp;вам на&nbsp;почту придёт чек об&nbsp;оплате. В&nbsp;письме будут открытка, поздравление, код сертификата и&nbsp;срок действия. Если хотите вручить подарок лично, пришлём вам PDF для печати и&nbsp;чек.</p>
+        <p>Если вы отправляете сертификат на&nbsp;почту, письмо придёт получателю сразу после оплаты или в&nbsp;выбранный день, а&nbsp;вам на&nbsp;почту придёт чек об&nbsp;оплате. В&nbsp;письме будут открытка, поздравление, код сертификата и&nbsp;срок действия. Если хотите вручить подарок лично, пришлём вам ссылку на сертификат и&nbsp;чек.</p>
       </details>
       <details>
         <summary>Как воспользоваться сертификатом?</summary>
@@ -210,6 +376,35 @@
   </div>
 </footer>
 
+<dialog id="designStudio" aria-labelledby="studioTitle">
+  <header class="studio-head">
+    <h2 id="studioTitle">Конструктор открытки</h2>
+    <button type="button" class="studio-close" id="studioClose" aria-label="Закрыть конструктор" autofocus>×</button>
+  </header>
+  <div class="studio-body" id="studioScroll">
+    <figure class="studio-preview">
+      <figcaption>Предпросмотр открытки</figcaption>
+      <div class="tk-box" id="studioPreview"></div>
+    </figure>
+    <div class="studio-controls">
+      <fieldset class="studio-options" id="studioScenes"><legend>Фотография</legend></fieldset>
+      <div class="studio-uploads">
+        <label for="studioFile">Загрузить своё фото</label>
+        <input type="file" id="studioFile" accept="image/jpeg,image/png,image/webp" aria-describedby="studioFileHint studioStatus">
+        <p class="studio-meta" id="studioFileHint">JPG, PNG или WebP до 10 МБ</p>
+        <p class="studio-meta" id="studioStatus" role="status"></p>
+        <button type="button" class="chip studio-remove" id="studioRemove" hidden>Убрать своё фото</button>
+      </div>
+      <fieldset class="studio-options" id="studioLayouts"><legend>Расположение фото</legend></fieldset>
+      <fieldset class="studio-options" id="studioColors"><legend>Цвет открытки</legend></fieldset>
+    </div>
+  </div>
+  <footer class="studio-footer">
+    <button type="button" class="btn studio-secondary" id="studioCancel">Отменить</button>
+    <button type="button" class="btn btn-primary" id="studioApply">Применить дизайн</button>
+  </footer>
+</dialog>
+
 <dialog id="protoDialog">
   <h3 id="protoTitle">Это прототип</h3>
   <div id="protoBody"></div>
@@ -217,7 +412,10 @@
 </dialog>
 
 <script src="ticket.js?v=20261202201017"></script>
-<script src="shared.js?v=20261202201017"></script>
+<script src="shared.js?v=studio-b1"></script>
 <script src="landing.js?v=20261202201017"></script>
+<script src="certificate-design.js?v=studio-b1"></script>
+<script src="design-studio.js?v=studio-b1"></script>
+<script src="buy-inline.js?v=studio-b1"></script>
 </body>
 </html>
