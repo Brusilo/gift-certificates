@@ -4,69 +4,12 @@
 
   const greetingFields = ['toName', 'fromName', 'message'];
   const commonGreeting = {};
-  const greetings = [];
-  let individual = false;
-  let activeIndex = 0;
-  const separate = () => individual && state.qty > 1;
-  const currentGreeting = () => separate() ? greetings[activeIndex] : commonValue();
-
-  const template = $('commonFields').cloneNode(true);
-  const panels = [];
   const commonValue = () => Object.fromEntries(greetingFields.map(id => [id, $(id).value]));
-
-  function addPanel(index) {
-    const draft = { ...commonValue(), own: commonGreeting.own };
-    greetings.push(draft);
-    const panel = template.cloneNode(true);
-    panel.removeAttribute('id');
-    panel.className = 'individual-greeting';
-    const suffix = '-' + (index + 1);
-    panel.querySelectorAll('[id]').forEach(el => { el.id += suffix; });
-    panel.querySelectorAll('[for]').forEach(el => { el.htmlFor += suffix; });
-    const title = document.createElement('h3');
-    title.className = 'greeting-number';
-    title.textContent = 'Сертификат ' + (index + 1);
-    panel.prepend(title);
-    $('individualFields').append(panel);
-    greetingFields.forEach(id => { $(id + suffix).value = draft[id]; });
-    const msg = $('message' + suffix);
-    const sync = initTemplates(changed, () => draft, $('templates' + suffix), msg);
-    function changed() {
-      greetingFields.forEach(id => { draft[id] = $(id + suffix).value; });
-      $('msgCount' + suffix).textContent = msg.value.length;
-      sync();
-      activeIndex = index;
-      render();
-    }
-    $('msgCount' + suffix).textContent = msg.value.length;
-    sync();
-    panel.addEventListener('input', changed);
-    panel.addEventListener('focusin', () => { activeIndex = index; render(); });
-    panels.push(panel);
-  }
-
-  function syncGreetingPanels() {
-    while (separate() && panels.length < state.qty) addPanel(panels.length);
-    activeIndex = Math.min(activeIndex, state.qty - 1);
-    panels.forEach((panel, i) => { panel.hidden = !separate() || i >= state.qty; });
-    $('commonFields').hidden = separate();
-    const group = $('greetingOptions');
-    group.inert = state.qty === 1;
-    group.setAttribute('aria-hidden', group.inert);
-    group.querySelector(separate() ? '[value=individual]' : '[value=common]').checked = true;
-  }
-
-  $('greetingOptions').addEventListener('change', event => {
-    individual = event.target.value === 'individual';
-    syncGreetingPanels();
-    render();
-  });
 
   let deliveryBeforeMany = null;
   const setDelivery = (v) => { state.delivery = v; document.querySelector(`input[name="delivery"][value="${v}"]`).checked = true; };
   initQty((n) => {
     state.qty = n;
-    syncGreetingPanels();
     if (n > 1 && state.delivery === 'recipient') { deliveryBeforeMany = 'recipient'; setDelivery('self'); }
     if (n === 1 && deliveryBeforeMany) { setDelivery(deliveryBeforeMany); deliveryBeforeMany = null; }
     render();
@@ -82,8 +25,8 @@
   if ($('designStudio')) initDesignStudio({
     fields: () => ({
       amount: amountValid() ? fmt(state.amount) : '— ₽',
-      to: currentGreeting().toName.trim(),
-      from: currentGreeting().fromName.trim()
+      to: commonValue().toName.trim(),
+      from: commonValue().fromName.trim()
     }),
     onApply: (custom) => {
       state.custom = custom;
@@ -177,9 +120,9 @@
     $('dateRow').hidden = state.when !== 'date';
 
     // Срок по правилам считается со дня покупки, даже при отложенной отправке
-    const toName = currentGreeting().toName.trim();
-    const fromName = currentGreeting().fromName.trim();
-    const msg = currentGreeting().message.trim();
+    const toName = commonValue().toName.trim();
+    const fromName = commonValue().fromName.trim();
+    const msg = commonValue().message.trim();
     const until = new Date(today);
     until.setMonth(until.getMonth() + CONFIG.validityMonths);
     // Имя не склоняем: «для Ани» автоматически не собрать, поэтому пишем как ввели
@@ -248,16 +191,14 @@
 
 
     const toRecipient = state.delivery === 'recipient';
-    const orderGreetings = Array.from({ length: state.qty }, (_, i) => {
-      const item = separate() ? greetings[i] : commonValue();
-      return ['Сертификат ' + (i + 1), item.toName?.trim() && 'Кому: ' + item.toName.trim(),
-        item.fromName?.trim() && 'От кого: ' + item.fromName.trim(), item.message?.trim()].filter(Boolean).join(' · ');
-    });
+    const item = commonValue();
+    const orderGreeting = [item.toName.trim() && 'Кому: ' + item.toName.trim(),
+      item.fromName.trim() && 'От кого: ' + item.fromName.trim(), item.message.trim()].filter(Boolean).join(' · ');
     showProto('Здесь будет оплата', [
       state.qty > 1 ? `${certs(state.qty)} по ${fmt(state.amount)}, итого ${fmt(state.qty * state.amount)}` : 'Номинал: ' + fmt(state.amount),
       (toRecipient ? 'Открытка: ' : 'Лист А4, открытка: ') + selectedDesign().name,
       toRecipient ? 'Отправка получателю: ' + whenText() : state.qty > 1 ? `Пришлём ${certs(state.qty)} вам на почту` : 'Пришлём сертификат вам на почту',
-      ...orderGreetings,
+      ...(orderGreeting ? [(state.qty > 1 ? 'Поздравление для всех сертификатов: ' : 'Поздравление: ') + orderGreeting] : []),
     ]);
   });
 
