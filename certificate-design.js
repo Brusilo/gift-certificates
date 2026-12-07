@@ -31,7 +31,7 @@ const certificateDesign = (() => {
   const shapes = {
     frame: { name: 'Волна' },
     step: { name: 'Ступенька' },
-    window: { name: 'Мягкий скос' },
+    window: { name: 'Окошко' },
     steps: { name: 'Ступени' },
     full: { name: 'Без формы' }
   };
