@@ -38,6 +38,16 @@ const certificateDesign = (() => {
     angle: { name: 'Скос' },
     ledge: { name: 'Выступ' },
     shelf: { name: 'Сложный край' },
+    softEdge: { name: 'Мягкая волна' },
+    notch: { name: 'Выемка' },
+    wave: { name: 'Волна' },
+    curve: { name: 'Дуга' },
+    diagonal: { name: 'Диагональ' },
+    shoulder: { name: 'Плавный уступ' },
+    doubleStep: { name: 'Два уступа' },
+    roundedCorner: { name: 'Скруглённый край' },
+    scoop: { name: 'Изгиб с выемкой' },
+    bentEdge: { name: 'Ломаный край' },
     full: { name: 'Без формы' }
   };
   const defaults = { color: 'violet', customColor: '#A181FF', scene: 'meadow', layout: 'frame', photo: '', revision: 0 };
