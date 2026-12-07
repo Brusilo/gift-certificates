@@ -12,7 +12,7 @@
   <link rel="preload" href="fonts/tutu_sans_regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/tutu_sans_demibold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="ticket.css?v=figma-shape-33">
-  <link rel="stylesheet" href="checkout.css?v=checkout-compact-1">
+  <link rel="stylesheet" href="checkout.css?v=checkout-fields-1">
 </head>
 <body>
   <a class="skip-link" href="#checkoutMain">К содержимому</a>
@@ -59,7 +59,10 @@
 
           <section class="checkout-card review-section review-delivery" aria-labelledby="deliveryTitle">
             <header class="card-heading info-heading"><h2 id="deliveryTitle">Отправка</h2><a class="text-link" href="index-b.html?edit=delivery#buy" data-edit-link="delivery" aria-label="Изменить отправку и почту">Изменить</a></header>
-            <p class="delivery-meta"><span id="deliveryLead"></span> — <span id="deliveryTime"></span></p>
+            <dl class="delivery-details">
+              <div><dt>Куда отправить</dt><dd id="deliveryLead"></dd></div>
+              <div><dt>Время отправки</dt><dd id="deliveryTime"></dd></div>
+            </dl>
             <dl class="contact-list" id="deliveryContacts">
               <div id="recipientContact"><dt>Почта получателя</dt><dd id="recipientEmail"></dd><dd class="contact-note" id="recipientEmailNote"></dd></div>
               <div id="buyerContact"><dt>Ваша почта</dt><dd id="buyerEmail"></dd><dd class="contact-note" id="buyerEmailNote"></dd></div>
@@ -185,6 +188,6 @@
   <script src="shared.js?v=conditions-1"></script>
   <script src="certificate-design.js?v=photo-crops-1"></script>
   <script src="checkout-store.js?v=checkout-hierarchy-1"></script>
-  <script src="checkout.js?v=checkout-compact-1"></script>
+  <script src="checkout.js?v=checkout-fields-1"></script>
 </body>
 </html>

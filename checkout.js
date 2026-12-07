@@ -25,7 +25,7 @@
   const sourcePage = source === 'a' ? 'index.html' : 'index-b.html';
   const sourceLink = (path) => {
     const url = new URL(path, location.href);
-    url.searchParams.set('v', 'checkout-compact-1');
+    url.searchParams.set('v', 'checkout-fields-1');
     return url.href;
   };
   document.querySelectorAll('[data-source-link]').forEach((link) => { link.href = sourceLink(sourcePage + '#buy'); });
@@ -63,9 +63,9 @@
   byId('sameGreeting').hidden = order.qty === 1 || !order.message;
 
   function deliveryTime() {
-    if (!recipient || order.when !== 'date') return 'сразу после оплаты';
+    if (!recipient || order.when !== 'date') return 'Сразу после оплаты';
     const date = new Date(order.sendDate + 'T12:00:00');
-    if (Number.isNaN(date.getTime())) return 'в выбранный день';
+    if (Number.isNaN(date.getTime())) return 'В выбранный день';
     const dateText = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
     return dateText + ', ' + (order.sendTime || '09:00') + ' мск';
   }

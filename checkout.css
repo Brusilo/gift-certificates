@@ -55,13 +55,15 @@ h2{font-size:22px;font-weight:600;line-height:1.25;letter-spacing:-.15px}
 .info-heading{align-items:baseline;gap:12px}
 .info-heading h2{font-size:20px;line-height:28px;font-weight:600;letter-spacing:0}
 .info-heading .text-link{font-size:16px;line-height:24px;font-weight:400}
-.summary-details,.contact-list,.greeting-names{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px}
-.summary-details>div,.contact-list>div,.greeting-names>div{min-width:0}
-.summary-details dt,.contact-list dt,.greeting-names dt{font:inherit;color:var(--checkout-muted);margin-bottom:4px}
-.summary-details dd,.contact-list dd,.greeting-names dd{font:inherit;color:var(--checkout-text);overflow-wrap:anywhere}
-.delivery-meta{font:inherit;color:var(--checkout-text);margin-top:16px;overflow-wrap:anywhere}
+.summary-details,.delivery-details,.contact-list,.greeting-names{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px}
+.summary-details>div,.delivery-details>div,.contact-list>div,.greeting-names>div{min-width:0}
+.summary-details dt,.delivery-details dt,.contact-list dt,.greeting-names dt{font:inherit;color:var(--checkout-muted);margin-bottom:4px}
+.summary-details dd,.delivery-details dd,.contact-list dd,.greeting-names dd{font:inherit;color:var(--checkout-text);overflow-wrap:anywhere}
+.delivery-details,.contact-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+.contact-list.single-contact{grid-template-columns:minmax(0,1fr)}
 .contact-list .contact-note{font:inherit;color:var(--checkout-muted);margin-top:4px}
-.greeting-names{grid-template-columns:repeat(2,minmax(0,1fr))}
+.greeting-names{display:flex;flex-wrap:wrap;align-items:flex-start;column-gap:32px;row-gap:16px}
+.greeting-names>div{flex:0 1 auto;max-width:calc((100% - 32px)/2)}
 .greeting-names .is-empty,.greeting-text.is-empty{color:var(--checkout-muted)}
 .greeting-message{margin-top:16px}
 .greeting-message .field-label{font:inherit;color:var(--checkout-muted);margin-bottom:4px}
@@ -214,4 +216,5 @@ h2{font-size:22px;font-weight:600;line-height:1.25;letter-spacing:-.15px}
 
 @media(max-width:650px){
   .checkout-card.review-section{padding:20px}
+  .delivery-details,.contact-list{grid-template-columns:minmax(0,1fr)}
 }
