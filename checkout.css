@@ -59,6 +59,7 @@ h2{font-size:22px;font-weight:600;line-height:1.25;letter-spacing:-.15px}
 .summary-details>div,.delivery-details>div,.contact-list>div,.greeting-names>div{min-width:0}
 .summary-details dt,.delivery-details dt,.contact-list dt,.greeting-names dt{font:inherit;color:var(--checkout-muted);margin-bottom:4px}
 .summary-details dd,.delivery-details dd,.contact-list dd,.greeting-names dd{font:inherit;color:var(--checkout-text);overflow-wrap:anywhere}
+.summary-details{grid-template-columns:max-content minmax(0,max-content);column-gap:32px}
 .delivery-details,.contact-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
 .contact-list.single-contact{grid-template-columns:minmax(0,1fr)}
 .contact-list .contact-note{font:inherit;color:var(--checkout-muted);margin-top:4px}
@@ -216,5 +217,6 @@ h2{font-size:22px;font-weight:600;line-height:1.25;letter-spacing:-.15px}
 
 @media(max-width:650px){
   .checkout-card.review-section{padding:20px}
+  .summary-details{column-gap:16px}
   .delivery-details,.contact-list{grid-template-columns:minmax(0,1fr)}
 }
