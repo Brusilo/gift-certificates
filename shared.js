@@ -98,7 +98,9 @@ function mountHero() {
   tkMount($('heroBack'), 'card', { ...findDesign('meadow'), id: 'hero-back' });
   $('heroBack').firstElementChild.classList.add('no-who');
   tkFill($('heroBack'), { amount: fmt(5000) });
-  tkMount($('heroFront'), 'card', { id: 'hero-front', main: '#011F90', blob: 'blob-pool.jpg' }); tkFill($('heroFront'), { amount: fmt(10000), to: 'Маша', from: 'Петя' });
+  tkMount($('heroFront'), 'card', { id: 'hero-front', main: '#011F90', blob: 'blob-pool.jpg' });
+  $('heroFront').querySelector('.tk-stk-w').textContent = 'впечатления';
+  tkFill($('heroFront'), { amount: 'Дарите', to: 'Маша', from: 'Петя' });
 }
 
 // Карточка «Кому подарить»: фото, фиолетовая волна, заголовок и подпись
