@@ -30,6 +30,8 @@ const TK_ROUNDED_CORNER = 'M80 0 H165 V99 H72 C62 99 57 94 60 85 L72 49 C75 40 7
 const TK_SCOOP = 'M90 0 H165 V99 H83 C71 99 66 93 69 84 C73 72 67 66 57 61 C44 55 39 46 43 37 C48 26 62 23 76 23 C86 23 91 15 90 0 Z';
 const TK_BENT_EDGE = 'M101 0 H165 V99 H61 C55 99 52 94 56 88 L70 68 C74 61 71 57 64 57 H40 C33 57 31 52 35 45 L58 13 C62 7 68 7 75 7 H94 C100 7 103 4 101 0 Z';
 // Контур из «Дизайношная (Copy)», страница «Новая графика гайд».
+// Keep edge-aligned masks inside the SVG viewport to avoid a subpixel seam.
+const TK_PHOTO_VIEWBOX = '0.75 0.75 163.5 97.5';
 let tkUid = 0;
 
 // В готовых вариантах используются имена файлов, в конструкторе — готовый путь
@@ -66,7 +68,7 @@ function tkCustomPhoto(d) {
   const id = 'tkc' + (++tkUid);
   const [x, y, width, height] = shape.bounds;
   const align = /^x(?:Min|Mid|Max)Y(?:Min|Mid|Max)$/.test(d.photoAlign) ? d.photoAlign : 'xMidYMid';
-  return `<svg class="tk-art tk-photo tk-custom-photo" style="width:100%;height:100%" viewBox="0.2 0.2 164.6 98.6" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="${id}">${shape.path}</clipPath></defs>`
+  return `<svg class="tk-art tk-photo tk-custom-photo" style="width:100%;height:100%" viewBox="${TK_PHOTO_VIEWBOX}" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="${id}">${shape.path}</clipPath></defs>`
     + `<image href="${d.photo}" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="${align} slice" clip-path="url(#${id})"/></svg>`;
 }
 
