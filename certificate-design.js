@@ -29,10 +29,15 @@ const certificateDesign = (() => {
   };
   // Те же фирменные контуры, которые используются в готовых сертификатах.
   const shapes = {
-    frame: { name: 'Волна' },
+    frame: { name: 'Мягкий край' },
     step: { name: 'Ступенька' },
     window: { name: 'Карточка' },
-    steps: { name: 'Ступени' },
+    steps: { name: 'Две ступени' },
+    flow: { name: 'Плавная форма' },
+    swoop: { name: 'Изгиб' },
+    angle: { name: 'Скос' },
+    ledge: { name: 'Выступ' },
+    shelf: { name: 'Сложный край' },
     full: { name: 'Без формы' }
   };
   const defaults = { color: 'violet', customColor: '#A181FF', scene: 'meadow', layout: 'frame', photo: '', revision: 0 };
