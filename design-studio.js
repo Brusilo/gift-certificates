@@ -59,20 +59,29 @@ function initDesignStudio({ fields, onApply, onSelect }) {
         visual.innerHTML = '<svg viewBox="0 0 40 30"><rect x="3" y="3" width="34" height="24" rx="4"/><path d="m4 24 10-10 7 7 5-5 10 10M5 4l30 22"/></svg>';
       }
     } else if (group === 'layout') {
-      // Контуры одинакового цвета: не меняются вместе с фото и палитрой.
-      const photo = 'assets/ticket/studio-tents.webp';
-      const masked = (id, path, viewBox) => `<svg viewBox="${viewBox}" role="presentation"><defs><clipPath id="studio-shape-${id}">${path}</clipPath></defs><image href="${photo}" x="0" y="0" width="165" height="99" preserveAspectRatio="xMidYMid slice" clip-path="url(#studio-shape-${id})"/></svg>`;
+      // Миниатюры повторяют зелёные фото-блоки из графики Figma: фон фирменный, форма яркая и крупная.
+      const masked = (path) => '<svg viewBox="0 0 165 99" role="presentation"><rect width="165" height="99" rx="14" fill="#A181FF"/><g fill="#D0FF1A">' + path + '</g></svg>';
       const icons = {
-        frame: masked('frame', '<path d="' + TK_CARD + '" transform="translate(24 0) scale(2.35 2.75)"/>', '20 0 125 99'),
-        step: masked('step', '<path d="' + TK_STEP + '"/>', '86 0 79 75'),
-        window: masked('window', '<path d="' + TK_FIGMA_WINDOW + '" transform="translate(75 9) scale(.22)"/>', '70 8 96 82'),
-        steps: masked('steps', '<path d="' + TK_STEP + '"/><path d="' + TK_LOW + '"/>', '0 0 165 99'),
-        flow: masked('flow', '<path d="' + TK_FLOW + '"/>', '0 0 165 99'),
-        swoop: masked('swoop', '<path d="' + TK_SWOOP + '"/>', '60 0 105 99'),
-        angle: masked('angle', '<path d="' + TK_ANGLE + '"/>', '60 0 105 99'),
-        ledge: masked('ledge', '<path d="' + TK_LEDGE + '"/>', '0 0 165 99'),
-        shelf: masked('shelf', '<path d="' + TK_SHELF + '"/>', '30 0 135 99'),
-        full: '<svg viewBox="0 0 165 99" role="presentation"><image href="' + photo + '" x="0" y="0" width="165" height="99" preserveAspectRatio="xMidYMid slice"/></svg>'
+        frame: masked('<path d="' + TK_CARD + '" transform="translate(24 0) scale(2.35 2.75)"/>'),
+        step: masked('<path d="' + TK_STEP + '" transform="translate(-12 0) scale(1.1 1.25)"/>'),
+        window: masked('<path d="' + TK_FIGMA_WINDOW + '" transform="translate(75 9) scale(.22)"/>'),
+        steps: masked('<path d="' + TK_STEP + '"/><path d="' + TK_LOW + '"/>'),
+        flow: masked('<path d="' + TK_FLOW + '"/>'),
+        swoop: masked('<path d="' + TK_SWOOP + '"/>'),
+        angle: masked('<path d="' + TK_ANGLE + '"/>'),
+        ledge: masked('<path d="' + TK_LEDGE + '"/>'),
+        shelf: masked('<path d="' + TK_SHELF + '"/>'),
+        softEdge: masked('<path d="' + TK_SOFT_EDGE + '"/>'),
+        notch: masked('<path d="' + TK_NOTCH + '"/>'),
+        wave: masked('<path d="' + TK_WAVE + '"/>'),
+        curve: masked('<path d="' + TK_CURVE + '"/>'),
+        diagonal: masked('<path d="' + TK_DIAGONAL + '"/>'),
+        shoulder: masked('<path d="' + TK_SHOULDER + '"/>'),
+        doubleStep: masked('<path d="' + TK_DOUBLE_STEP + '"/>'),
+        roundedCorner: masked('<path d="' + TK_ROUNDED_CORNER + '"/>'),
+        scoop: masked('<path d="' + TK_SCOOP + '"/>'),
+        bentEdge: masked('<path d="' + TK_BENT_EDGE + '"/>'),
+        full: '<svg viewBox="0 0 165 99" role="presentation"><image href="assets/ticket/studio-tents.webp" x="0" y="0" width="165" height="99" preserveAspectRatio="xMidYMid slice"/></svg>'
       };
       visual.innerHTML = icons[key];
     } else {
