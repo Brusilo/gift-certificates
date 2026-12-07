@@ -27,6 +27,13 @@ function initDesignStudio({ fields, onApply, onSelect }) {
     layouts.querySelectorAll('input').forEach((radio) => { radio.checked = radio.value === draft.layout; });
     layouts.disabled = !hasPhoto;
     palettes.disabled = fullPhoto;
+    const thumbnail = $('studioUploadThumb');
+    thumbnail.hidden = !draft.photo;
+    if (draft.photo) {
+      if (thumbnail.getAttribute('src') !== draft.photo) thumbnail.src = draft.photo;
+    } else {
+      thumbnail.removeAttribute('src');
+    }
     $('studioRemove').hidden = !draft.photo;
     $('studioUploadText').textContent = draft.photo ? 'Заменить своё фото' : 'Загрузить своё фото';
     customColor.value = draft.customColor || certificateDesign.defaults.customColor;
