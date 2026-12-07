@@ -185,7 +185,7 @@ function initDesignStudio({ fields, onApply, onSelect }) {
       draft.baseDefault = false;
       uploadedPhoto = photo;
       draft.photo = photo;
-      status.textContent = 'Ваше фото добавлено';
+      status.textContent = '';
       updatePreview();
     } catch {
       if (request === upload) {
