@@ -15,7 +15,7 @@ const certificateDesign = (() => {
     pool: { name: 'Бассейн', file: 'studio-pool.webp', position: '50% 15%', align: 'xMidYMin' },
     dog: { name: 'Собака на пляже', file: 'studio-dog.webp', position: '85% 50%', align: 'xMaxYMid' },
     tents: { name: 'Палатки у озера', file: 'studio-tents.webp' },
-    lake: { name: 'Горное озеро', file: 'studio-lake.webp' },
+    mountains: { name: 'В горах', file: 'studio-photobank-1537.jpg', position: '44% 50%' },
     georgia: { name: 'Грузия', file: 'studio-georgia.webp', position: '60% 50%' },
     pavilion: { name: 'Беседка у воды', file: 'studio-pavilion.webp' },
     fruit: { name: 'Манго на пляже', file: 'studio-fruit.webp' },
@@ -28,6 +28,7 @@ const certificateDesign = (() => {
   };
   // Ранее выбранные варианты продолжают открываться в печатном предпросмотре.
   const legacyScenes = {
+    lake: { file: 'studio-lake.webp' },
     pagoda: { file: 'blob-pagoda.jpg' },
     airport: { file: 'blob-airport.jpg' }
   };
