@@ -256,17 +256,18 @@ function fillEnough(amount) {
 
 // Готовые поздравления. Свой текст не пропадает: перед заменой шаблоном он запоминается,
 // и появляется кнопка «Мой текст», которая его возвращает. Возвращает функцию, отмечающую выбранный шаблон
-function initTemplates(onChange) {
-  const box = $('templates'), msg = $('message');
+function initTemplates(onChange, getGreeting, box = $('templates'), msg = $('message')) {
+  const defaultDraft = {};
+  const greeting = getGreeting || (() => defaultDraft);
   const isTpl = (v) => CONFIG.templates.some((t) => t.text === v);
-  let own = '';
+
   const back = document.createElement('button');
   back.type = 'button';
   back.className = 'chip chip-own';
   // Стрелка влево из иконок сайта Туту (шрифт TutuMIcons, глиф arrow-left_outline)
   back.innerHTML = '<svg class="chip-ic" viewBox="178 260 644 480" aria-hidden="true"><path fill="currentColor" transform="translate(0 800) scale(1 -1)" d="M821.4 335.7H315.3L418.1 438.5A71.4 71.4 0 0 1 418.1 539.5L178.5 300L418.1 60.4A71.4 71.4 0 0 1 418.1 161.4L315.3 264.2H821.4V335.7z"/></svg><span>Мой текст</span>';
   back.hidden = true;
-  back.addEventListener('click', () => { msg.value = own; onChange(); });
+  back.addEventListener('click', () => { msg.value = greeting().own || ''; onChange(); });
   box.append(back);
   CONFIG.templates.forEach((t) => {
     const b = document.createElement('button');
@@ -275,14 +276,15 @@ function initTemplates(onChange) {
     b.textContent = t.label;
     b.dataset.tpl = t.text;
     b.addEventListener('click', () => {
-      if (msg.value.trim() && !isTpl(msg.value)) own = msg.value;
+      if (msg.value.trim() && !isTpl(msg.value)) greeting().own = msg.value;
       msg.value = t.text;
       onChange();
     });
     box.append(b);
   });
-  msg.addEventListener('input', () => { if (!isTpl(msg.value)) own = msg.value; });
+  msg.addEventListener('input', () => { if (!isTpl(msg.value)) greeting().own = msg.value; });
   return () => {
+    const own = greeting().own || '';
     back.hidden = !own.trim() || msg.value === own;
     box.querySelectorAll('[data-tpl]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tpl === msg.value));
   };
@@ -491,8 +493,8 @@ document.addEventListener('pointerup', (e) => {
 
 // Предпросмотр листа А4: certificate.html в рамке. Рамка загружается один раз,
 // дальше новые данные уходят сообщением и лист перерисовывается без перезагрузки и мигания
-function showA4(frame, f, designId) {
-  const data = { type: 'cert', design: designId, amount: f.amountNum || 0, to: f.to, from: f.from, msg: f.msg };
+function showA4(frame, f, designId, custom = null) {
+  const data = { type: 'cert', design: designId, custom, amount: f.amountNum || 0, to: f.to, from: f.from, msg: f.msg };
   frame._cert = data;
   if (!frame.src) {
     frame.addEventListener('load', () => frame.contentWindow.postMessage(frame._cert, location.origin));
