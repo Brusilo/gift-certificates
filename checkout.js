@@ -25,7 +25,7 @@
   const sourcePage = source === 'a' ? 'index.html' : 'index-b.html';
   const sourceLink = (path) => {
     const url = new URL(path, location.href);
-    url.searchParams.set('v', 'checkout-review-1');
+    url.searchParams.set('v', 'checkout-review-2');
     return url.href;
   };
   document.querySelectorAll('[data-source-link]').forEach((link) => { link.href = sourceLink(sourcePage + '#buy'); });
@@ -78,7 +78,7 @@
   byId('recipientContact').hidden = !recipient;
   byId('buyerContact').hidden = false;
   byId('recipientEmail').textContent = recipient ? order.recipientEmail : '';
-  byId('recipientEmailNote').textContent = recipient ? 'Пришлём сертификат и поздравление' : '';
+  byId('recipientEmailNote').textContent = recipient ? 'Пришлём сертификат' : '';
   byId('buyerEmail').textContent = order.buyerEmail;
   byId('buyerEmailNote').textContent = recipient ? 'Пришлём чек после оплаты'
     : 'Пришлём ' + (order.qty > 1 ? 'сертификаты' : 'сертификат') + ' и чек';
