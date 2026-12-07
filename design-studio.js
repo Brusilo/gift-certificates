@@ -62,13 +62,6 @@ function initDesignStudio({ fields, onApply, onSelect }) {
       // Контуры одинакового цвета: не меняются вместе с фото и палитрой.
       const icons = {
         figmaWindow: '<svg viewBox="0 0 394 358"><path d="' + TK_FIGMA_WINDOW + '"/></svg>',
-        frame: '<span class="studio-shape-wave"></span>',
-        step: '<svg viewBox="82 0 83 74"><path d="' + TK_STEP + '"/></svg>',
-        window: '<svg viewBox="0 0 51.2 36"><path d="' + TK_CARD + '"/></svg>',
-        arch: '<svg viewBox="76 0 94 99"><path d="' + TK_ARCH + '"/></svg>',
-        circle: '<svg viewBox="76 -5 104 104"><path d="' + TK_CIRCLE + '"/></svg>',
-        steps: '<svg viewBox="0 0 165 99"><path d="' + TK_STEP + '"/><path d="' + TK_LOW + '"/></svg>',
-        band: '<svg viewBox="-3 8 168 72"><path d="' + TK_BAND + '"/></svg>',
         full: '<svg class="studio-shape-none" viewBox="0 0 64 40"><rect x="4" y="4" width="56" height="32" rx="5"/><path d="m8 8 48 24"/></svg>'
       };
       visual.innerHTML = icons[key];
