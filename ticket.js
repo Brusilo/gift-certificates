@@ -1,6 +1,7 @@
 // Подарочный билет Туту: лицевая сторона и оборот, как в макете для печати.
 // Вариант оформления берётся из CONFIG.designs, тексты подставляются через tkFill.
 const TK = 'assets/ticket/';
+const TK_FIGMA_WINDOW = 'M46.802 124.532C79.0204 21.9146 115.339 0 252.722 0C390.105 0 412.879 21.9146 381.668 124.532L349.059 231.752C317.468 335.644 280.912 357.99 142.09 357.99C3.26858 357.99 -19.4642 335.644 13.1448 231.752L46.802 124.532Z';
 const TK_BERRY = '#A181FF';
 const TK_BLUEBERRY = '#011F90';
 // Фигуры в мм от левого верхнего угла основной части 165 × 99 мм
@@ -22,7 +23,7 @@ const tkPhotoPosition = (d) => /^\d{1,3}% \d{1,3}%$/.test(d.photoPosition) ? d.p
 function tkCustomPhoto(d) {
   const shapes = {
     step: { path: `<path d="${TK_STEP}"/>`, bounds: [70, 0, 95, 74] },
-    window: { path: `<path d="${TK_CARD}" transform="translate(69 -3) scale(2.1 2.15)"/>`, bounds: [69, -3, 107.52, 77.4] },
+    window: { path: `<path d="${TK_FIGMA_WINDOW}" transform="translate(75 9) scale(.22)"/>`, bounds: [75, 9, 87, 79] },
     steps: { path: `<path d="${TK_STEP}"/><path d="${TK_LOW}"/>`, bounds: [0, 0, 165, 99] }
   };
   const shape = shapes[d.photoShape];
