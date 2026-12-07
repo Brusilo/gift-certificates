@@ -100,6 +100,7 @@
 /* Открытка для письма: основная часть билета 165 × 99 мм без корешка и вырезов */
 .tk-card{--mm:calc(100cqw / 165);aspect-ratio:165/99;-webkit-mask:none;mask:none}
 .tk-card .tk-main{width:100%;overflow:hidden}
+.tk-card .tk-main:has(> svg.tk-custom-photo){background:transparent}
 .tk-card .tk-blob{background-size:cover}
 .tk-custom-photo.tk-blob{background-size:cover}
 .tk-card .tk-suit{left:calc(108 * var(--mm));top:calc(22 * var(--mm));width:calc(50 * var(--mm))}
