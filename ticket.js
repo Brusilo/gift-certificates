@@ -68,7 +68,7 @@ function tkCustomPhoto(d) {
   const id = 'tkc' + (++tkUid);
   const [x, y, width, height] = shape.bounds;
   const align = /^x(?:Min|Mid|Max)Y(?:Min|Mid|Max)$/.test(d.photoAlign) ? d.photoAlign : 'xMidYMid';
-  return `<svg class="tk-art tk-photo tk-custom-photo" style="top:-1px;width:calc(100% + 1px);height:calc(100% + 2px)" viewBox="${TK_PHOTO_VIEWBOX}" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="${id}">${shape.path}</clipPath></defs>`
+  return `<svg class="tk-art tk-photo tk-custom-photo" style="top:-1px;width:calc(100% + 1px);height:calc(100% + 2px)" viewBox="${TK_PHOTO_VIEWBOX}" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="${id}">${shape.path}</clipPath></defs><rect width="165" height="99" fill="var(--main)"/>`
     + `<image href="${d.photo}" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="${align} slice" clip-path="url(#${id})"/></svg>`;
 }
 
