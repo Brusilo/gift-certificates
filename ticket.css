@@ -122,3 +122,15 @@
 .tk-who > [hidden]{display:none}
 .tk-who .r{margin-left:auto}
 
+
+/* Keep names readable on uploaded photos without changing their layout. */
+.tk-card .tk-who > div[data-photo-contrast] { color: #fff; text-shadow: none; }
+.tk-card .tk-who > div[data-photo-contrast="dark"] { color: #0D0B68; }
+.tk-card .tk-who > div[data-photo-contrast="backed"] {
+  position: relative; isolation: isolate;
+}
+.tk-card .tk-who > div[data-photo-contrast="backed"]::before {
+  content: ""; position: absolute; z-index: -1;
+  inset: calc(-1.5 * var(--mm)) calc(-2 * var(--mm));
+  border-radius: calc(2 * var(--mm)); background: #0D0B68;
+}
