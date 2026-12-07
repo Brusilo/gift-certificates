@@ -44,7 +44,6 @@
     ? certificateDesign.renderable(order.custom) : findDesign(order.design);
   tkMount(byId('checkoutCertificate'), 'card', design);
   tkFill(byId('checkoutCertificate'), { amount: money(order.amount), to: order.toName, from: order.fromName, msg: order.message });
-  byId('designName').textContent = order.design === 'custom' ? 'Свой дизайн' : design.name;
 
   for (const [label, value] of [['Кому', order.toName], ['От кого', order.fromName]]) {
     const row = document.createElement('div'), term = document.createElement('dt'), definition = document.createElement('dd');
@@ -70,7 +69,6 @@
 
   byId('orderQuantity').textContent = quantity;
   byId('orderNominal').textContent = money(order.amount);
-  byId('orderSubtotal').textContent = money(total);
   byId('buyerEmail').textContent = order.buyerEmail;
   const certificateEmail = recipient ? order.recipientEmail : order.buyerEmail;
   const sameEmail = certificateEmail.toLowerCase() === order.buyerEmail.toLowerCase();

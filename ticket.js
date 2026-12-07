@@ -161,7 +161,7 @@ function tkBackHtml(d) {
   const card = `<svg viewBox="0 0 51.2 36" preserveAspectRatio="none" aria-hidden="true"><path fill="${TK_BERRY}" d="${TK_CARD}"/></svg>`;
   return `<div class="tk tk-back" style="--stub:${d.stub}">
 <div class="tk-stub">
-<div class="tk-qbox"><div class="tk-qr"><img src="${TK}qr.svg" alt="QR-код"></div><div class="tk-qcap">Подробные условия использования сертификата</div></div>
+<div class="tk-qbox"><div class="tk-qr"><img src="${TK}qr.svg?v=conditions-1" alt="QR-код"></div><a class="tk-qcap" href="https://www.tutu.ru/2read/poezda/gift_sertificat/" target="_blank" rel="noopener">Подробные условия использования сертификата</a></div>
 <div class="tk-sup"><b>Поддержка 24/7</b>в&nbsp;чате на&nbsp;tutu.ru<br>и&nbsp;в&nbsp;приложении Туту</div>
 </div>
 <div class="tk-perf"></div>
