@@ -12,8 +12,6 @@ const certificateDesign = (() => {
     car: { name: 'Чемоданы на машине', file: 'studio-car.webp', position: '60% 50%' },
     stack: { name: 'Башня из чемоданов', file: 'studio-stack.webp' },
     plane: { name: 'Самолёт', file: 'studio-plane.webp', position: '90% 50%', align: 'xMaxYMid' },
-    pool: { name: 'Бассейн', file: 'studio-pool.webp', position: '50% 15%', align: 'xMidYMin' },
-    dog: { name: 'Собака на пляже', file: 'studio-dog.webp', position: '85% 50%', align: 'xMaxYMid' },
     tents: { name: 'Палатки у озера', file: 'studio-tents.webp' },
     georgia: { name: 'Грузия', file: 'studio-georgia.webp', position: '60% 50%' },
     pavilion: { name: 'Беседка у воды', file: 'studio-pavilion.webp' },
