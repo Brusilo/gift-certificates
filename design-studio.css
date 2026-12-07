@@ -95,7 +95,7 @@ html.studio-open, html.studio-open body { overflow: hidden; }
 .studio-layouts .studio-option-visual { display: grid; place-items: center; aspect-ratio: 165 / 99; min-height: 54px; border-radius: 10px; overflow: hidden; background: #A181FF; }
 .studio-layouts .studio-option-visual > svg { display: block; width: 100%; height: 100%; fill: #D0FF1A; }
 .studio-option--layout .studio-option-check { display: none; }
-.studio-option--layout input:checked + .studio-choice { border-color: var(--action); outline: 0; background: transparent; }
+.studio-option--layout input:checked + .studio-choice { border-color: var(--action); background: transparent; }
 @media (max-width: 700px) { .studio-layouts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .studio-layouts .studio-option-visual > .studio-shape-wave { width: 64%; height: 88%; background: #A181FF; -webkit-mask: url('assets/ticket/blob-mask.svg') center / contain no-repeat; mask: url('assets/ticket/blob-mask.svg') center / contain no-repeat; }
 .studio-shape-none { fill: none; stroke: #A181FF; stroke-width: 3; stroke-linecap: round; }
@@ -103,14 +103,14 @@ html.studio-open, html.studio-open body { overflow: hidden; }
 .studio-layouts .studio-option-check { top: 5px; right: 5px; width: 16px; height: 16px; }
 .studio-layouts .studio-option-check svg { width: 13px; height: 13px; }
 .studio-controls .studio-colors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0; }
-.studio-option--color .studio-choice { box-sizing: border-box; width: 48px; height: 48px; padding: 0; border: 2px solid transparent; border-radius: 8px; }
+.studio-option--color .studio-choice { box-sizing: border-box; width: 48px; height: 48px; padding: 2px; border: 2px solid transparent; border-radius: 10px; }
 .studio-option--color input:checked + .studio-choice { border-color: var(--action); }
 .studio-option--color .studio-option-visual { width: 100%; height: 100%; border-radius: 6px; aspect-ratio: auto; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .05); }
 .studio-option--color .studio-option-caption { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .studio-option--color .studio-option-check { top: 50%; right: 50%; transform: translate(50%, -50%); width: 18px; height: 18px; box-shadow: none; }
 .studio-custom-color { position: relative; display: block; box-sizing: border-box; width: 48px; height: 48px; cursor: pointer; }
 .studio-custom-color input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; padding: 0; margin: 0; opacity: 0; border: 0; cursor: pointer; }
-.studio-custom-choice { display: grid; place-items: center; box-sizing: border-box; width: 100%; height: 100%; border: 2px solid var(--line); border-radius: 8px; color: var(--ink); background: transparent; }
+.studio-custom-choice { display: grid; place-items: center; box-sizing: border-box; width: 100%; height: 100%; border: 2px solid var(--line); border-radius: 10px; color: var(--ink); background: transparent; }
 .studio-custom-choice svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .studio-custom-color.is-selected .studio-custom-choice { border-color: var(--action); }
 .studio-custom-color input:focus-visible + .studio-custom-choice { outline: 2px solid var(--action); outline-offset: 3px; }
@@ -189,23 +189,22 @@ html.studio-open, html.studio-open body { overflow: hidden; }
   font-size: 14px;
   font-weight: 600;
 }
-.studio-option--layout input:focus-visible + .studio-choice { outline: 0; outline-offset: 0; }
+
 
 /* «Без фото» и «Без формы» остаются спокойными серыми кнопками с мягкими углами. */
-.studio-scenes .studio-option:last-child input:checked + .studio-choice,
-.studio-layouts .studio-option--no-shape input:checked + .studio-choice { background: var(--surface-neutral); }
-.studio-layouts .studio-option--no-shape { grid-column: 1 / -1; }
-.studio-layouts .studio-option--no-shape .studio-choice {
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 44px; padding: 8px 12px; border-radius: 14px; background: var(--surface-neutral);
-}
+.studio-scenes .studio-option:last-child input:checked + .studio-choice { background: var(--surface-neutral); }
 .studio-layouts .studio-option--no-shape .studio-option-visual {
-  flex: none; width: 30px; height: 22px; min-height: 0; aspect-ratio: auto;
-  border-radius: 6px; background: var(--surface-neutral-2);
+  background: var(--surface-neutral);
 }
 .studio-layouts .studio-option--no-shape .studio-option-visual svg {
-  display: block; width: 24px; height: 18px; fill: none; stroke: #8C8CA1;
-  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+  width: 22px; height: 17px; margin-bottom: 14px;
+  fill: none; stroke: #8C8CA1; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
 }
-.studio-layouts .studio-option--no-shape .studio-option-caption { padding: 0; font-size: 14px; font-weight: 500; }
-.studio-option--layout input:checked + .studio-choice { border: 2px solid var(--action); outline: 0; background: var(--white); }
+.studio-layouts .studio-option--no-shape .studio-option-caption {
+  position: absolute; inset: auto 3px 8px; padding: 0;
+  font-size: 11px; line-height: 1.1;
+}
+.studio-layouts .studio-choice { padding: 2px; border-radius: 14px; }
+.studio-option--layout input:checked + .studio-choice { border-color: var(--action); }
+.studio-layouts + .sr-only + .studio-colors { margin-top: 8px; }
