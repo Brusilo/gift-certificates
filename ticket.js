@@ -31,6 +31,7 @@ const TK_SCOOP = 'M90 0 H165 V99 H83 C71 99 66 93 69 84 C73 72 67 66 57 61 C44 5
 const TK_BENT_EDGE = 'M101 0 H165 V99 H61 C55 99 52 94 56 88 L70 68 C74 61 71 57 64 57 H40 C33 57 31 52 35 45 L58 13 C62 7 68 7 75 7 H94 C100 7 103 4 101 0 Z';
 // Контур из «Дизайношная (Copy)», страница «Новая графика гайд».
 // Keep edge-aligned masks inside the SVG viewport to avoid a subpixel seam.
+const TK_BASE_PHOTO_MASK = '<path d="M194.5 0L380 0.5L379.5 382L355.5 383L354.5 384L100.5 384L99.5 383L82.5 383L81.5 382L58.5 380L35.5 374L23.5 368L16.5 363L9 354.5L5 347.5L0 327.5L0 308.5L1 307.5L1 298.5L2 297.5L2 291.5L6 270.5L47 111.5L54 90.5L67 61.5L80 42.5L93.5 29L101.5 23L118.5 14L132.5 9L154.5 4L178.5 2L179.5 1L193.5 1Z" transform="translate(73 -2) scale(.2684210526 .2682291667)"/>';
 const TK_PHOTO_VIEWBOX = '0.75 0.75 163.5 97.5';
 let tkUid = 0;
 
@@ -41,6 +42,7 @@ const tkPhotoPosition = (d) => /^\d{1,3}% \d{1,3}%$/.test(d.photoPosition) ? d.p
 
 function tkCustomPhoto(d) {
   const shapes = {
+    base: { path: TK_BASE_PHOTO_MASK, bounds: [73, -2, 102, 103] },
     frame: { path: `<path d="${TK_BASE}"/>`, bounds: [0, 0, 165, 99] },
     step: { path: `<path d="${TK_STEP}"/>`, bounds: [0, 0, 165, 99] },
     window: { path: `<path d="${TK_FIGMA_WINDOW}" transform="translate(75 9) scale(.22)"/>`, bounds: [0, 0, 165, 99] },
