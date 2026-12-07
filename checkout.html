@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Проверка и оплата сертификатов — Туту</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preload" href="fonts/tutu_sans_regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/tutu_sans_demibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="ticket.css?v=figma-shape-33">
+  <link rel="stylesheet" href="checkout.css?v=checkout-1">
+</head>
+<body>
+  <a class="skip-link" href="#checkoutMain">К содержимому</a>
+  <header class="checkout-header">
+    <div class="checkout-container header-inner">
+      <a href="index-b.html" class="checkout-home" data-source-link aria-label="Туту — подарочные сертификаты"><img src="assets/checkout/logo-tutu.svg" width="156" height="42" alt="Туту"></a>
+      <span class="account-icon" aria-hidden="true"><img src="assets/checkout/account.svg" width="40" height="40" alt=""></span>
+    </div>
+  </header>
+
+  <nav class="checkout-breadcrumbs" aria-label="Шаги оформления">
+    <ol class="checkout-container breadcrumb-list">
+      <li><a href="index-b.html#buy" data-edit-link>Подарочные сертификаты</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></li>
+      <li aria-current="step">Проверка и оплата</li>
+    </ol>
+  </nav>
+
+  <main id="checkoutMain" class="checkout-container checkout-main">
+    <section class="checkout-empty" id="checkoutEmpty" hidden aria-labelledby="emptyTitle">
+      <span class="empty-gift" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 18h30v17H5zM3 11h34v8H3zM20 11v24M20 11c-8 0-13-1-13-6a4 4 0 0 1 8-1l5 7Zm0 0c8 0 13-1 13-6a4 4 0 0 0-8-1l-5 7Z"/></svg></span>
+      <h1 id="emptyTitle">Сначала оформите сертификат</h1>
+      <p>Выберите дизайн, номинал и укажите почту на лендинге. После этого здесь появится ваш заказ.</p>
+      <a class="primary-button" href="index-b.html#buy" data-source-link>К оформлению сертификата</a>
+    </section>
+
+    <div id="checkoutContent" hidden>
+      <div class="page-heading">
+        <h1>Проверьте данные и оплатите</h1>
+        <span class="demo-tag" id="demoTag" hidden>Пример заказа</span>
+      </div>
+
+      <div class="checkout-grid">
+        <div class="certificate-column">
+          <section class="checkout-card certificate-card" aria-labelledby="certificateTitle">
+            <header class="card-heading certificate-heading">
+              <span class="gift-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 14h22v14H5zM3 9h26v6H3zM16 9v19M16 9C10 9 6 8 6 5a3 3 0 0 1 6-1l4 5Zm0 0c6 0 10-1 10-4a3 3 0 0 0-6-1l-4 5Z"/></svg></span>
+              <div><h2 id="certificateTitle">Ваши сертификаты</h2><p id="certificateSubtitle" class="subtle"></p></div>
+              <a class="text-link edit-certificate" href="index-b.html#buy" data-edit-link>Изменить</a>
+            </header>
+            <figure class="certificate-figure" aria-label="Выбранное оформление сертификата">
+              <div id="checkoutCertificate" class="tk-box"></div>
+            </figure>
+            <div class="certificate-caption"><span id="designName"></span><span id="certificateCount"></span></div>
+          </section>
+
+          <div class="certificate-info-grid">
+            <section class="checkout-card greeting-card" aria-labelledby="greetingTitle">
+              <header class="card-heading"><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H9l-5 4V5Z"/><path d="M8 9h8M8 13h5"/></svg><h2 id="greetingTitle">Поздравление</h2></header>
+              <dl class="greeting-names" id="greetingNames"></dl>
+              <p class="greeting-text" id="greetingText"></p>
+              <p class="small-muted" id="sameGreeting" hidden>Одинаковое для всех сертификатов</p>
+            </section>
+            <section class="checkout-card delivery-card" aria-labelledby="deliveryTitle">
+              <header class="card-heading"><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><h2 id="deliveryTitle">Отправка</h2></header>
+              <p class="delivery-lead" id="deliveryLead"></p>
+              <p class="subtle delivery-description" id="deliveryDescription"></p>
+              <div class="delivery-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg><span id="deliveryTime"></span></div>
+            </section>
+          </div>
+          <a class="back-link" href="index-b.html#buy" data-edit-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>Вернуться к оформлению</a>
+        </div>
+
+        <aside class="payment-column" aria-label="Проверка заказа и оплата">
+          <section class="checkout-card order-card" aria-labelledby="orderTitle">
+            <header class="card-heading"><h2 id="orderTitle">Проверьте данные</h2><a class="text-link" href="index-b.html#buy" data-edit-link>Изменить</a></header>
+            <p class="order-quantity" id="orderQuantity"></p>
+            <div class="order-equation"><span id="orderEquation"></span><strong id="orderSubtotal"></strong></div>
+            <dl class="contact-list">
+              <div><dt>Ваша почта</dt><dd id="buyerEmail"></dd><dd class="contact-note" id="buyerEmailNote"></dd></div>
+              <div><dt>Почта получателя</dt><dd id="recipientEmail"></dd><dd class="contact-note" id="recipientEmailNote"></dd></div>
+            </dl>
+          </section>
+
+          <section class="checkout-card payment-methods-card" aria-labelledby="paymentTitle">
+            <h2 id="paymentTitle">Способ оплаты</h2>
+            <fieldset class="payment-methods" id="paymentMethods"><legend class="sr-only">Выберите способ оплаты</legend>
+              <label class="payment-method" data-method="wallet">
+                <input type="radio" name="payment" value="wallet" checked>
+                <img class="method-icon wallet-icon" src="assets/checkout/wallet.svg" width="32" height="32" alt="">
+                <svg class="method-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 5"/></svg>
+                <span class="method-name">Кошелёк</span><img class="wallet-sbp" src="assets/checkout/sbp.svg" width="24" height="24" alt="СБП">
+              </label>
+              <label class="payment-method" data-method="sbp">
+                <input type="radio" name="payment" value="sbp">
+                <img class="method-icon" src="assets/checkout/sbp.svg" width="32" height="32" alt="">
+                <svg class="method-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 5"/></svg>
+                <span class="method-name">СБП</span>
+              </label>
+              <label class="payment-method" data-method="card">
+                <input type="radio" name="payment" value="card">
+                <img class="method-icon" src="assets/checkout/bank-card.svg" width="32" height="32" alt="">
+                <svg class="method-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 5"/></svg>
+                <span class="method-name">Банковская карта</span>
+              </label>
+              <label class="payment-method" data-method="alfa">
+                <input type="radio" name="payment" value="alfa">
+                <img class="method-icon" src="assets/checkout/alfa.svg" width="32" height="32" alt="">
+                <svg class="method-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 5"/></svg>
+                <span class="method-name">Новая карта Альфа-Банка</span>
+              </label>
+              <label class="payment-method extra-method" data-method="foreign" hidden>
+                <input type="radio" name="payment" value="foreign">
+                <img class="method-icon" src="assets/checkout/bank-card.svg" width="32" height="32" alt="">
+                <svg class="method-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 5"/></svg>
+                <span class="method-name">Зарубежная карта</span>
+              </label>
+              <label class="payment-method extra-method" data-method="digital" hidden>
+                <input type="radio" name="payment" value="digital">
+                <img class="method-icon" src="assets/checkout/digital-ruble.svg" width="32" height="32" alt="">
+                <svg class="method-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 5"/></svg>
+                <span class="method-name">Цифровой рубль</span>
+              </label>
+            </fieldset>
+            <button type="button" class="disclosure-link" id="allMethods" aria-expanded="false" aria-controls="paymentMethods">Все способы оплаты<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          </section>
+
+          <section class="checkout-card benefits-card" aria-labelledby="benefitsTitle">
+            <h2 id="benefitsTitle">Ваша выгода</h2>
+            <div class="bonus-panel">
+              <fieldset class="bonus-tabs"><legend class="sr-only">Что делать с бонусами</legend>
+                <label><input type="radio" name="bonus" value="earn" checked><span>Копить</span></label>
+                <label><input type="radio" name="bonus" value="spend"><span>Списать</span></label>
+              </fieldset>
+              <div class="bonus-balance"><strong>0</strong><img src="assets/checkout/bonus.svg" width="22" height="22" alt="бонусов"><span class="bonus-note" id="bonusNote" aria-live="polite"></span></div>
+            </div>
+            <button type="button" class="disclosure-link promo-toggle" id="promoToggle" aria-expanded="false" aria-controls="promoFields">Промокод, сертификат<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <form class="promo-form" id="promoFields" hidden novalidate>
+              <label class="sr-only" for="promoCode">Промокод или номер сертификата</label>
+              <input id="promoCode" name="promo" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="80" aria-describedby="promoMessage">
+              <button type="submit" class="secondary-button">Применить</button>
+              <p class="field-message" id="promoMessage" role="status" hidden></p>
+            </form>
+          </section>
+
+          <section class="checkout-card total-card" aria-labelledby="totalTitle">
+            <h2 id="totalTitle" class="sr-only">Итого к оплате</h2>
+            <button type="button" class="total-toggle" id="totalToggle" aria-expanded="false" aria-controls="priceDetails">
+              <span><strong id="totalAmount" class="total-amount"></strong><span id="totalCaption" class="total-caption"></span></span>
+              <span class="square-chevron"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+            <dl class="price-details" id="priceDetails" hidden>
+              <div><dt>Номинал</dt><dd id="detailAmount"></dd></div>
+              <div><dt>Количество</dt><dd id="detailQuantity"></dd></div>
+              <div class="details-total"><dt>Итого</dt><dd id="detailTotal"></dd></div>
+            </dl>
+            <button class="primary-button pay-button" type="button" id="checkoutPay">Пополнить и оплатить</button>
+            <p class="payment-caption" id="paymentCaption"><img id="paymentCaptionIcon" src="assets/checkout/sbp.svg" width="24" height="24" alt=""><span id="paymentCaptionText">Пополнение через СБП</span></p>
+          </section>
+          <p class="prototype-note">Прототип: деньги не списываются.</p>
+        </aside>
+      </div>
+    </div>
+    <noscript><section class="checkout-card no-script"><h1>Включите JavaScript</h1><p>Он нужен, чтобы показать выбранные сертификаты и данные заказа.</p><a href="index-b.html#buy">Вернуться к оформлению</a></section></noscript>
+  </main>
+
+  <footer class="checkout-container checkout-footer">
+    <a href="https://www.tutu.ru/2read/legal_information/legal_personal/" target="_blank" rel="noopener noreferrer">Политика обработки персональных данных</a>
+    <a href="https://www.tutu.ru/2read/legal_information/" target="_blank" rel="noopener noreferrer">Правовая информация</a>
+    <a href="https://www.tutu.ru/2read/poezda/gift_sertificat/" target="_blank" rel="noopener noreferrer">Условия использования сертификатов</a>
+  </footer>
+
+  <dialog class="payment-dialog" id="paymentDialog" aria-labelledby="paymentDialogTitle" aria-describedby="paymentDialogText">
+    <button class="dialog-close" type="button" id="closePaymentDialog" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <span class="dialog-payment-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="19" rx="4"/><path d="M3 13h26M8 20h6"/></svg></span>
+    <h2 id="paymentDialogTitle">Переход к оплате</h2>
+    <p id="paymentDialogText">Это прототип. Оплата и отправка сертификатов пока не подключены.</p>
+    <dl class="dialog-summary"><div><dt>Заказ</dt><dd id="dialogOrder"></dd></div><div><dt>Способ оплаты</dt><dd id="dialogMethod"></dd></div><div><dt>К оплате</dt><dd id="dialogTotal"></dd></div></dl>
+    <button type="button" class="primary-button" id="returnToOrder">Вернуться к заказу</button>
+  </dialog>
+
+  <script src="ticket.js?v=photo-crops-1"></script>
+  <script src="shared.js?v=photo-crops-1"></script>
+  <script src="certificate-design.js?v=photo-crops-1"></script>
+  <script src="checkout-store.js?v=checkout-1"></script>
+  <script src="checkout.js?v=checkout-1"></script>
+</body>
+</html>

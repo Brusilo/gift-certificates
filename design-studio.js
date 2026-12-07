@@ -1,4 +1,4 @@
-function initDesignStudio({ fields, onApply, onSelect }) {
+function initDesignStudio({ fields, onApply, onSelect, initialCustom = null }) {
   const dialog = $('designStudio');
   const preview = $('studioPreview');
   const scrollArea = $('studioScroll');
@@ -11,11 +11,15 @@ function initDesignStudio({ fields, onApply, onSelect }) {
   const saved = $('useCustomDesign');
   const opener = $('openDesignStudio');
   const customColor = $('studioCustomColor');
-  let custom = null;
-  let uploadedPhoto = '';
+  let custom = initialCustom ? { ...initialCustom } : null;
+  let uploadedPhoto = custom?.photo || '';
   let draft;
-  let revision = 0;
+  let revision = Number.isSafeInteger(custom?.revision) ? custom.revision : 0;
   let upload = 0;
+  if (custom) {
+    saved.hidden = false;
+    opener.textContent = 'Редактировать свой дизайн';
+  }
 
   function updatePreview() {
     draft.revision = ++revision;

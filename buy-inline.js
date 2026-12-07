@@ -1,12 +1,24 @@
 (() => {
   // qty — сколько одинаковых сертификатов. При «Вручу лично» всегда лист А4 на одной стороне: двусторонний билет убрали
+  const source = /(?:^|\/)index-b\.html$/.test(location.pathname) ? 'b' : 'a';
+  const checkout = window.CertificateCheckout;
+  const restore = new URLSearchParams(location.search).get('restore') === 'checkout' ||
+    performance.getEntriesByType?.('navigation')[0]?.type === 'back_forward';
+  const savedOrder = restore ? checkout?.load() : null;
+  const restoredOrder = savedOrder?.source === source ? savedOrder : null;
   const state = { step: 1, amount: CONFIG.defaultAmount, qty: 1, design: CONFIG.defaultDesign, delivery: 'recipient', when: 'now', custom: null };
+  if (restoredOrder) {
+    const { amount, qty, design, custom, delivery, draft } = restoredOrder;
+    Object.assign(state, { step: 2, amount, qty, design, custom, delivery, when: draft.when });
+    Object.entries(draft.fields).forEach(([id, value]) => { if ($(id)) $(id).value = value; });
+    document.querySelector(`input[name="delivery"][value="${delivery}"]`).checked = true;
+  }
 
   const greetingFields = ['toName', 'fromName', 'message'];
-  const commonGreeting = {};
+  const commonGreeting = { own: restoredOrder?.draft.ownMessage || '' };
   const commonValue = () => Object.fromEntries(greetingFields.map(id => [id, $(id).value]));
 
-  let deliveryBeforeMany = null;
+  let deliveryBeforeMany = restoredOrder?.draft.deliveryBeforeMany || null;
   const setDelivery = (v) => { state.delivery = v; document.querySelector(`input[name="delivery"][value="${v}"]`).checked = true; };
   initQty((n) => {
     state.qty = n;
@@ -23,6 +35,7 @@
   buildPicker('designs', CONFIG.designs, 'card', (id) => { state.design = id; render(); });
 
   if ($('designStudio')) initDesignStudio({
+    initialCustom: state.custom,
     fields: () => ({
       amount: amountValid() ? fmt(state.amount) : '— ₽',
       to: commonValue().toName.trim(),
@@ -71,7 +84,7 @@
   const today = new Date();
   const iso = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   $('sendDate').min = iso(today);
-  $('sendDate').value = iso(today);
+  if (!restoredOrder) $('sendDate').value = iso(today);
   initWhen();
 
   ['toName', 'fromName', 'message', 'sendDate', 'sendTime'].forEach((id) => $(id).addEventListener('input', render));
@@ -146,13 +159,7 @@
     fillLetter({ amountText, amountNum: amountOk ? state.amount : 0, to: toName, from: fromName, msg, design: d.id, till: untilText(until) });
   }
 
-  // Когда уйдёт письмо: для итога заказа
-  function whenText() {
-    return state.when === 'now' ? 'сразу после оплаты'
-      : new Date($('sendDate').value + 'T00:00').toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }) + ' в ' + ($('sendTime').value || '09:00');
-  }
-
-  // Оплата: в прототипе только показываем, что ушло бы в заказ
+  // После проверки формы открываем страницу проверки заказа; реальная оплата не подключена.
   const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
   function checkEmail(id) {
     const ok = emailOk($(id).value);
@@ -179,8 +186,22 @@
   }
   document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => goStep(+b.dataset.go)));
 
+  function showCheckoutError() {
+    let error = $('checkoutSaveError');
+    if (!error) {
+      error = document.createElement('p');
+      error.id = 'checkoutSaveError';
+      error.className = 'err';
+      error.setAttribute('role', 'alert');
+      $('payBtn').closest('.pay-row').after(error);
+    }
+    error.textContent = 'Не удалось перейти к оплате: браузер не сохранил данные заказа. Все поля остались на месте. Попробуйте ещё раз.';
+    error.hidden = false;
+  }
+
   $('form').addEventListener('submit', (e) => {
     e.preventDefault();
+    if ($('checkoutSaveError')) $('checkoutSaveError').hidden = true;
     if (!stepOneOk()) return;
     const emails = state.delivery === 'recipient'
       ? [checkEmail('toEmail'), checkEmail('fromEmail')].every(Boolean)
@@ -191,14 +212,24 @@
 
     const toRecipient = state.delivery === 'recipient';
     const item = commonValue();
-    const orderGreeting = [item.toName.trim() && 'Кому: ' + item.toName.trim(),
-      item.fromName.trim() && 'От кого: ' + item.fromName.trim(), item.message.trim()].filter(Boolean).join(' · ');
-    showProto('Здесь будет оплата', [
-      state.qty > 1 ? `${certs(state.qty)} по ${fmt(state.amount)}, итого ${fmt(state.qty * state.amount)}` : 'Номинал: ' + fmt(state.amount),
-      (toRecipient ? 'Открытка: ' : 'Лист А4, открытка: ') + selectedDesign().name,
-      toRecipient ? 'Отправка получателю: ' + whenText() : state.qty > 1 ? `Пришлём ${certs(state.qty)} вам на почту` : 'Пришлём сертификат вам на почту',
-      ...(orderGreeting ? [(state.qty > 1 ? 'Поздравление для всех сертификатов: ' : 'Поздравление: ') + orderGreeting] : []),
-    ]);
+    const draftFields = ['amount', 'qty', ...greetingFields, 'toEmail', 'fromEmail', 'selfEmail', 'sendDate', 'sendTime'];
+    const order = {
+      version: 1, source, amount: state.amount, qty: state.qty, design: state.design, custom: state.custom,
+      toName: item.toName.trim(), fromName: item.fromName.trim(), message: item.message.trim(),
+      recipientEmail: toRecipient ? $('toEmail').value.trim() : '',
+      buyerEmail: $(toRecipient ? 'fromEmail' : 'selfEmail').value.trim(),
+      delivery: state.delivery, when: toRecipient ? state.when : 'now',
+      sendDate: $('sendDate').value, sendTime: $('sendTime').value,
+      draft: {
+        step: 2, when: state.when, deliveryBeforeMany, ownMessage: commonGreeting.own || '',
+        fields: Object.fromEntries(draftFields.map((id) => [id, $(id).value]))
+      }
+    };
+    goStep(2);
+    if (!checkout?.save(order)) { showCheckoutError(); return; }
+    // Безопасная ссылка в истории позволяет восстановить форму и через кнопку браузера «Назад».
+    try { history.replaceState(history.state, '', checkout.sourceUrl(order)); } catch {}
+    location.assign('checkout.html?from=' + source);
   });
 
   // Как только поле поправили, красная подсветка уходит
