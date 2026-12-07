@@ -9,6 +9,7 @@ const TK_STEP = 'M96 0 H165 V68 Q165 74 159 74 H112 Q106 74 107.6 68.2 L117.3 36
 const TK_STEP_UP = TK_STEP.replace('M96 0 H165', 'M96.92 -3 H165'); // заходит за край билета на 3 мм
 const TK_LOW = 'M-3 71 H63 Q67 71 65.9 74.84 L65.4 76.66 Q64.3 80.5 68.3 80.5 H90 Q95 80.5 93.6 85.3 L88.8 102 H-3 Z';
 const TK_CARD = 'M7.70,9.13 Q10.32,0.00 19.82,0.00 L45.80,0.00 Q51.20,0.00 49.71,5.19 L43.50,26.87 Q40.88,36.00 31.38,36.00 L5.40,36.00 Q0.00,36.00 1.49,30.81 Z';
+const TK_BASE = 'M12 0 H153 Q165 0 165 12 V87 Q165 99 153 99 H12 Q0 99 0 87 V12 Q0 0 12 0 Z';
 const TK_ARCH = 'M76 99 V47 A47 47 0 0 1 170 47 V99 Z';
 const TK_CIRCLE = 'M180 47 A52 52 0 1 1 76 47 A52 52 0 1 1 180 47 Z';
 const TK_BAND = 'M-3 36 Q-3 30 3 29 L159 9 Q165 8 165 14 V52 Q165 58 159 59 L3 79 Q-3 80 -3 74 Z';
@@ -38,7 +39,7 @@ const tkPhotoPosition = (d) => /^\d{1,3}% \d{1,3}%$/.test(d.photoPosition) ? d.p
 
 function tkCustomPhoto(d) {
   const shapes = {
-    frame: { path: `<path d="${TK_CARD}" transform="translate(24 0) scale(2.35 2.75)"/>`, bounds: [0, 0, 165, 99] },
+    frame: { path: `<path d="${TK_BASE}"/>`, bounds: [0, 0, 165, 99] },
     step: { path: `<path d="${TK_STEP}"/>`, bounds: [0, 0, 165, 99] },
     window: { path: `<path d="${TK_FIGMA_WINDOW}" transform="translate(75 9) scale(.22)"/>`, bounds: [0, 0, 165, 99] },
     steps: { path: `<path d="${TK_STEP}"/><path d="${TK_LOW}"/>`, bounds: [0, 0, 165, 99] },
