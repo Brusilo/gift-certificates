@@ -96,8 +96,7 @@ const certificateDesign = (() => {
       photoPosition: uploaded ? '50% 50%' : scene.position || '50% 50%',
       photoAlign: uploaded ? 'xMidYMid' : scene.align || 'xMidYMid',
       ...(full ? { full: photo, logo: 'white', whoDark: false } : {
-        photo, photoShape: layout, suit: !photo,
-        ...(photo && layout === 'base' ? { suit: true } : {}),
+        photo, photoShape: layout,
         ...(photo && ['steps', 'band'].includes(layout) ? { whoDark: false, shadowL: true } : {})
       }),
       // На светлом однотонном фоне оба имени должны оставаться читаемыми.
