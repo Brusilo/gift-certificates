@@ -15,15 +15,12 @@ const certificateDesign = (() => {
     pool: { name: 'Бассейн', file: 'studio-pool.webp', position: '50% 15%', align: 'xMidYMin' },
     dog: { name: 'Собака на пляже', file: 'studio-dog.webp', position: '85% 50%', align: 'xMaxYMid' },
     tents: { name: 'Палатки у озера', file: 'studio-tents.webp' },
-    mountains: { name: 'В горах', file: 'studio-photobank-1537.jpg', position: '44% 50%' },
     georgia: { name: 'Грузия', file: 'studio-georgia.webp', position: '60% 50%' },
     pavilion: { name: 'Беседка у воды', file: 'studio-pavilion.webp' },
     fruit: { name: 'Манго на пляже', file: 'studio-fruit.webp' },
     lanterns: { name: 'Китайские фонарики', file: 'studio-lanterns.webp' },
     phoenix: { name: 'Огненная птица', file: 'studio-phoenix.webp' },
     tutu: { name: 'Туту в горах', file: 'studio-tutu.webp' },
-    summer: { name: 'Летний день', file: 'studio-photobank-1539.jpg', position: '50% 40%' },
-    park: { name: 'В парке', file: 'studio-photobank-1538.jpg', position: '50% 35%', align: 'xMidYMin' },
     plain: { name: 'Без фото' }
   };
   // Ранее выбранные варианты продолжают открываться в печатном предпросмотре.
@@ -34,17 +31,10 @@ const certificateDesign = (() => {
   };
   // Те же фирменные контуры, которые используются в готовых сертификатах.
   const shapes = {
-    frame: { name: 'Волна' },
-    step: { name: 'Ступенька' },
-    window: { name: 'Окно' },
     figmaWindow: { name: 'Фирменная форма Туту' },
-    arch: { name: 'Арка' },
-    circle: { name: 'Круг' },
-    steps: { name: 'Ступени' },
-    band: { name: 'Полоса' },
     full: { name: 'Без формы' }
   };
-  const defaults = { color: 'violet', customColor: '#A181FF', scene: 'meadow', layout: 'frame', photo: '', revision: 0 };
+  const defaults = { color: 'violet', customColor: '#A181FF', scene: 'meadow', layout: 'figmaWindow', photo: '', revision: 0 };
 
   function luminance(hex) {
     const channels = hex.slice(1).match(/.{2}/g).map((part) => {
@@ -89,7 +79,7 @@ const certificateDesign = (() => {
         ...(photo && ['steps', 'band'].includes(layout) ? { whoDark: false, shadowL: true } : {})
       }),
       // На светлом однотонном фоне оба имени должны оставаться читаемыми.
-      whoDarkRight: !full && !!palette.whoDark && (!photo || ['step', 'window', 'steps', 'band'].includes(layout))
+      whoDarkRight: !full && !!palette.whoDark && (!photo || ['figmaWindow'].includes(layout))
     };
   }
 
