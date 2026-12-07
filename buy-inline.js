@@ -168,8 +168,8 @@
     const recipientRadio = document.querySelector('input[name="delivery"][value="recipient"]');
     recipientRadio.disabled = many;
     $('recipientHint').textContent = many ? 'Только для 1 сертификата' : 'Отправим сразу или в выбранный день';
-    $('selfHint').textContent = many ? `Пришлём ${certs(state.qty)}` : 'Пришлём сертификат вам на почту';
-    $('selfEmailHint').textContent = many ? 'Пришлём ссылку на сертификаты и чек' : 'Пришлём ссылку на сертификат и чек';
+    $('selfHint').textContent = many ? `Пришлём ${certs(state.qty)} вам на почту` : 'Пришлём сертификат вам на почту';
+    $('selfEmailHint').textContent = many ? 'Пришлём на неё сертификаты и чек' : 'Пришлём на неё сертификат и чек';
 
     // Вручу лично: лист А4 с той же открыткой, что в письме
     $('recipientBlock').hidden = !toRecipient;
@@ -256,7 +256,7 @@
     showProto('Здесь будет оплата', [
       state.qty > 1 ? `${certs(state.qty)} по ${fmt(state.amount)}, итого ${fmt(state.qty * state.amount)}` : 'Номинал: ' + fmt(state.amount),
       (toRecipient ? 'Открытка: ' : 'Лист А4, открытка: ') + selectedDesign().name,
-      toRecipient ? 'Отправка получателю: ' + whenText() : state.qty > 1 ? 'Ссылка на сертификаты придёт вам на почту' : 'Ссылка на сертификат придёт вам на почту',
+      toRecipient ? 'Отправка получателю: ' + whenText() : state.qty > 1 ? `Пришлём ${certs(state.qty)} вам на почту` : 'Пришлём сертификат вам на почту',
       ...orderGreetings,
     ]);
   });

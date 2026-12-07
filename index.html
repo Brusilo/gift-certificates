@@ -165,6 +165,11 @@
         </div>
 
         <div class="fpart" data-part="2" hidden>
+        <fieldset class="field" id="designField">
+            <legend class="field-title" id="designLabel">Открытка</legend>
+            <div class="designs" id="designs"></div>
+          </fieldset>
+
         <fieldset class="field">
           <legend class="field-title">Как подарить</legend>
           <div class="radio-cards">
@@ -180,12 +185,6 @@
             </label>
           </div>
 
-          <!-- Оформление: открытка для письма и листа А4 -->
-          <div class="pick sub" id="designField">
-            <span class="label pick-label" id="designLabel">Открытка</span>
-            <div class="designs" id="designs"></div>
-          </div>
-
           <div class="sub" id="recipientBlock">
             <span class="label">Когда отправить</span>
             <div class="chips" id="whenChips">
@@ -199,7 +198,8 @@
             <div class="two sub">
               <div>
                 <label class="label" for="toEmail">Почта получателя</label>
-                <input class="input" id="toEmail" type="email" autocomplete="off" placeholder="name@mail.ru">
+                <input class="input" id="toEmail" aria-describedby="toEmailHint" type="email" autocomplete="off" placeholder="name@mail.ru">
+                <p class="field-hint" id="toEmailHint">Пришлём на неё сертификат</p>
                 <p class="err" id="toEmailErr" hidden></p>
               </div>
               <div>
@@ -213,7 +213,7 @@
           <div class="sub" id="selfBlock" hidden>
             <label class="label" for="selfEmail">Ваша почта</label>
             <input class="input" id="selfEmail" type="email" autocomplete="email" placeholder="name@mail.ru">
-            <p class="field-hint" id="selfEmailHint">Пришлём ссылку на сертификат и чек</p><p class="err" id="selfEmailErr" hidden></p>
+            <p class="field-hint" id="selfEmailHint">Пришлём на неё сертификат и чек</p><p class="err" id="selfEmailErr" hidden></p>
           </div>
         </fieldset>
 
@@ -270,7 +270,7 @@
       </details>
       <details>
         <summary>Как получатель узнает о&nbsp;подарке?</summary>
-        <p>Если вы отправляете сертификат на&nbsp;почту, письмо придёт получателю сразу после оплаты или в&nbsp;выбранный день, а&nbsp;вам на&nbsp;почту придёт чек об&nbsp;оплате. В&nbsp;письме будут открытка, поздравление, код сертификата и&nbsp;срок действия. Если хотите вручить подарок лично, пришлём вам ссылку на сертификат и&nbsp;чек.</p>
+        <p>Если вы отправляете сертификат на&nbsp;почту, письмо придёт получателю сразу после оплаты или в&nbsp;выбранный день, а&nbsp;вам на&nbsp;почту придёт чек об&nbsp;оплате. В&nbsp;письме будут открытка, поздравление, код сертификата и&nbsp;срок действия. Если хотите вручить подарок лично, пришлём вам сертификат и&nbsp;чек.</p>
       </details>
       <details>
         <summary>Как воспользоваться сертификатом?</summary>
@@ -378,6 +378,6 @@
 <script src="ticket.js?v=20261202201017"></script>
 <script src="shared.js?v=20261202201017"></script>
 <script src="landing.js?v=20261202201017"></script>
-<script src="buy-inline.js?v=studio-b1"></script>
+<script src="buy-inline.js?v=delivery-2"></script>
 </body>
 </html>
