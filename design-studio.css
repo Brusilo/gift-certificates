@@ -91,11 +91,12 @@ html.studio-open, html.studio-open body { overflow: hidden; }
 .studio-meta, .studio-status { margin: 0; color: var(--text); font-size: 13px; line-height: 1.4; }
 .studio-status:empty { display: none; }
 .studio-status.is-error { color: #B3261E; }
-.studio-layouts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.studio-layouts { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .studio-layouts .studio-choice { padding: 4px 3px; border-radius: 12px; }
 .studio-layouts .studio-option-visual { display: grid; place-items: center; aspect-ratio: 165 / 99; border-radius: 6px; background: transparent; }
 .studio-layouts .studio-option-visual > svg { width: 74%; height: 82%; fill: #A181FF; }
-.studio-layouts .studio-option-visual > .studio-shape-none { fill: none; stroke: #A181FF; stroke-width: 3; stroke-linecap: round; }
+.studio-layouts .studio-option-visual > .studio-shape-wave { width: 64%; height: 88%; background: #A181FF; -webkit-mask: url('assets/ticket/blob-mask.svg') center / contain no-repeat; mask: url('assets/ticket/blob-mask.svg') center / contain no-repeat; }
+.studio-shape-none { fill: none; stroke: #A181FF; stroke-width: 3; stroke-linecap: round; }
 .studio-layouts .studio-option-caption { font-size: 12px; padding-top: 8px; }
 .studio-layouts .studio-option-check { top: 5px; right: 5px; width: 16px; height: 16px; }
 .studio-layouts .studio-option-check svg { width: 13px; height: 13px; }
