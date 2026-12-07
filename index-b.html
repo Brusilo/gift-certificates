@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#986FF7">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="site.css?v=20261202201017">
+<link rel="stylesheet" href="site.css?v=shared-greeting-1">
 <link rel="stylesheet" href="ticket.css?v=20261202201017">
 <link rel="stylesheet" href="design-studio.css?v=studio-b1">
 </head>
@@ -139,13 +139,7 @@
         </fieldset>
 
         <fieldset class="field">
-          <legend class="field-title greeting-heading"><span>Поздравление</span>
-            <span id="greetingOptions" class="greeting-segments" role="radiogroup" aria-label="Поздравления для сертификатов" aria-hidden="true" inert>
-              <label><input type="radio" name="greetingMode" value="common" checked><span>Одинаковые</span></label>
-              <label><input type="radio" name="greetingMode" value="individual"><span>Разные</span></label>
-            </span>
-          </legend>
-          <div id="commonFields">
+          <legend class="field-title">Поздравление</legend>
           <div class="two">
             <div>
               <label class="label" for="toName">Кому</label>
@@ -160,8 +154,6 @@
           </div>
           <div class="msg-box"><textarea class="input" id="message" maxlength="200" aria-label="Текст поздравления" placeholder="Напишите пару слов или выберите готовый текст"></textarea><div class="counter"><span id="msgCount">0</span> / 200</div></div>
           <div class="chips templates" id="templates"></div>
-          </div>
-          <div id="individualFields"></div>
         </fieldset>
         <button type="button" class="btn btn-primary fnext" data-go="2">Далее</button>
         </div>
@@ -416,6 +408,6 @@
 <script src="landing.js?v=20261202201017"></script>
 <script src="certificate-design.js?v=studio-b1"></script>
 <script src="design-studio.js?v=studio-b1"></script>
-<script src="buy-inline.js?v=delivery-2"></script>
+<script src="buy-inline.js?v=shared-greeting-1"></script>
 </body>
 </html>
