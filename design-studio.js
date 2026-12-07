@@ -107,6 +107,7 @@ function initDesignStudio({ fields, onApply, onSelect }) {
 
   function chooseCustomColor() {
     if (!draft) return;
+    draft.baseDefault = false;
     draft.color = 'custom';
     draft.customColor = customColor.value.toUpperCase();
     updatePreview();
@@ -126,6 +127,7 @@ function initDesignStudio({ fields, onApply, onSelect }) {
   dialog.addEventListener('change', (event) => {
     const { name, value } = event.target;
     if (!['color', 'scene', 'layout'].includes(name)) return;
+    draft.baseDefault = false;
     if (name === 'scene') {
       resetUpload();
       draft.photo = '';
@@ -169,6 +171,7 @@ function initDesignStudio({ fields, onApply, onSelect }) {
       let photo = canvas.toDataURL('image/jpeg', 0.84);
       if (photo.length > 2000000) photo = canvas.toDataURL('image/jpeg', 0.65);
       if (photo.length > 2000000) throw new Error('Photo is too large');
+      draft.baseDefault = false;
       draft.photo = photo;
       status.textContent = 'Ваше фото добавлено';
       updatePreview();
@@ -189,6 +192,7 @@ function initDesignStudio({ fields, onApply, onSelect }) {
 
   $('studioRemove').addEventListener('click', () => {
     resetUpload();
+    draft.baseDefault = false;
     draft.photo = '';
     updatePreview();
     file.focus();
@@ -196,6 +200,7 @@ function initDesignStudio({ fields, onApply, onSelect }) {
   opener.addEventListener('click', () => {
     resetUpload();
     draft = { ...(custom || certificateDesign.defaults) };
+    if (!custom) draft.baseDefault = true;
     document.documentElement.classList.add('studio-open');
     dialog.showModal();
     scrollArea.scrollTop = 0;
