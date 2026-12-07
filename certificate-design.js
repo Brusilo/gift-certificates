@@ -29,7 +29,8 @@ const certificateDesign = (() => {
   };
   // Те же фирменные контуры, которые используются в готовых сертификатах.
   const shapes = {
-    frame: { name: 'Базовая форма', hidden: true },
+    base: { name: 'Базовая форма', hidden: true },
+    frame: { name: 'Прямоугольная форма', hidden: true },
     step: { name: 'Ступенька' },
     window: { name: 'Карточка' },
     steps: { name: 'Две ступени' },
@@ -50,7 +51,7 @@ const certificateDesign = (() => {
     bentEdge: { name: 'Ломаный край' },
     full: { name: 'Без формы' }
   };
-  const defaults = { color: 'violet', customColor: '#A181FF', scene: 'meadow', layout: 'frame', photo: '', revision: 0 };
+  const defaults = { color: 'violet', customColor: '#A181FF', scene: 'meadow', layout: 'base', photo: '', revision: 0 };
 
   function luminance(hex) {
     const channels = hex.slice(1).match(/.{2}/g).map((part) => {
@@ -72,6 +73,10 @@ const certificateDesign = (() => {
 
   function renderable(options = defaults) {
     options = options || defaults;
+    if (options.baseDefault && Array.isArray(CONFIG.designs)) {
+      const base = CONFIG.designs.find((design) => design.id === CONFIG.defaultDesign) || CONFIG.designs[0];
+      if (base) return { ...base, id: 'custom-base-' + (Number.isSafeInteger(options.revision) ? options.revision : 0) };
+    }
     const color = options.color === 'custom' ? customPalette(options.customColor)
       : Object.hasOwn(colors, options.color) ? colors[options.color] : colors.violet;
     const scene = Object.hasOwn(scenes, options.scene) ? scenes[options.scene]
@@ -92,6 +97,7 @@ const certificateDesign = (() => {
       photoAlign: uploaded ? 'xMidYMid' : scene.align || 'xMidYMid',
       ...(full ? { full: photo, logo: 'white', whoDark: false } : {
         photo, photoShape: layout, suit: !photo,
+        ...(photo && layout === 'base' ? { suit: true } : {}),
         ...(photo && ['steps', 'band'].includes(layout) ? { whoDark: false, shadowL: true } : {})
       }),
       // На светлом однотонном фоне оба имени должны оставаться читаемыми.
