@@ -43,7 +43,7 @@ html.studio-open, html.studio-open body { overflow: hidden; }
   background: transparent;
 }
 .studio-preview .tk-box { width: 100%; margin-inline: auto; }
-.studio-preview .tk-card { box-shadow: 0 2px 12px rgba(13,11,104,.1); }
+.studio-preview .tk-card { box-shadow: 0 2px 12px rgba(0,0,0,.1); }
 .studio-controls { grid-column: 1; grid-row: 1; display: grid; gap: 16px; min-width: 0; }
 .studio-section { min-width: 0; padding: 20px; border: 1px solid #E8E6F0; border-radius: 20px; background: var(--white); }
 .studio-section-head { display: flex; align-items: center; gap: 9px; margin-bottom: 16px; }
