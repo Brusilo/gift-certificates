@@ -35,7 +35,7 @@ const certificateDesign = (() => {
     window: { name: 'Карточка' },
     steps: { name: 'Две ступени' },
     flow: { name: 'Плавная форма' },
-    swoop: { name: 'Изгиб' },
+    swoop: { name: 'Изгиб', hidden: true },
     angle: { name: 'Скос', hidden: true },
     ledge: { name: 'Выступ', hidden: true },
     shelf: { name: 'Сложный край', hidden: true },
