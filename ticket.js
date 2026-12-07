@@ -17,6 +17,17 @@ const TK_SWOOP = 'M89 0 H165 V99 H82 C89 92 92 81 85 72 C77 62 62 58 62 47 C62 3
 const TK_ANGLE = 'M108 0 H165 V99 H72 C63 99 60 94 64 87 L106 15 Q111 5 108 0 Z';
 const TK_LEDGE = 'M77 0 H165 V99 H46 Q39 99 41 91 L48 69 Q50 63 43 63 H12 Q5 63 8 56 L23 17 Q26 10 33 10 H67 Q78 10 77 0 Z';
 const TK_SHELF = 'M96 0 H165 V99 H66 C54 99 53 92 58 84 L70 65 Q75 56 64 56 H43 Q34 56 38 47 L54 17 Q57 10 66 10 H87 Q97 10 96 0 Z';
+// Дополнительные силуэты взяты из зелёных графических блоков в Figma «Дизайношная (Copy)».
+const TK_SOFT_EDGE = 'M67 0 H165 V99 H68 C57 99 52 92 56 82 C60 71 56 64 46 61 C31 56 23 48 23 36 C23 22 35 13 48 11 C58 9 63 5 67 0 Z';
+const TK_NOTCH = 'M82 0 H165 V99 H74 C63 99 58 92 62 81 C66 70 62 64 51 62 L37 60 C22 58 13 49 13 37 C13 24 24 16 39 15 L58 14 C73 13 80 8 82 0 Z';
+const TK_WAVE = 'M94 0 H165 V99 H83 C67 99 62 88 68 75 C74 61 66 53 53 50 C34 46 26 38 29 27 C32 15 46 10 69 11 C84 12 92 8 94 0 Z';
+const TK_CURVE = 'M72 0 H165 V99 H77 C63 99 58 91 61 80 C65 67 62 58 49 54 C33 49 26 41 29 31 C33 19 47 15 58 13 C69 11 73 7 72 0 Z';
+const TK_DIAGONAL = 'M110 0 H165 V99 H54 C48 99 45 94 49 88 L104 12 C108 6 111 2 110 0 Z';
+const TK_SHOULDER = 'M83 0 H165 V99 H82 C69 99 64 93 66 84 C68 75 65 68 56 64 C42 58 37 50 42 41 C47 32 59 29 70 27 C80 25 84 19 83 0 Z';
+const TK_DOUBLE_STEP = 'M98 0 H165 V99 H69 C62 99 59 94 62 88 L69 76 C72 70 69 66 63 66 H44 C38 66 36 61 39 55 L52 29 C55 23 60 22 66 22 H88 C95 22 99 15 98 0 Z';
+const TK_ROUNDED_CORNER = 'M80 0 H165 V99 H72 C62 99 57 94 60 85 L72 49 C75 40 71 35 63 34 C52 33 47 27 50 18 C53 8 64 0 80 0 Z';
+const TK_SCOOP = 'M90 0 H165 V99 H83 C71 99 66 93 69 84 C73 72 67 66 57 61 C44 55 39 46 43 37 C48 26 62 23 76 23 C86 23 91 15 90 0 Z';
+const TK_BENT_EDGE = 'M101 0 H165 V99 H61 C55 99 52 94 56 88 L70 68 C74 61 71 57 64 57 H40 C33 57 31 52 35 45 L58 13 C62 7 68 7 75 7 H94 C100 7 103 4 101 0 Z';
 // Контур из «Дизайношная (Copy)», страница «Новая графика гайд».
 let tkUid = 0;
 
@@ -27,15 +38,25 @@ const tkPhotoPosition = (d) => /^\d{1,3}% \d{1,3}%$/.test(d.photoPosition) ? d.p
 
 function tkCustomPhoto(d) {
   const shapes = {
-    frame: { path: `<path d="${TK_CARD}" transform="translate(24 0) scale(2.35 2.75)"/>`, bounds: [20, 0, 125, 99] },
-    step: { path: `<path d="${TK_STEP}"/>`, bounds: [86, 0, 79, 75] },
-    window: { path: `<path d="${TK_FIGMA_WINDOW}" transform="translate(75 9) scale(.22)"/>`, bounds: [70, 8, 96, 82] },
+    frame: { path: `<path d="${TK_CARD}" transform="translate(24 0) scale(2.35 2.75)"/>`, bounds: [0, 0, 165, 99] },
+    step: { path: `<path d="${TK_STEP}"/>`, bounds: [0, 0, 165, 99] },
+    window: { path: `<path d="${TK_FIGMA_WINDOW}" transform="translate(75 9) scale(.22)"/>`, bounds: [0, 0, 165, 99] },
     steps: { path: `<path d="${TK_STEP}"/><path d="${TK_LOW}"/>`, bounds: [0, 0, 165, 99] },
     flow: { path: `<path d="${TK_FLOW}"/>`, bounds: [0, 0, 165, 99] },
-    swoop: { path: `<path d="${TK_SWOOP}"/>`, bounds: [60, 0, 105, 99] },
-    angle: { path: `<path d="${TK_ANGLE}"/>`, bounds: [60, 0, 105, 99] },
+    swoop: { path: `<path d="${TK_SWOOP}"/>`, bounds: [0, 0, 165, 99] },
+    angle: { path: `<path d="${TK_ANGLE}"/>`, bounds: [0, 0, 165, 99] },
     ledge: { path: `<path d="${TK_LEDGE}"/>`, bounds: [0, 0, 165, 99] },
-    shelf: { path: `<path d="${TK_SHELF}"/>`, bounds: [30, 0, 135, 99] }
+    shelf: { path: `<path d="${TK_SHELF}"/>`, bounds: [0, 0, 165, 99] },
+    softEdge: { path: `<path d="${TK_SOFT_EDGE}"/>`, bounds: [0, 0, 165, 99] },
+    notch: { path: `<path d="${TK_NOTCH}"/>`, bounds: [0, 0, 165, 99] },
+    wave: { path: `<path d="${TK_WAVE}"/>`, bounds: [0, 0, 165, 99] },
+    curve: { path: `<path d="${TK_CURVE}"/>`, bounds: [0, 0, 165, 99] },
+    diagonal: { path: `<path d="${TK_DIAGONAL}"/>`, bounds: [0, 0, 165, 99] },
+    shoulder: { path: `<path d="${TK_SHOULDER}"/>`, bounds: [0, 0, 165, 99] },
+    doubleStep: { path: `<path d="${TK_DOUBLE_STEP}"/>`, bounds: [0, 0, 165, 99] },
+    roundedCorner: { path: `<path d="${TK_ROUNDED_CORNER}"/>`, bounds: [0, 0, 165, 99] },
+    scoop: { path: `<path d="${TK_SCOOP}"/>`, bounds: [0, 0, 165, 99] },
+    bentEdge: { path: `<path d="${TK_BENT_EDGE}"/>`, bounds: [0, 0, 165, 99] }
   };
   const shape = shapes[d.photoShape];
   if (!shape) {
