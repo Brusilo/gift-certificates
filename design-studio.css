@@ -13,6 +13,7 @@ html.studio-open, html.studio-open body { overflow: hidden; }
   border: 0;
   border-radius: 28px;
   overflow: hidden;
+  overflow: clip;
   color-scheme: light;
   font-family: var(--font);
   color: var(--ink);
@@ -49,7 +50,7 @@ html.studio-open, html.studio-open body { overflow: hidden; }
 .studio-section-head { display: flex; align-items: center; gap: 9px; margin-bottom: 16px; }
 .studio-section-head h3 { margin: 0; font-size: 20px; font-weight: 600; line-height: 1.2; }
 .studio-step { display: grid; place-items: center; width: 26px; height: 26px; flex: none; border-radius: 50%; font-size: 14px; font-weight: 600; color: var(--deep-blue); background: var(--bg-brand); }
-.studio-controls fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.studio-controls fieldset { position: relative; border: 0; padding: 0; margin: 0; min-width: 0; }
 .studio-controls fieldset:disabled { opacity: .48; }
 .studio-controls legend { padding: 0; color: var(--ink); font-size: 15px; font-weight: 600; }
 .studio-options { display: grid; gap: 10px; }
@@ -130,6 +131,7 @@ html.studio-open, html.studio-open body { overflow: hidden; }
   .studio-layouts .studio-option-caption { font-size: 14px; }
 }
 @media (max-width: 600px) {
+  html.studio-open { scrollbar-gutter: auto; }
   #designStudio { width: 100%; height: 100dvh; max-height: 100dvh; max-width: 100%; margin: 0; border-radius: 0; }
   .studio-head { gap: 12px; padding: max(16px, env(safe-area-inset-top)) 16px 16px; }
   .studio-head h2 { font-size: 23px; }
