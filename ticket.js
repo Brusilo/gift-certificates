@@ -22,13 +22,7 @@ const tkPhotoPosition = (d) => /^\d{1,3}% \d{1,3}%$/.test(d.photoPosition) ? d.p
 
 function tkCustomPhoto(d) {
   const shapes = {
-    figmaWindow: { path: `<path d="${TK_FIGMA_WINDOW}" transform="translate(75 9) scale(.22)"/>`, bounds: [75, 9, 87, 79] },
-    step: { path: `<path d="${TK_STEP}"/>`, bounds: [70, 0, 95, 74] },
-    window: { path: `<path d="${TK_CARD}" transform="translate(69 -3) scale(2.1 2.15)"/>`, bounds: [69, -3, 107.52, 77.4] },
-    arch: { path: `<path d="${TK_ARCH}"/>`, bounds: [76, 0, 94, 99] },
-    circle: { path: `<path d="${TK_CIRCLE}"/>`, bounds: [76, -5, 104, 104] },
-    steps: { path: `<path d="${TK_STEP}"/><path d="${TK_LOW}"/>`, bounds: [0, 0, 165, 99] },
-    band: { path: `<path d="${TK_BAND}"/>`, bounds: [-3, 8, 168, 72] }
+    figmaWindow: { path: `<path d="${TK_FIGMA_WINDOW}" transform="translate(75 9) scale(.22)"/>`, bounds: [75, 9, 87, 79] }
   };
   const shape = shapes[d.photoShape];
   if (!shape) {
