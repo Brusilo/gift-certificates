@@ -22,6 +22,8 @@ const certificateDesign = (() => {
     lanterns: { name: 'Китайские фонарики', file: 'studio-lanterns.webp' },
     phoenix: { name: 'Огненная птица', file: 'studio-phoenix.webp' },
     tutu: { name: 'Туту в горах', file: 'studio-tutu.webp' },
+    summer: { name: 'Летний день', file: 'studio-photobank-1539.jpg', position: '50% 40%' },
+    park: { name: 'В парке', file: 'studio-photobank-1538.jpg', position: '50% 35%', align: 'xMidYMin' },
     plain: { name: 'Без фото' }
   };
   // Ранее выбранные варианты продолжают открываться в печатном предпросмотре.
