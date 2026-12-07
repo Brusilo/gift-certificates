@@ -257,7 +257,7 @@ function tkApplyPhotoContrast(main, pixels) {
   if (!bounds.width || !bounds.height) return;
   for (const field of main.querySelectorAll('.tk-who > div:not([hidden])')) {
     if (!pixels) {
-      field.dataset.photoContrast = 'backed';
+      field.dataset.photoContrast = 'white';
       continue;
     }
     const rect = field.getBoundingClientRect();
@@ -276,7 +276,7 @@ function tkApplyPhotoContrast(main, pixels) {
           (Math.min(light, tkDarkLuminance) + 0.05));
       }
     }
-    field.dataset.photoContrast = Math.max(white, dark) < 4.5 ? 'backed' : white >= dark ? 'white' : 'dark';
+    field.dataset.photoContrast = white >= dark ? 'white' : 'dark';
   }
 }
 
