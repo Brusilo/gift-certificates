@@ -74,7 +74,7 @@ function initDesignStudio({ fields, onApply, onSelect }) {
         // Повторяем зелёные фото-блоки из графики Figma на фирменном лавандовом фоне.
         const masked = (path) => '<svg viewBox="' + TK_PHOTO_VIEWBOX + '" preserveAspectRatio="none" role="presentation"><g fill="#D0FF1A">' + path + '</g></svg>';
         const icons = {
-          base: masked('<path d="M194.5 0L380 0.5L379.5 382L355.5 383L354.5 384L100.5 384L99.5 383L82.5 383L81.5 382L58.5 380L35.5 374L23.5 368L16.5 363L9 354.5L5 347.5L0 327.5L0 308.5L1 307.5L1 298.5L2 297.5L2 291.5L6 270.5L47 111.5L54 90.5L67 61.5L80 42.5L93.5 29L101.5 23L118.5 14L132.5 9L154.5 4L178.5 2L179.5 1L193.5 1Z" transform="translate(73 -2) scale(.268)"/>'),
+          base: masked(TK_BASE_PHOTO_MASK),
           step: masked('<path d="' + TK_STEP + '"/>'),
           window: masked('<path d="' + TK_FIGMA_WINDOW + '" transform="translate(75 9) scale(.22)"/>'),
           steps: masked('<path d="' + TK_STEP + '"/><path d="' + TK_LOW + '"/>'),
