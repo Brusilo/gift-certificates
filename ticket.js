@@ -10,11 +10,27 @@ const TK_LOW = 'M-3 71 H63 Q67 71 65.9 74.84 L65.4 76.66 Q64.3 80.5 68.3 80.5 H9
 const TK_CARD = 'M7.70,9.13 Q10.32,0.00 19.82,0.00 L45.80,0.00 Q51.20,0.00 49.71,5.19 L43.50,26.87 Q40.88,36.00 31.38,36.00 L5.40,36.00 Q0.00,36.00 1.49,30.81 Z';
 let tkUid = 0;
 
+// В готовых вариантах используются имена файлов, в конструкторе — готовый путь
+// или JPEG data URL. Второй раз добавлять assets/ticket/ к ним нельзя.
+const tkImageSrc = (src) => /^(?:data:image\/|assets\/|https?:\/\/|\/)/.test(src) ? src : TK + src;
+
+function tkCustomPhoto(d) {
+  if (!['step', 'window'].includes(d.photoShape)) {
+    return `<div class="tk-art tk-blob tk-custom-photo" style="background-image:url('${d.photo}')"></div>`;
+  }
+  const id = 'tkc' + (++tkUid);
+  const isStep = d.photoShape === 'step';
+  const path = isStep ? `<path d="${TK_STEP}"/>` : `<path d="${TK_CARD}" transform="translate(69 -3) scale(2.1 2.15)"/>`;
+  const bounds = isStep ? 'x="70" y="0" width="95" height="74"' : 'x="69" y="-3" width="107.52" height="77.4"';
+  return `<svg class="tk-art tk-photo tk-custom-photo" viewBox="0 0 165 99" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="${id}">${path}</clipPath></defs>`
+    + `<image href="${d.photo}" ${bounds} preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/></svg>`;
+}
+
 function tkArt(d) {
   let art = '';
   if (d.blob) art += `<div class="tk-art tk-blob" style="background-image:url('${TK + d.blob}')"></div>`;
   // Фото открытки для письма: обычный кадр, форму даёт маска большой формы
-  if (d.photo) art += `<div class="tk-art tk-blob" style="background-image:url('${d.photo}')"></div>`;
+  if (d.photo) art += tkCustomPhoto(d);
   if (d.stepPhoto) {
     const id = 'tkc' + (++tkUid);
     const [x, y, w, h] = d.ix || [70, 0, 95, 74];
@@ -29,7 +45,7 @@ function tkArt(d) {
   // Фон открытки целиком из макета Figma (графика и фото), поверх только логотип, стикеры и имена
   if (d.art) art += `<div class="tk-art tk-full" style="background-image:url('${TK + d.art}')"></div>`;
   // Фото во весь фон
-  if (d.full) art += `<div class="tk-art tk-full" style="background-image:url('${TK + d.full}')"></div>`;
+  if (d.full) art += `<div class="tk-art tk-full" style="background-image:url('${tkImageSrc(d.full)}')"></div>`;
   // Силуэт машины из новой графики Туту, колёса синие
   if (d.carArt) art += `<img class="tk-art tk-car" src="${TK}car-art.svg?v=2" alt="">`;
   if (d.suit) art += `<img class="tk-art tk-suit" src="${TK}suitcase.webp" alt="">`;
@@ -40,12 +56,12 @@ function tkArt(d) {
 // «Кому» и «От кого» внизу. На фото подпись непрозрачная и с тенью, на светлой ступеньке синяя
 function tkWho(d, fit = 9) {
   // whoDark — «Кому» тёмно-синим (светлый фон), shadowL — «Кому» с тенью (фото во весь фон)
-  const cls = ['tk-who', d.blob || d.photo || d.full || d.art ? 'solid' : '', d.full || d.shadowL ? 'solid-l' : '', (d.low && d.low.toUpperCase() !== TK_BLUEBERRY) || d.whoDark ? 'lowl' : ''].join(' ').replace(/\s+/g, ' ').trim();
+  const cls = ['tk-who', d.blob || d.photo || d.full || d.art ? 'solid' : '', d.full || d.shadowL ? 'solid-l' : '', (d.low && d.low.toUpperCase() !== TK_BLUEBERRY) || d.whoDark ? 'lowl' : '', d.whoDarkRight ? 'lowr' : ''].join(' ').replace(/\s+/g, ' ').trim();
   return `<div class="${cls}"><div class="l"><span class="tk-lab">Кому</span><b class="tk-val" data-f="to" data-fit="${fit}"></b></div><div class="r"><span class="tk-lab">От&nbsp;кого</span><b class="tk-val" data-f="from" data-fit="${fit}"></b></div></div>`;
 }
 
 // logo: 'navy' — весь логотип тёмно-синий (светлый и лавандовый фон), 'white' — белый с тенью (фото во весь фон), 'plain' — белый без тени (розово-фиолетовый фон)
-const tkLogo = (d) => `<img class="tk-logo" src="${TK}${d.logo === 'navy' ? 'lg-navy.svg?v=2' : d.logo === 'plain' ? 'lg-white.svg' : [TK_BLUEBERRY, '#5F17C5'].includes(d.main.toUpperCase()) ? 'lg-on-navy.svg?v=2' : 'lg-on-violet.svg?v=2'}" alt="Туту">`;
+const tkLogo = (d) => `<img class="tk-logo" src="${TK}${d.logo === 'navy' ? 'lg-navy.svg?v=2' : ['plain', 'white'].includes(d.logo) ? 'lg-white.svg' : [TK_BLUEBERRY, '#5F17C5'].includes(d.main.toUpperCase()) ? 'lg-on-navy.svg?v=2' : 'lg-on-violet.svg?v=2'}" alt="Туту">`;
 
 // Стикеры: сверху сумма на лаймовом, под ней на красном «на путешествие». Читаются вместе: «5 000 ₽ на путешествие»
 function tkStickers(d) {
@@ -64,7 +80,7 @@ ${tkWho(d, 10.5)}
 
 function tkFrontHtml(d) {
   const icon = (f, cap, cls = '') => `<div class="tk-icon"><i><img class="${cls}" src="${TK}ic-${f}-w.svg" alt=""></i><span>${cap}</span></div>`;
-  return `<div class="tk tk-front" style="--main:${d.main};--stub:${d.stub}">
+  return `<div class="tk tk-front${d.full || d.logo === 'white' ? ' tk-on-photo' : ''}" style="--main:${d.main};--stub:${d.stub}">
 <div class="tk-main">${tkArt(d)}${tkLogo(d)}
 ${tkStickers(d)}
 ${tkWho(d)}
@@ -198,3 +214,4 @@ function tkFitWish(box, mmPx) {
 
 // Шрифты догружаются позже разметки, после них ширина имён меняется
 document.fonts && document.fonts.ready.then(() => document.querySelectorAll('.tk-box').forEach(tkFit));
+

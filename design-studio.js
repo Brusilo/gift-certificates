@@ -8,6 +8,8 @@ function initDesignStudio({ fields, onApply, onSelect }) {
   const status = $('studioStatus');
   const apply = $('studioApply');
   const saved = $('useCustomDesign');
+  const opener = $('openDesignStudio');
+  const shapePreviews = new Map();
   let custom = null;
   let draft;
   let revision = 0;
@@ -15,42 +17,87 @@ function initDesignStudio({ fields, onApply, onSelect }) {
 
   function updatePreview() {
     draft.revision = ++revision;
+    const hasPhoto = !!draft.photo || !!certificateDesign.scenes[draft.scene]?.file;
+    const fullPhoto = hasPhoto && draft.layout === 'full';
     tkMount(preview, 'card', certificateDesign.renderable(draft));
     tkFill(preview, fields());
     palettes.querySelectorAll('input').forEach((radio) => { radio.checked = radio.value === draft.color; });
     photos.querySelectorAll('input').forEach((radio) => { radio.checked = !draft.photo && radio.value === draft.scene; });
     layouts.querySelectorAll('input').forEach((radio) => { radio.checked = radio.value === draft.layout; });
-    layouts.disabled = draft.scene === 'plain' && !draft.photo;
-    palettes.disabled = draft.layout === 'full' && !layouts.disabled;
+    layouts.disabled = !hasPhoto;
+    palettes.disabled = fullPhoto;
     $('studioRemove').hidden = !draft.photo;
+    $('studioUploadText').textContent = draft.photo ? 'Заменить своё фото' : 'Загрузить своё фото';
+    $('studioColorName').textContent = fullPhoto ? '' : certificateDesign.colors[draft.color].name;
+    $('studioColorHint').hidden = !fullPhoto;
+    $('studioLayoutHint').textContent = hasPhoto
+      ? 'Без формы фото займёт весь сертификат'
+      : 'Добавьте фото, чтобы выбрать форму';
+    const photoName = draft.photo ? 'Ваше фото' : certificateDesign.scenes[draft.scene].name;
+    $('studioPreviewNote').textContent = [photoName,
+      hasPhoto && certificateDesign.shapes[draft.layout].name,
+      !fullPhoto && certificateDesign.colors[draft.color].name].filter(Boolean).join(' · ');
+    shapePreviews.forEach((box, layout) => {
+      const design = certificateDesign.renderable({ ...draft, layout });
+      tkMount(box, 'card', { ...design, id: 'studio-' + layout + '-' + revision });
+    });
   }
 
   function addOption(container, group, key, data) {
     const option = document.createElement('label');
-    option.className = 'studio-option';
+    option.className = 'studio-option studio-option--' + group;
     const radio = document.createElement('input');
     radio.type = 'radio';
     radio.name = group;
     radio.value = key;
+    const choice = document.createElement('span');
+    choice.className = 'studio-choice';
+    const visual = document.createElement('span');
+    visual.className = 'studio-option-visual';
+    visual.setAttribute('aria-hidden', 'true');
+    if (group === 'scene') {
+      if (data.file) {
+        const img = document.createElement('img');
+        img.src = TK + data.file;
+        img.alt = '';
+        img.decoding = 'async';
+        visual.append(img);
+      } else {
+        visual.classList.add('studio-no-photo');
+        visual.innerHTML = '<svg viewBox="0 0 40 30"><rect x="3" y="3" width="34" height="24" rx="4"/><path d="m4 24 10-10 7 7 5-5 10 10M5 4l30 22"/></svg>';
+      }
+    } else if (group === 'layout') {
+      const sample = document.createElement('span');
+      sample.className = 'tk-box studio-shape-sample';
+      visual.append(sample);
+      shapePreviews.set(key, sample);
+    } else {
+      visual.style.backgroundColor = data.main;
+      option.title = data.name;
+    }
     const caption = document.createElement('span');
-    caption.className = 'studio-choice';
+    caption.className = 'studio-option-caption';
     caption.textContent = data.name;
-    if (data.main) caption.style.setProperty('--swatch', data.main);
-    if (data.file) caption.style.setProperty('--scene', `url('${TK + data.file}')`);
-    option.append(radio, caption);
+    const check = document.createElement('span');
+    check.className = 'studio-option-check';
+    check.setAttribute('aria-hidden', 'true');
+    check.innerHTML = '<svg viewBox="0 0 16 16"><path d="m4 8 3 3 5-6"/></svg>';
+    choice.append(visual, caption, check);
+    option.append(radio, choice);
     container.append(option);
   }
 
-  Object.entries(certificateDesign.colors).forEach(([key, data]) => addOption(palettes, 'color', key, data));
   Object.entries(certificateDesign.scenes).forEach(([key, data]) => addOption(photos, 'scene', key, data));
-  addOption(layouts, 'layout', 'frame', { name: 'Фото в рамке' });
-  addOption(layouts, 'layout', 'full', { name: 'На весь фон' });
+  Object.entries(certificateDesign.shapes).forEach(([key, data]) => addOption(layouts, 'layout', key, data));
+  Object.entries(certificateDesign.colors).forEach(([key, data]) => addOption(palettes, 'color', key, data));
 
   function resetUpload() {
     upload += 1;
     file.value = '';
     status.textContent = '';
+    status.classList.remove('is-error');
     apply.disabled = false;
+    apply.removeAttribute('aria-busy');
   }
 
   dialog.addEventListener('change', (event) => {
@@ -59,7 +106,7 @@ function initDesignStudio({ fields, onApply, onSelect }) {
     if (name === 'scene') {
       resetUpload();
       draft.photo = '';
-      if (value === 'plain') draft.layout = 'frame';
+      if (value === 'plain' && draft.layout === 'full') draft.layout = 'frame';
     }
     draft[name] = value;
     updatePreview();
@@ -70,13 +117,17 @@ function initDesignStudio({ fields, onApply, onSelect }) {
     if (!selected) return;
     const request = ++upload;
     status.textContent = '';
+    status.classList.remove('is-error');
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(selected.type) || selected.size > 10 * 1024 * 1024) {
       status.textContent = 'Выберите JPG, PNG или WebP до 10 МБ.';
+      status.classList.add('is-error');
       apply.disabled = false;
+      apply.removeAttribute('aria-busy');
       file.value = '';
       return;
     }
     apply.disabled = true;
+    apply.setAttribute('aria-busy', 'true');
     status.textContent = 'Загружаем фото…';
     const url = URL.createObjectURL(selected);
     try {
@@ -92,17 +143,24 @@ function initDesignStudio({ fields, onApply, onSelect }) {
       context.fillStyle = '#FFFFFF';
       context.fillRect(0, 0, canvas.width, canvas.height);
       context.drawImage(image, 0, 0, canvas.width, canvas.height);
-      draft.photo = canvas.toDataURL('image/jpeg', 0.84);
-      status.textContent = 'Фото добавлено.';
+      let photo = canvas.toDataURL('image/jpeg', 0.84);
+      if (photo.length > 2000000) photo = canvas.toDataURL('image/jpeg', 0.65);
+      if (photo.length > 2000000) throw new Error('Photo is too large');
+      draft.photo = photo;
+      status.textContent = 'Ваше фото добавлено';
       updatePreview();
     } catch {
       if (request === upload) {
         status.textContent = 'Не удалось открыть фото. Попробуйте другой файл.';
-        file.value = '';
+        status.classList.add('is-error');
       }
     } finally {
       URL.revokeObjectURL(url);
-      if (request === upload) apply.disabled = false;
+      if (request === upload) {
+        apply.disabled = false;
+        apply.removeAttribute('aria-busy');
+        file.value = '';
+      }
     }
   });
 
@@ -112,21 +170,38 @@ function initDesignStudio({ fields, onApply, onSelect }) {
     updatePreview();
     file.focus();
   });
-  $('openDesignStudio').addEventListener('click', () => {
+  opener.addEventListener('click', () => {
+    resetUpload();
     draft = { ...(custom || certificateDesign.defaults) };
-    $('studioScroll').scrollTop = 0;
+    document.documentElement.classList.add('studio-open');
     dialog.showModal();
+    $('studioScroll').scrollTop = 0;
     updatePreview();
   });
-  dialog.addEventListener('close', resetUpload);
+  dialog.addEventListener('close', () => {
+    resetUpload();
+    document.documentElement.classList.remove('studio-open');
+  });
   $('studioClose').addEventListener('click', () => dialog.close());
   $('studioCancel').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (event) => {
+    if (event.target !== dialog) return;
+    const bounds = dialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+  });
   apply.addEventListener('click', () => {
     custom = { ...draft };
     saved.hidden = false;
-    $('openDesignStudio').textContent = 'Редактировать свой дизайн';
+    opener.textContent = 'Редактировать свой дизайн';
     onApply(custom);
     dialog.close();
   });
   saved.addEventListener('click', () => onSelect());
+
+  // Пересчитываем текст после смены ширины, в том числе при повороте телефона.
+  new ResizeObserver(() => {
+    if (dialog.open) tkFit(preview);
+  }).observe(preview);
 }
+

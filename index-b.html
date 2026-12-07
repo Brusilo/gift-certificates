@@ -13,8 +13,8 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="site.css?v=shared-greeting-1">
-<link rel="stylesheet" href="ticket.css?v=20261202201017">
-<link rel="stylesheet" href="design-studio.css?v=studio-b1">
+<link rel="stylesheet" href="ticket.css?v=studio-b2">
+<link rel="stylesheet" href="design-studio.css?v=studio-b2">
 </head>
 <body>
 
@@ -164,7 +164,7 @@
             <div class="designs" id="designs" role="group" aria-labelledby="designLabel"></div>
             <div class="studio-actions">
               <button type="button" class="chip" id="useCustomDesign" aria-pressed="false" hidden>Мой дизайн</button>
-              <button type="button" class="chip" id="openDesignStudio" aria-haspopup="dialog">Создать свой дизайн</button>
+              <button type="button" class="chip" id="openDesignStudio" aria-haspopup="dialog" aria-controls="designStudio">Создать свой дизайн</button>
             </div>
           </fieldset>
 
@@ -368,27 +368,43 @@
   </div>
 </footer>
 
-<dialog id="designStudio" aria-labelledby="studioTitle">
+<dialog id="designStudio" aria-labelledby="studioTitle" aria-describedby="studioIntro">
   <header class="studio-head">
-    <h2 id="studioTitle">Конструктор открытки</h2>
-    <button type="button" class="studio-close" id="studioClose" aria-label="Закрыть конструктор" autofocus>×</button>
+    <div>
+      <h2 id="studioTitle">Свой дизайн сертификата</h2>
+      <p id="studioIntro">Выберите фото, форму и цвет</p>
+    </div>
+    <button type="button" class="studio-close" id="studioClose" aria-label="Закрыть конструктор" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
   </header>
   <div class="studio-body" id="studioScroll">
     <figure class="studio-preview">
-      <figcaption>Предпросмотр открытки</figcaption>
+      <figcaption>Предпросмотр</figcaption>
       <div class="tk-box" id="studioPreview"></div>
+      <p class="studio-preview-note" id="studioPreviewNote" aria-live="polite"></p>
     </figure>
     <div class="studio-controls">
-      <fieldset class="studio-options" id="studioScenes"><legend>Фотография</legend></fieldset>
-      <div class="studio-uploads">
-        <label for="studioFile">Загрузить своё фото</label>
-        <input type="file" id="studioFile" accept="image/jpeg,image/png,image/webp" aria-describedby="studioFileHint studioStatus">
-        <p class="studio-meta" id="studioFileHint">JPG, PNG или WebP до 10 МБ</p>
-        <p class="studio-meta" id="studioStatus" role="status"></p>
-        <button type="button" class="chip studio-remove" id="studioRemove" hidden>Убрать своё фото</button>
-      </div>
-      <fieldset class="studio-options" id="studioLayouts"><legend>Расположение фото</legend></fieldset>
-      <fieldset class="studio-options" id="studioColors"><legend>Цвет открытки</legend></fieldset>
+      <section class="studio-section" aria-labelledby="studioPhotoTitle">
+        <div class="studio-section-head"><span class="studio-step" aria-hidden="true">1</span><h3 id="studioPhotoTitle">Фотография</h3></div>
+        <fieldset class="studio-options studio-scenes" id="studioScenes"><legend class="sr-only">Выберите фотографию</legend></fieldset>
+        <div class="studio-uploads">
+          <div class="studio-upload-row">
+            <div class="studio-upload">
+              <input class="sr-only" type="file" id="studioFile" accept="image/jpeg,image/png,image/webp" aria-describedby="studioFileHint studioStatus">
+              <label class="studio-upload-button" for="studioFile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"/></svg><span id="studioUploadText">Загрузить своё фото</span></label>
+            </div>
+            <button type="button" class="studio-remove" id="studioRemove" hidden>Убрать</button>
+          </div>
+          <p class="studio-meta" id="studioFileHint">JPG, PNG или WebP, до 10 МБ</p>
+          <p class="studio-status" id="studioStatus" role="status"></p>
+        </div>
+      </section>
+      <section class="studio-section" aria-labelledby="studioShapeTitle">
+        <div class="studio-section-head"><span class="studio-step" aria-hidden="true">2</span><h3 id="studioShapeTitle">Форма и цвет</h3></div>
+        <fieldset class="studio-options studio-layouts" id="studioLayouts" aria-describedby="studioLayoutHint"><legend class="sr-only">Выберите форму</legend></fieldset>
+        <p class="studio-meta studio-layout-hint" id="studioLayoutHint">Без формы фото займёт весь сертификат</p>
+        <fieldset class="studio-options studio-colors" id="studioColors" aria-describedby="studioColorHint"><legend>Цвет <span id="studioColorName"></span></legend></fieldset>
+        <p class="studio-meta" id="studioColorHint" hidden>Чтобы выбрать цвет, добавьте форму</p>
+      </section>
     </div>
   </div>
   <footer class="studio-footer">
@@ -403,11 +419,12 @@
   <form method="dialog"><button class="btn btn-primary">Понятно</button></form>
 </dialog>
 
-<script src="ticket.js?v=20261202201017"></script>
+<script src="ticket.js?v=studio-b2"></script>
 <script src="shared.js?v=hero-impressions-1"></script>
 <script src="landing.js?v=20261202201017"></script>
-<script src="certificate-design.js?v=studio-b1"></script>
-<script src="design-studio.js?v=studio-b1"></script>
+<script src="certificate-design.js?v=studio-b2"></script>
+<script src="design-studio.js?v=studio-b2"></script>
 <script src="buy-inline.js?v=shared-greeting-1"></script>
 </body>
 </html>
+
