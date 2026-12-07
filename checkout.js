@@ -25,7 +25,7 @@
   const sourcePage = source === 'a' ? 'index.html' : 'index-b.html';
   const sourceLink = (path) => {
     const url = new URL(path, location.href);
-    url.searchParams.set('v', 'checkout-vertical-1');
+    url.searchParams.set('v', 'checkout-compact-1');
     return url.href;
   };
   document.querySelectorAll('[data-source-link]').forEach((link) => { link.href = sourceLink(sourcePage + '#buy'); });
@@ -63,25 +63,26 @@
   byId('sameGreeting').hidden = order.qty === 1 || !order.message;
 
   function deliveryTime() {
-    if (!recipient || order.when !== 'date') return 'Сразу после оплаты';
+    if (!recipient || order.when !== 'date') return 'сразу после оплаты';
     const date = new Date(order.sendDate + 'T12:00:00');
-    if (Number.isNaN(date.getTime())) return 'В выбранный день';
+    if (Number.isNaN(date.getTime())) return 'в выбранный день';
     const dateText = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
     return dateText + ', ' + (order.sendTime || '09:00') + ' мск';
   }
-  byId('deliveryLead').textContent = recipient ? 'На почту получателю' : order.qty > 1 ? 'Все сертификаты — вам' : 'Вручить лично';
+  byId('deliveryLead').textContent = recipient ? 'На почту получателя' : 'На вашу почту';
   byId('deliveryTime').textContent = deliveryTime();
 
   byId('orderQuantity').textContent = String(order.qty);
+  byId('nominalLabel').textContent = order.qty > 1 ? 'Номинал каждого' : 'Номинал';
   byId('orderNominal').textContent = money(order.amount);
   byId('deliveryContacts').classList.toggle('single-contact', !recipient);
   byId('recipientContact').hidden = !recipient;
   byId('buyerContact').hidden = false;
   byId('recipientEmail').textContent = recipient ? order.recipientEmail : '';
-  byId('recipientEmailNote').textContent = recipient ? 'Пришлём сертификат' : '';
+  byId('recipientEmailNote').textContent = recipient ? 'Пришлём на неё сертификат' : '';
   byId('buyerEmail').textContent = order.buyerEmail;
-  byId('buyerEmailNote').textContent = recipient ? 'Пришлём чек после оплаты'
-    : 'Пришлём ' + (order.qty > 1 ? 'сертификаты' : 'сертификат') + ' и чек';
+  byId('buyerEmailNote').textContent = recipient ? 'Пришлём на неё чек после оплаты'
+    : 'Пришлём на неё ' + (order.qty > 1 ? 'сертификаты' : 'сертификат') + ' и чек';
   byId('totalAmount').textContent = money(total);
   byId('totalCaption').textContent = 'за ' + quantity;
   byId('detailAmount').textContent = money(order.amount);

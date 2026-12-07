@@ -12,7 +12,7 @@
   <link rel="preload" href="fonts/tutu_sans_regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/tutu_sans_demibold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="ticket.css?v=figma-shape-33">
-  <link rel="stylesheet" href="checkout.css?v=checkout-vertical-1">
+  <link rel="stylesheet" href="checkout.css?v=checkout-compact-1">
 </head>
 <body>
   <a class="skip-link" href="#checkoutMain">К содержимому</a>
@@ -53,16 +53,13 @@
             </header>
             <dl class="summary-details">
               <div><dt>Количество</dt><dd id="orderQuantity"></dd></div>
-              <div><dt>Номинал каждого</dt><dd id="orderNominal"></dd></div>
+              <div><dt id="nominalLabel">Номинал</dt><dd id="orderNominal"></dd></div>
             </dl>
           </section>
 
           <section class="checkout-card review-section review-delivery" aria-labelledby="deliveryTitle">
             <header class="card-heading info-heading"><h2 id="deliveryTitle">Отправка</h2><a class="text-link" href="index-b.html?edit=delivery#buy" data-edit-link="delivery" aria-label="Изменить отправку и почту">Изменить</a></header>
-            <div class="delivery-meta">
-              <p class="delivery-lead" id="deliveryLead"></p>
-              <p class="delivery-time" id="deliveryTime"></p>
-            </div>
+            <p class="delivery-meta"><span id="deliveryLead"></span> — <span id="deliveryTime"></span></p>
             <dl class="contact-list" id="deliveryContacts">
               <div id="recipientContact"><dt>Почта получателя</dt><dd id="recipientEmail"></dd><dd class="contact-note" id="recipientEmailNote"></dd></div>
               <div id="buyerContact"><dt>Ваша почта</dt><dd id="buyerEmail"></dd><dd class="contact-note" id="buyerEmailNote"></dd></div>
@@ -72,7 +69,10 @@
           <section class="checkout-card review-section review-greeting" aria-labelledby="greetingTitle">
             <header class="card-heading info-heading"><h2 id="greetingTitle">Поздравление</h2><a class="text-link" href="index-b.html?edit=greeting#buy" data-edit-link="greeting" aria-label="Изменить поздравление и имена">Изменить</a></header>
             <dl class="greeting-names" id="greetingNames"></dl>
-            <p class="greeting-text" id="greetingText"></p>
+            <div class="greeting-message">
+              <p class="field-label" id="greetingTextLabel">Текст поздравления</p>
+              <p class="greeting-text" id="greetingText" aria-labelledby="greetingTextLabel"></p>
+            </div>
             <p class="small-muted" id="sameGreeting" hidden>Одинаковое для всех сертификатов</p>
           </section>
 
@@ -185,6 +185,6 @@
   <script src="shared.js?v=conditions-1"></script>
   <script src="certificate-design.js?v=photo-crops-1"></script>
   <script src="checkout-store.js?v=checkout-hierarchy-1"></script>
-  <script src="checkout.js?v=checkout-vertical-1"></script>
+  <script src="checkout.js?v=checkout-compact-1"></script>
 </body>
 </html>
