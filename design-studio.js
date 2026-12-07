@@ -12,6 +12,7 @@ function initDesignStudio({ fields, onApply, onSelect }) {
   const opener = $('openDesignStudio');
   const customColor = $('studioCustomColor');
   let custom = null;
+  let uploadedPhoto = '';
   let draft;
   let revision = 0;
   let upload = 0;
@@ -28,14 +29,16 @@ function initDesignStudio({ fields, onApply, onSelect }) {
     layouts.disabled = !hasPhoto;
     palettes.disabled = fullPhoto;
     const thumbnail = $('studioUploadThumb');
-    thumbnail.hidden = !draft.photo;
-    if (draft.photo) {
-      if (thumbnail.getAttribute('src') !== draft.photo) thumbnail.src = draft.photo;
+    thumbnail.hidden = !uploadedPhoto;
+    thumbnail.setAttribute('aria-pressed', String(!!draft.photo));
+    const thumbnailImage = thumbnail.querySelector('img');
+    if (uploadedPhoto) {
+      if (thumbnailImage.getAttribute('src') !== uploadedPhoto) thumbnailImage.src = uploadedPhoto;
     } else {
-      thumbnail.removeAttribute('src');
+      thumbnailImage.removeAttribute('src');
     }
-    $('studioRemove').hidden = !draft.photo;
-    $('studioUploadText').textContent = draft.photo ? 'Заменить своё фото' : 'Загрузить своё фото';
+    $('studioRemove').hidden = !uploadedPhoto;
+    $('studioUploadText').textContent = uploadedPhoto ? 'Заменить своё фото' : 'Загрузить своё фото';
     customColor.value = draft.customColor || certificateDesign.defaults.customColor;
     $('studioCustomChoice').classList.toggle('is-selected', draft.color === 'custom');
   }
@@ -180,6 +183,7 @@ function initDesignStudio({ fields, onApply, onSelect }) {
       if (photo.length > 2000000) photo = canvas.toDataURL('image/jpeg', 0.65);
       if (photo.length > 2000000) throw new Error('Photo is too large');
       draft.baseDefault = false;
+      uploadedPhoto = photo;
       draft.photo = photo;
       status.textContent = 'Ваше фото добавлено';
       updatePreview();
@@ -198,10 +202,19 @@ function initDesignStudio({ fields, onApply, onSelect }) {
     }
   });
 
+  $('studioUploadThumb').addEventListener('click', () => {
+    if (!uploadedPhoto) return;
+    draft.baseDefault = false;
+    draft.photo = uploadedPhoto;
+    updatePreview();
+  });
   $('studioRemove').addEventListener('click', () => {
     resetUpload();
-    draft.baseDefault = false;
-    draft.photo = '';
+    uploadedPhoto = '';
+    if (draft.photo) {
+      draft.photo = '';
+      if (draft.scene === 'plain' && draft.layout === 'full') draft.layout = 'frame';
+    }
     updatePreview();
     file.focus();
   });
