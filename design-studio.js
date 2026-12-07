@@ -60,12 +60,14 @@ function initDesignStudio({ fields, onApply, onSelect }) {
       }
     } else if (group === 'layout') {
       // Контуры одинакового цвета: не меняются вместе с фото и палитрой.
+      const photo = 'assets/ticket/studio-tents.webp';
+      const masked = (id, mask) => `<svg viewBox="0 0 165 99" role="presentation"><defs><clipPath id="studio-shape-${id}">${mask}</clipPath></defs><image href="${photo}" x="0" y="0" width="165" height="99" preserveAspectRatio="xMidYMid slice" clip-path="url(#studio-shape-${id})"/></svg>`;
       const icons = {
-        frame: '<span class="studio-shape-wave"></span>',
-        step: '<svg viewBox="82 0 83 74"><path d="' + TK_STEP + '"/></svg>',
-        window: '<svg viewBox="0 0 394 358"><path d="' + TK_FIGMA_WINDOW + '"/></svg>',
-        steps: '<svg viewBox="0 0 165 99"><path d="' + TK_STEP + '"/><path d="' + TK_LOW + '"/></svg>',
-        full: '<svg class="studio-shape-none" viewBox="0 0 64 40"><rect x="4" y="4" width="56" height="32" rx="5"/><path d="m8 8 48 24"/></svg>'
+        frame: masked('frame', '<path d="' + TK_CARD + '" transform="translate(42 0) scale(1.6 2.75)"/>'),
+        step: masked('step', '<path d="' + TK_STEP + '"/>'),
+        window: masked('window', '<path d="' + TK_FIGMA_WINDOW + '" transform="translate(75 9) scale(.22)"/>'),
+        steps: masked('steps', '<path d="' + TK_STEP + '"/><path d="' + TK_LOW + '"/>'),
+        full: '<svg viewBox="0 0 165 99" role="presentation"><image href="' + photo + '" x="0" y="0" width="165" height="99" preserveAspectRatio="xMidYMid slice"/></svg>'
       };
       visual.innerHTML = icons[key];
     } else {
