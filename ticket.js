@@ -40,6 +40,17 @@ let tkUid = 0;
 const tkImageSrc = (src) => /^(?:data:image\/|assets\/|https?:\/\/|\/)/.test(src) ? src : TK + src;
 const tkPhotoPosition = (d) => /^\d{1,3}% \d{1,3}%$/.test(d.photoPosition) ? d.photoPosition : '50% 50%';
 
+// Встроенные фото получают готовую композицию в мм; загруженные фото сохраняют прежнее кадрирование.
+function tkPhotoCrop(d) {
+  const crop = d.photoCrop;
+  if (!crop || typeof crop !== 'object' || /^data:image\//i.test(d.photo || d.full || '')) return null;
+  const { x, y, width, height } = crop;
+  if (![x, y, width, height].every(Number.isFinite) || Math.abs(x) > 1650 || Math.abs(y) > 990 ||
+      width <= 0 || height <= 0 || width > 1650 || height > 990 ||
+      x >= 165 || y >= 99 || x + width <= 0 || y + height <= 0) return null;
+  return { x, y, width, height };
+}
+
 function tkCustomPhoto(d) {
   const shapes = {
     base: { path: TK_BASE_PHOTO_MASK, bounds: [73, -2, 102, 103] },
@@ -68,10 +79,11 @@ function tkCustomPhoto(d) {
     return `<div class="tk-art tk-blob tk-custom-photo" style="background-image:url('${d.photo}');background-position:${tkPhotoPosition(d)}"></div>`;
   }
   const id = 'tkc' + (++tkUid);
-  const [x, y, width, height] = shape.bounds;
+  const crop = tkPhotoCrop(d);
+  const [x, y, width, height] = crop ? [crop.x, crop.y, crop.width, crop.height] : shape.bounds;
   const align = /^x(?:Min|Mid|Max)Y(?:Min|Mid|Max)$/.test(d.photoAlign) ? d.photoAlign : 'xMidYMid';
   return `<svg class="tk-art tk-photo tk-custom-photo" style="top:-1px;width:calc(100% + 1px);height:calc(100% + 2px)" viewBox="${TK_PHOTO_VIEWBOX}" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="${id}">${shape.path}</clipPath></defs><rect width="165" height="99" fill="var(--main)"/>`
-    + `<image href="${d.photo}" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="${align} slice" clip-path="url(#${id})"/></svg>`;
+    + `<image href="${d.photo}" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="${crop ? 'none' : align + ' slice'}" clip-path="url(#${id})"/></svg>`;
 }
 
 function tkArt(d) {
@@ -93,7 +105,12 @@ function tkArt(d) {
   // Фон открытки целиком из макета Figma (графика и фото), поверх только логотип, стикеры и имена
   if (d.art) art += `<div class="tk-art tk-full" style="background-image:url('${TK + d.art}')"></div>`;
   // Фото во весь фон
-  if (d.full) art += `<div class="tk-art tk-full" style="background-image:url('${tkImageSrc(d.full)}');background-position:${tkPhotoPosition(d)}"></div>`;
+  if (d.full) {
+    const crop = tkPhotoCrop(d);
+    art += crop
+      ? `<svg class="tk-art tk-full" viewBox="0 0 165 99" preserveAspectRatio="none" aria-hidden="true"><image href="${tkImageSrc(d.full)}" x="${crop.x}" y="${crop.y}" width="${crop.width}" height="${crop.height}" preserveAspectRatio="none"/></svg>`
+      : `<div class="tk-art tk-full" style="background-image:url('${tkImageSrc(d.full)}');background-position:${tkPhotoPosition(d)}"></div>`;
+  }
   // Силуэт машины из новой графики Туту, колёса синие
   if (d.carArt) art += `<img class="tk-art tk-car" src="${TK}car-art.svg?v=2" alt="">`;
   if (d.suit) art += `<img class="tk-art tk-suit" src="${TK}suitcase.webp" alt="">`;
