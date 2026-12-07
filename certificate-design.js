@@ -29,7 +29,7 @@ const certificateDesign = (() => {
   };
   // Те же фирменные контуры, которые используются в готовых сертификатах.
   const shapes = {
-    frame: { name: 'Мягкий край' },
+    frame: { name: 'Базовая форма' },
     step: { name: 'Ступенька' },
     window: { name: 'Карточка' },
     steps: { name: 'Две ступени' },
