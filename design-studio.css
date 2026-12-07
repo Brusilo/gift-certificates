@@ -259,7 +259,9 @@ html.studio-open, html.studio-open body { overflow: hidden; }
   max-width: none;
 }
 
-.studio-upload-thumb { width: 44px; height: 44px; flex: none; border-radius: 8px; object-fit: cover; }
+.studio-upload-thumb { position: relative; width: 44px; height: 44px; flex: none; padding: 0; border: 0; border-radius: 8px; background: transparent; cursor: pointer; }
+.studio-upload-thumb img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.studio-upload-thumb[aria-pressed="true"], .studio-upload-thumb:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
 
 #designStudio .studio-option--photo .studio-choice {
   width: 100%;
