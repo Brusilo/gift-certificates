@@ -419,6 +419,20 @@ html.pv-lock{overflow:hidden}
 .faq-list details p{padding-bottom:18px;color:var(--text);font-size:15px;line-height:1.6}
 .faq-list a{color:var(--action)}
 
+/* Версия B: самостоятельные карточки вопросов, несколько ответов можно оставить открытыми. */
+.faq-list[data-multiple]{gap:12px}
+.faq-list[data-multiple] details{min-width:0;padding:0;border-radius:24px}
+.faq-list[data-multiple] summary{display:flex;align-items:center;min-height:74px;padding:22px 68px 22px 30px;border-radius:24px;font-family:var(--font);font-size:20px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.faq-list[data-multiple] summary::after{right:28px;width:24px;height:24px;border-radius:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m4 8 8 8 8-8' fill='none' stroke='%237028EB' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/24px no-repeat}
+.faq-list[data-multiple] summary:focus-visible{outline:2px solid var(--action);outline-offset:-4px}
+.faq-list[data-multiple] details p{padding:0 30px 24px;font-size:18px;line-height:1.55;overflow-wrap:anywhere}
+@media (max-width:720px){
+  .faq-list[data-multiple] summary{min-height:64px;padding:18px 52px 18px 16px;font-size:16px;line-height:1.45}
+  .faq-list[data-multiple] summary::after{right:16px;width:22px;height:22px;background-size:22px}
+  .faq-list[data-multiple] details p{padding:0 16px 20px;font-size:16px;line-height:1.55}
+}
+@media (prefers-reduced-motion:reduce){.faq-list[data-multiple] summary::after{transition:none}}
+
 /* Подвал */
 /* Подвал как на tutu.ru: разделы оттуда, вёрстка и картинки с индийского лендинга (landing.css, tutu-system.css) */
 /* Размеры сняты с подвала tutu.ru на ширине 1920 */
@@ -784,3 +798,4 @@ dialog .btn{width:100%}
   /* Форма главнее: при сужении экрана сначала ужимается предпросмотр, форма не уже 560 px */
   .builder:has(.form-a){grid-template-columns:minmax(560px,1fr) minmax(0,560px)}
 }
+

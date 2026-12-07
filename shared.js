@@ -474,10 +474,11 @@ function fitButton(b) {
   while (b.scrollWidth > b.clientWidth && fs > 13) { fs -= 0.5; b.style.fontSize = fs + 'px'; }
 }
 
-// Частые вопросы: открыт всегда один, закрыть можно по тому же заголовку или по стрелке справа.
+// В списке с data-multiple вопросы открываются независимо, стандартным поведением details.
+// В остальных списках открыт всегда один; закрыть можно по тому же заголовку или стрелке.
 // Если после закрытия соседнего вопроса заголовок уехал вверх за экран, возвращаем его на экран
 function initFaq() {
-  document.querySelectorAll('.faq-list').forEach((list) => list.addEventListener('toggle', (e) => {
+  document.querySelectorAll('.faq-list:not([data-multiple])').forEach((list) => list.addEventListener('toggle', (e) => {
     const d = e.target;
     if (!d.open) return;
     list.querySelectorAll('details[open]').forEach((o) => { if (o !== d) o.open = false; });
