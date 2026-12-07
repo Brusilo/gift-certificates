@@ -181,17 +181,7 @@ h2{font-size:22px;font-weight:600;line-height:1.25;letter-spacing:-.15px}
   h2{font-size:21px}
   .checkout-card{padding:22px}
   .checkout-grid{gap:24px}
-  .payment-column{display:flex;gap:16px}
-  .payment-methods{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
-  .payment-method{min-height:105px;padding:14px}
-  .method-name{font-size:16px}
-  .disclosure-link{font-size:18px;margin-top:20px;min-height:36px}
-  .bonus-panel{margin-top:18px}
-  .bonus-tabs span{font-size:18px}
-  .total-amount{font-size:30px}
-  .total-caption{font-size:17px}
-  .pay-button{min-height:64px;font-size:21px}
-  .prototype-note{margin:0 22px;font-size:14px}
+  .payment-column{display:flex;align-items:stretch;gap:16px}
   .checkout-footer{align-items:flex-start;flex-direction:column;gap:12px;font-size:14px;padding-top:36px;padding-bottom:32px}
   .checkout-empty{margin:24px auto 48px;padding:30px 22px;border-radius:24px}
   .checkout-empty h1{font-size:25px}
@@ -205,13 +195,7 @@ h2{font-size:22px;font-weight:600;line-height:1.25;letter-spacing:-.15px}
   .checkout-card{padding:20px}
   .breadcrumb-list{font-size:13px;gap:6px}
   .breadcrumb-list li{gap:6px}
-  .payment-methods{gap:10px}
-  .payment-method{padding:12px;min-height:108px}
-  .method-name{font-size:15px}
-  .wallet-sbp{right:11px;bottom:11px;width:22px;height:22px}
-  .method-check{right:11px;width:22px;height:22px}
   .primary-button{font-size:20px;padding-inline:12px}
-  .payment-caption{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 
@@ -219,4 +203,47 @@ h2{font-size:22px;font-weight:600;line-height:1.25;letter-spacing:-.15px}
   .checkout-card.review-section{padding:20px}
   .summary-details{column-gap:16px}
   .delivery-details,.contact-list{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Payment controls use the original checkout proportions on narrow screens. */
+@media(max-width:650px){
+  .payment-column>.checkout-card{width:100%;height:auto;align-self:stretch;border-radius:24px}
+  .payment-column .payment-methods-card{padding:20px 20px 36px}
+  .payment-column .benefits-card{padding:24px}
+  .payment-column .total-card{padding:20px}
+  .payment-column .checkout-card>h2{font-size:17px;line-height:20px;letter-spacing:0}
+  .payment-column .payment-methods{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px;margin-top:8px}
+  .payment-column .payment-method{min-height:80px;padding:8px 12px;border-radius:12px}
+  .payment-column .payment-methods.is-collapsed .extra-method{min-height:80px}
+  .payment-column .method-icon{width:24px;height:24px;margin-bottom:4px}
+  .payment-column .wallet-icon{width:32px}
+  .payment-column .method-name{font-size:13px;line-height:16px;letter-spacing:0}
+  .payment-column .payment-method[data-method="wallet"] .method-name{padding-right:24px}
+  .payment-column .method-check{top:8px;right:12px;width:20px;height:20px}
+  .payment-column .wallet-sbp{right:12px;bottom:8px;width:20px;height:20px}
+  .payment-column .disclosure-link{font-size:15px;line-height:20px;gap:8px;min-height:24px;margin-top:16px}
+  .payment-column .disclosure-link svg{width:16px;height:16px}
+  .payment-column .bonus-panel{margin-top:16px;border-radius:16px}
+  .payment-column .bonus-tabs{padding:4px;border-radius:12px;gap:4px}
+  .payment-column .bonus-tabs span{padding:6px 8px;border-radius:8px;font-size:15px;line-height:20px}
+  .payment-column .bonus-balance{min-height:52px;padding:12px 14px}
+  .payment-column .bonus-balance>strong{font-size:20px}
+  .payment-column .bonus-balance>img{width:18px;height:18px}
+  .payment-column .bonus-note{min-width:0;font-size:12px;line-height:16px}
+  .payment-column .promo-toggle{margin-top:20px}
+  .payment-column .promo-form{margin-top:16px}
+  .payment-column .promo-form input{height:48px;padding:10px 12px;border-radius:12px;font-size:16px;line-height:24px}
+  .payment-column .secondary-button{min-height:48px;margin-top:12px;padding:12px 16px;border-radius:12px;font-size:17px;line-height:24px}
+  .payment-column .field-message{font-size:13px;line-height:18px}
+  .payment-column .total-amount{font-size:24px;line-height:28px;letter-spacing:-.3px}
+  .payment-column .total-caption{font-size:15px;line-height:20px;margin-top:4px}
+  .payment-column .square-chevron{width:24px;height:24px;border-radius:8px}
+  .payment-column .square-chevron svg{width:16px;height:16px}
+  .payment-column .price-details{margin-top:20px}
+  .payment-column .price-details>div{gap:8px;margin-top:10px;font-size:15px;line-height:20px}
+  .payment-column .price-details>div:first-child{margin-top:0}
+  .payment-column .pay-button{min-height:56px;margin-top:24px;padding:16px;border-radius:12px;font-size:17px;line-height:24px}
+  .payment-column .payment-caption{gap:8px;min-height:20px;margin-top:12px;font-size:13px;line-height:18px}
+  .payment-column .payment-caption img{width:20px;height:20px}
+  .payment-column .prototype-note{margin:0 20px;font-size:13px;line-height:18px}
 }
