@@ -65,7 +65,7 @@ function initDesignStudio({ fields, onApply, onSelect }) {
         visual.innerHTML = '<svg viewBox="0 0 40 30"><rect x="3" y="3" width="34" height="24" rx="5"/><path d="m4 24 10-10 7 7 5-5 10 10M5 4l30 22"/></svg>';
       } else {
         // Повторяем зелёные фото-блоки из графики Figma на фирменном лавандовом фоне.
-        const masked = (path) => '<svg viewBox="0 0 165 99" preserveAspectRatio="none" role="presentation"><rect width="165" height="99" fill="#A181FF"/><g fill="#D0FF1A">' + path + '</g></svg>';
+        const masked = (path) => '<svg viewBox="' + TK_PHOTO_VIEWBOX + '" preserveAspectRatio="none" role="presentation"><g fill="#D0FF1A">' + path + '</g></svg>';
         const icons = {
           base: masked('<path d="M194.5 0L380 0.5L379.5 382L355.5 383L354.5 384L100.5 384L99.5 383L82.5 383L81.5 382L58.5 380L35.5 374L23.5 368L16.5 363L9 354.5L5 347.5L0 327.5L0 308.5L1 307.5L1 298.5L2 297.5L2 291.5L6 270.5L47 111.5L54 90.5L67 61.5L80 42.5L93.5 29L101.5 23L118.5 14L132.5 9L154.5 4L178.5 2L179.5 1L193.5 1Z" transform="translate(73 -2) scale(.268)"/>'),
           step: masked('<path d="' + TK_STEP + '"/>'),
