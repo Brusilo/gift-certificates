@@ -86,7 +86,7 @@ html.studio-open, html.studio-open body { overflow: hidden; }
 .studio-upload { position: relative; }
 .studio-upload-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 14px; border-radius: 12px; color: #000; background: var(--surface-neutral-2); font-size: 14px; font-weight: 600; line-height: 1.25; cursor: pointer; }
 .studio-upload:focus-within .studio-upload-button { outline: 2px solid var(--action); outline-offset: 3px; }
-.studio-remove { min-height: 44px; padding: 8px 4px; border: 0; border-radius: 8px; color: var(--text); background: transparent; font-size: 14px; font-weight: 500; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.studio-remove { min-height: 44px; padding: 8px 4px; border: 0; border-radius: 8px; color: var(--text); background: transparent; font-size: 16px; font-weight: 500; cursor: pointer; text-decoration: none; }
 .studio-meta, .studio-status { margin: 0; color: var(--text); font-size: 13px; line-height: 1.4; }
 .studio-status:empty { display: none; }
 .studio-status.is-error { color: #B3261E; }
@@ -257,3 +257,5 @@ html.studio-open, html.studio-open body { overflow: hidden; }
   inset: 0;
   max-width: none;
 }
+
+.studio-upload-thumb { width: 44px; height: 44px; flex: none; border-radius: 8px; object-fit: cover; }
