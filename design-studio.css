@@ -275,3 +275,7 @@ html.studio-open, html.studio-open body { overflow: hidden; }
   position: absolute;
   inset: 0;
 }
+
+.studio-upload-label { display: inline-grid; text-align: center; }
+.studio-upload-label > span { grid-area: 1 / 1; }
+.studio-upload-label > [aria-hidden="true"] { visibility: hidden; }
