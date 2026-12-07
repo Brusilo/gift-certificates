@@ -35,6 +35,7 @@ function initDesignStudio({ fields, onApply, onSelect }) {
   function addOption(container, group, key, data) {
     const option = document.createElement('label');
     option.className = 'studio-option studio-option--' + group;
+    if (group === 'scene' && data.file) option.classList.add('studio-option--photo');
     const radio = document.createElement('input');
     radio.type = 'radio';
     radio.name = group;
@@ -50,6 +51,7 @@ function initDesignStudio({ fields, onApply, onSelect }) {
         img.src = TK + data.file;
         img.alt = '';
         img.decoding = 'async';
+        img.style.objectPosition = data.position || '50% 50%';
         visual.append(img);
       } else {
         visual.classList.add('studio-no-photo');
@@ -61,6 +63,10 @@ function initDesignStudio({ fields, onApply, onSelect }) {
         frame: '<span class="studio-shape-wave"></span>',
         step: '<svg viewBox="82 0 83 74"><path d="' + TK_STEP + '"/></svg>',
         window: '<svg viewBox="0 0 51.2 36"><path d="' + TK_CARD + '"/></svg>',
+        arch: '<svg viewBox="76 0 94 99"><path d="' + TK_ARCH + '"/></svg>',
+        circle: '<svg viewBox="76 -5 104 104"><path d="' + TK_CIRCLE + '"/></svg>',
+        steps: '<svg viewBox="0 0 165 99"><path d="' + TK_STEP + '"/><path d="' + TK_LOW + '"/></svg>',
+        band: '<svg viewBox="-3 8 168 72"><path d="' + TK_BAND + '"/></svg>',
         full: '<svg class="studio-shape-none" viewBox="0 0 64 40"><rect x="4" y="4" width="56" height="32" rx="5"/><path d="m8 8 48 24"/></svg>'
       };
       visual.innerHTML = icons[key];
@@ -70,6 +76,7 @@ function initDesignStudio({ fields, onApply, onSelect }) {
     }
     const caption = document.createElement('span');
     caption.className = 'studio-option-caption';
+    if (group === 'scene' && data.file) caption.classList.add('sr-only');
     caption.textContent = data.name;
     const check = document.createElement('span');
     check.className = 'studio-option-check';

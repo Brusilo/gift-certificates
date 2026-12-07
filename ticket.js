@@ -8,22 +8,34 @@ const TK_STEP = 'M96 0 H165 V68 Q165 74 159 74 H112 Q106 74 107.6 68.2 L117.3 36
 const TK_STEP_UP = TK_STEP.replace('M96 0 H165', 'M96.92 -3 H165'); // заходит за край билета на 3 мм
 const TK_LOW = 'M-3 71 H63 Q67 71 65.9 74.84 L65.4 76.66 Q64.3 80.5 68.3 80.5 H90 Q95 80.5 93.6 85.3 L88.8 102 H-3 Z';
 const TK_CARD = 'M7.70,9.13 Q10.32,0.00 19.82,0.00 L45.80,0.00 Q51.20,0.00 49.71,5.19 L43.50,26.87 Q40.88,36.00 31.38,36.00 L5.40,36.00 Q0.00,36.00 1.49,30.81 Z';
+const TK_ARCH = 'M76 99 V47 A47 47 0 0 1 170 47 V99 Z';
+const TK_CIRCLE = 'M180 47 A52 52 0 1 1 76 47 A52 52 0 1 1 180 47 Z';
+const TK_BAND = 'M-3 36 Q-3 30 3 29 L159 9 Q165 8 165 14 V52 Q165 58 159 59 L3 79 Q-3 80 -3 74 Z';
 let tkUid = 0;
 
 // В готовых вариантах используются имена файлов, в конструкторе — готовый путь
 // или JPEG data URL. Второй раз добавлять assets/ticket/ к ним нельзя.
 const tkImageSrc = (src) => /^(?:data:image\/|assets\/|https?:\/\/|\/)/.test(src) ? src : TK + src;
+const tkPhotoPosition = (d) => /^\d{1,3}% \d{1,3}%$/.test(d.photoPosition) ? d.photoPosition : '50% 50%';
 
 function tkCustomPhoto(d) {
-  if (!['step', 'window'].includes(d.photoShape)) {
-    return `<div class="tk-art tk-blob tk-custom-photo" style="background-image:url('${d.photo}')"></div>`;
+  const shapes = {
+    step: { path: `<path d="${TK_STEP}"/>`, bounds: [70, 0, 95, 74] },
+    window: { path: `<path d="${TK_CARD}" transform="translate(69 -3) scale(2.1 2.15)"/>`, bounds: [69, -3, 107.52, 77.4] },
+    arch: { path: `<path d="${TK_ARCH}"/>`, bounds: [76, 0, 94, 99] },
+    circle: { path: `<path d="${TK_CIRCLE}"/>`, bounds: [76, -5, 104, 104] },
+    steps: { path: `<path d="${TK_STEP}"/><path d="${TK_LOW}"/>`, bounds: [0, 0, 165, 99] },
+    band: { path: `<path d="${TK_BAND}"/>`, bounds: [-3, 8, 168, 72] }
+  };
+  const shape = shapes[d.photoShape];
+  if (!shape) {
+    return `<div class="tk-art tk-blob tk-custom-photo" style="background-image:url('${d.photo}');background-position:${tkPhotoPosition(d)}"></div>`;
   }
   const id = 'tkc' + (++tkUid);
-  const isStep = d.photoShape === 'step';
-  const path = isStep ? `<path d="${TK_STEP}"/>` : `<path d="${TK_CARD}" transform="translate(69 -3) scale(2.1 2.15)"/>`;
-  const bounds = isStep ? 'x="70" y="0" width="95" height="74"' : 'x="69" y="-3" width="107.52" height="77.4"';
-  return `<svg class="tk-art tk-photo tk-custom-photo" viewBox="0 0 165 99" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="${id}">${path}</clipPath></defs>`
-    + `<image href="${d.photo}" ${bounds} preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/></svg>`;
+  const [x, y, width, height] = shape.bounds;
+  const align = /^x(?:Min|Mid|Max)Y(?:Min|Mid|Max)$/.test(d.photoAlign) ? d.photoAlign : 'xMidYMid';
+  return `<svg class="tk-art tk-photo tk-custom-photo" viewBox="0 0 165 99" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="${id}">${shape.path}</clipPath></defs>`
+    + `<image href="${d.photo}" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="${align} slice" clip-path="url(#${id})"/></svg>`;
 }
 
 function tkArt(d) {
@@ -45,7 +57,7 @@ function tkArt(d) {
   // Фон открытки целиком из макета Figma (графика и фото), поверх только логотип, стикеры и имена
   if (d.art) art += `<div class="tk-art tk-full" style="background-image:url('${TK + d.art}')"></div>`;
   // Фото во весь фон
-  if (d.full) art += `<div class="tk-art tk-full" style="background-image:url('${tkImageSrc(d.full)}')"></div>`;
+  if (d.full) art += `<div class="tk-art tk-full" style="background-image:url('${tkImageSrc(d.full)}');background-position:${tkPhotoPosition(d)}"></div>`;
   // Силуэт машины из новой графики Туту, колёса синие
   if (d.carArt) art += `<img class="tk-art tk-car" src="${TK}car-art.svg?v=2" alt="">`;
   if (d.suit) art += `<img class="tk-art tk-suit" src="${TK}suitcase.webp" alt="">`;

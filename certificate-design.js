@@ -8,19 +8,36 @@ const certificateDesign = (() => {
     pink: { name: 'Розовый', main: '#BA61FF', logo: 'plain' }
   };
   const scenes = {
-    meadow: { name: 'Поле', file: 'blob-meadow.jpg' },
-    car: { name: 'Дорога', file: 'blob-car.jpg' },
-    pool: { name: 'Бассейн', file: 'blob-pool.jpg' },
-    pagoda: { name: 'Пагода', file: 'blob-pagoda.jpg' },
-    airport: { name: 'Аэропорт', file: 'blob-airport.jpg' },
-    stack: { name: 'Чемоданы', file: 'ph-stack.jpg' },
+    meadow: { name: 'Чемодан в поле', file: 'studio-meadow.webp' },
+    car: { name: 'Чемоданы на машине', file: 'studio-car.webp', position: '60% 50%' },
+    stack: { name: 'Башня из чемоданов', file: 'studio-stack.webp' },
+    plane: { name: 'Самолёт', file: 'studio-plane.webp', position: '90% 50%', align: 'xMaxYMid' },
+    pool: { name: 'Бассейн', file: 'studio-pool.webp', position: '50% 15%', align: 'xMidYMin' },
+    dog: { name: 'Собака на пляже', file: 'studio-dog.webp', position: '85% 50%', align: 'xMaxYMid' },
+    tents: { name: 'Палатки у озера', file: 'studio-tents.webp' },
+    lake: { name: 'Горное озеро', file: 'studio-lake.webp' },
+    georgia: { name: 'Грузия', file: 'studio-georgia.webp', position: '60% 50%' },
+    pavilion: { name: 'Беседка у воды', file: 'studio-pavilion.webp' },
+    fruit: { name: 'Манго на пляже', file: 'studio-fruit.webp' },
+    lanterns: { name: 'Китайские фонарики', file: 'studio-lanterns.webp' },
+    phoenix: { name: 'Огненная птица', file: 'studio-phoenix.webp' },
+    tutu: { name: 'Туту в горах', file: 'studio-tutu.webp' },
     plain: { name: 'Без фото' }
+  };
+  // Ранее выбранные варианты продолжают открываться в печатном предпросмотре.
+  const legacyScenes = {
+    pagoda: { file: 'blob-pagoda.jpg' },
+    airport: { file: 'blob-airport.jpg' }
   };
   // Те же фирменные контуры, которые используются в готовых сертификатах.
   const shapes = {
     frame: { name: 'Волна' },
     step: { name: 'Ступенька' },
     window: { name: 'Окно' },
+    arch: { name: 'Арка' },
+    circle: { name: 'Круг' },
+    steps: { name: 'Ступени' },
+    band: { name: 'Полоса' },
     full: { name: 'Без формы' }
   };
   const defaults = { color: 'violet', customColor: '#A181FF', scene: 'meadow', layout: 'frame', photo: '', revision: 0 };
@@ -47,7 +64,8 @@ const certificateDesign = (() => {
     options = options || defaults;
     const color = options.color === 'custom' ? customPalette(options.customColor)
       : Object.hasOwn(colors, options.color) ? colors[options.color] : colors.violet;
-    const scene = Object.hasOwn(scenes, options.scene) ? scenes[options.scene] : scenes.meadow;
+    const scene = Object.hasOwn(scenes, options.scene) ? scenes[options.scene]
+      : Object.hasOwn(legacyScenes, options.scene) ? legacyScenes[options.scene] : scenes.meadow;
     const uploaded = typeof options.photo === 'string' && options.photo.length <= 2000000 &&
       /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(options.photo);
     const photo = uploaded ? options.photo : scene.file ? TK + scene.file : '';
@@ -60,9 +78,14 @@ const certificateDesign = (() => {
       ...palette,
       id: 'custom-' + revision,
       name: 'Свой дизайн',
-      ...(full ? { full: photo, logo: 'white', whoDark: false } : { photo, photoShape: layout, suit: !photo }),
+      photoPosition: uploaded ? '50% 50%' : scene.position || '50% 50%',
+      photoAlign: uploaded ? 'xMidYMid' : scene.align || 'xMidYMid',
+      ...(full ? { full: photo, logo: 'white', whoDark: false } : {
+        photo, photoShape: layout, suit: !photo,
+        ...(photo && ['steps', 'band'].includes(layout) ? { whoDark: false, shadowL: true } : {})
+      }),
       // На светлом однотонном фоне оба имени должны оставаться читаемыми.
-      whoDarkRight: !full && !!palette.whoDark && (!photo || layout === 'step' || layout === 'window')
+      whoDarkRight: !full && !!palette.whoDark && (!photo || ['step', 'window', 'steps', 'band'].includes(layout))
     };
   }
 

@@ -500,7 +500,7 @@ function showA4(frame, f, designId, custom = null) {
   frame._cert = data;
   if (!frame.src) {
     frame.addEventListener('load', () => frame.contentWindow.postMessage(frame._cert, location.origin));
-    frame.src = 'certificate.html?v=studio-b4&embed=1&design=' + encodeURIComponent(designId);
+    frame.src = 'certificate.html?v=studio-b6&embed=1&design=' + encodeURIComponent(designId);
     return;
   }
   frame.contentWindow?.postMessage(data, location.origin);
