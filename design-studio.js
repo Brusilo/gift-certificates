@@ -37,6 +37,7 @@ function initDesignStudio({ fields, onApply, onSelect }) {
     const option = document.createElement('label');
     option.className = 'studio-option studio-option--' + group;
     if (group === 'scene' && data.file) option.classList.add('studio-option--photo');
+    if (group === 'layout' && key === 'full') option.classList.add('studio-option--no-shape');
     const radio = document.createElement('input');
     radio.type = 'radio';
     radio.name = group;
@@ -59,31 +60,25 @@ function initDesignStudio({ fields, onApply, onSelect }) {
         visual.innerHTML = '<svg viewBox="0 0 40 30"><rect x="3" y="3" width="34" height="24" rx="4"/><path d="m4 24 10-10 7 7 5-5 10 10M5 4l30 22"/></svg>';
       }
     } else if (group === 'layout') {
-      // Миниатюры повторяют зелёные фото-блоки из графики Figma: фон фирменный, форма яркая и крупная.
-      const masked = (path) => '<svg viewBox="0 0 165 99" role="presentation"><rect width="165" height="99" rx="14" fill="#A181FF"/><g fill="#D0FF1A">' + path + '</g></svg>';
-      const icons = {
-        frame: masked('<path d="' + TK_BASE + '"/>'),
-        step: masked('<path d="' + TK_STEP + '" transform="translate(-12 0) scale(1.1 1.25)"/>'),
-        window: masked('<path d="' + TK_FIGMA_WINDOW + '" transform="translate(75 9) scale(.22)"/>'),
-        steps: masked('<path d="' + TK_STEP + '"/><path d="' + TK_LOW + '"/>'),
-        flow: masked('<path d="' + TK_FLOW + '"/>'),
-        swoop: masked('<path d="' + TK_SWOOP + '"/>'),
-        angle: masked('<path d="' + TK_ANGLE + '"/>'),
-        ledge: masked('<path d="' + TK_LEDGE + '"/>'),
-        shelf: masked('<path d="' + TK_SHELF + '"/>'),
-        softEdge: masked('<path d="' + TK_SOFT_EDGE + '"/>'),
-        notch: masked('<path d="' + TK_NOTCH + '"/>'),
-        wave: masked('<path d="' + TK_WAVE + '"/>'),
-        curve: masked('<path d="' + TK_CURVE + '"/>'),
-        diagonal: masked('<path d="' + TK_DIAGONAL + '"/>'),
-        shoulder: masked('<path d="' + TK_SHOULDER + '"/>'),
-        doubleStep: masked('<path d="' + TK_DOUBLE_STEP + '"/>'),
-        roundedCorner: masked('<path d="' + TK_ROUNDED_CORNER + '"/>'),
-        scoop: masked('<path d="' + TK_SCOOP + '"/>'),
-        bentEdge: masked('<path d="' + TK_BENT_EDGE + '"/>'),
-        full: '<svg viewBox="0 0 165 99" role="presentation"><image href="assets/ticket/studio-tents.webp" x="0" y="0" width="165" height="99" preserveAspectRatio="xMidYMid slice"/></svg>'
-      };
-      visual.innerHTML = icons[key];
+      if (key === 'full') {
+        visual.classList.add('studio-no-photo');
+        visual.innerHTML = '<svg viewBox="0 0 40 30"><rect x="3" y="3" width="34" height="24" rx="5"/><path d="m4 24 10-10 7 7 5-5 10 10M5 4l30 22"/></svg>';
+      } else {
+        // Повторяем зелёные фото-блоки из графики Figma на фирменном лавандовом фоне.
+        const masked = (path) => '<svg viewBox="0 0 165 99" role="presentation"><rect width="165" height="99" rx="14" fill="#A181FF"/><g fill="#D0FF1A">' + path + '</g></svg>';
+        const icons = {
+          step: masked('<path d="' + TK_STEP + '" transform="translate(-12 0) scale(1.1 1.25)"/>'),
+          window: masked('<path d="' + TK_FIGMA_WINDOW + '" transform="translate(75 9) scale(.22)"/>'),
+          steps: masked('<path d="' + TK_STEP + '"/><path d="' + TK_LOW + '"/>'),
+          flow: masked('<path d="' + TK_FLOW + '"/>'),
+          swoop: masked('<path d="' + TK_SWOOP + '"/>'),
+          curve: masked('<path d="' + TK_CURVE + '"/>'),
+          diagonal: masked('<path d="' + TK_DIAGONAL + '"/>'),
+          doubleStep: masked('<path d="' + TK_DOUBLE_STEP + '"/>'),
+          bentEdge: masked('<path d="' + TK_BENT_EDGE + '"/>')
+        };
+        visual.innerHTML = icons[key];
+      }
     } else {
       visual.style.backgroundColor = data.main;
       option.title = data.name;
@@ -91,7 +86,7 @@ function initDesignStudio({ fields, onApply, onSelect }) {
     const caption = document.createElement('span');
     caption.className = 'studio-option-caption';
     if (group === 'scene' && data.file) option.title = data.name;
-    if (group === 'layout' || (group === 'scene' && data.file)) {
+    if ((group === 'layout' && key !== 'full') || (group === 'scene' && data.file)) {
       caption.classList.add('sr-only');
       option.title = data.name;
     }
@@ -107,7 +102,7 @@ function initDesignStudio({ fields, onApply, onSelect }) {
   }
 
   Object.entries(certificateDesign.scenes).forEach(([key, data]) => addOption(photos, 'scene', key, data));
-  Object.entries(certificateDesign.shapes).forEach(([key, data]) => addOption(layouts, 'layout', key, data));
+  Object.entries(certificateDesign.shapes).filter(([, data]) => !data.hidden).forEach(([key, data]) => addOption(layouts, 'layout', key, data));
   Object.entries(certificateDesign.colors).forEach(([key, data]) => addOption(palettes, 'color', key, data));
 
   function chooseCustomColor() {
