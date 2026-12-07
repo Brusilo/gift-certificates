@@ -215,9 +215,9 @@ function initDesignStudio({ fields, onApply, onSelect }) {
   const previewObserver = new ResizeObserver(() => {
     if (!dialog.open) return;
     tkFit(preview);
-    const minTop = parseFloat(getComputedStyle(scrollArea).paddingTop) || 0;
+    const paddingTop = parseFloat(getComputedStyle(scrollArea).paddingTop) || 0;
     const centerTop = (scrollArea.clientHeight - preview.getBoundingClientRect().height) / 2;
-    scrollArea.style.setProperty('--studio-preview-top', Math.max(minTop, centerTop) + 'px');
+    scrollArea.style.setProperty('--studio-preview-top', Math.max(0, centerTop - paddingTop) + 'px');
   });
   previewObserver.observe(preview);
   previewObserver.observe(scrollArea);
