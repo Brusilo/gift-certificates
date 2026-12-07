@@ -12,6 +12,11 @@ const TK_CARD = 'M7.70,9.13 Q10.32,0.00 19.82,0.00 L45.80,0.00 Q51.20,0.00 49.71
 const TK_ARCH = 'M76 99 V47 A47 47 0 0 1 170 47 V99 Z';
 const TK_CIRCLE = 'M180 47 A52 52 0 1 1 76 47 A52 52 0 1 1 180 47 Z';
 const TK_BAND = 'M-3 36 Q-3 30 3 29 L159 9 Q165 8 165 14 V52 Q165 58 159 59 L3 79 Q-3 80 -3 74 Z';
+const TK_FLOW = 'M59 0 H165 V99 H95 C86 99 82 93 79 84 C75 72 69 63 57 59 C45 56 34 58 24 52 C7 44 5 28 16 15 C26 3 39 0 59 0 Z';
+const TK_SWOOP = 'M89 0 H165 V99 H82 C89 92 92 81 85 72 C77 62 62 58 62 47 C62 36 75 31 84 24 C92 18 94 9 89 0 Z';
+const TK_ANGLE = 'M108 0 H165 V99 H72 C63 99 60 94 64 87 L106 15 Q111 5 108 0 Z';
+const TK_LEDGE = 'M77 0 H165 V99 H46 Q39 99 41 91 L48 69 Q50 63 43 63 H12 Q5 63 8 56 L23 17 Q26 10 33 10 H67 Q78 10 77 0 Z';
+const TK_SHELF = 'M96 0 H165 V99 H66 C54 99 53 92 58 84 L70 65 Q75 56 64 56 H43 Q34 56 38 47 L54 17 Q57 10 66 10 H87 Q97 10 96 0 Z';
 // Контур из «Дизайношная (Copy)», страница «Новая графика гайд».
 let tkUid = 0;
 
@@ -22,9 +27,15 @@ const tkPhotoPosition = (d) => /^\d{1,3}% \d{1,3}%$/.test(d.photoPosition) ? d.p
 
 function tkCustomPhoto(d) {
   const shapes = {
-    step: { path: `<path d="${TK_STEP}"/>`, bounds: [70, 0, 95, 74] },
-    window: { path: `<path d="${TK_FIGMA_WINDOW}" transform="translate(75 9) scale(.22)"/>`, bounds: [75, 9, 87, 79] },
-    steps: { path: `<path d="${TK_STEP}"/><path d="${TK_LOW}"/>`, bounds: [0, 0, 165, 99] }
+    frame: { path: `<path d="${TK_CARD}" transform="translate(24 0) scale(2.35 2.75)"/>`, bounds: [20, 0, 125, 99] },
+    step: { path: `<path d="${TK_STEP}"/>`, bounds: [86, 0, 79, 75] },
+    window: { path: `<path d="${TK_FIGMA_WINDOW}" transform="translate(75 9) scale(.22)"/>`, bounds: [70, 8, 96, 82] },
+    steps: { path: `<path d="${TK_STEP}"/><path d="${TK_LOW}"/>`, bounds: [0, 0, 165, 99] },
+    flow: { path: `<path d="${TK_FLOW}"/>`, bounds: [0, 0, 165, 99] },
+    swoop: { path: `<path d="${TK_SWOOP}"/>`, bounds: [60, 0, 105, 99] },
+    angle: { path: `<path d="${TK_ANGLE}"/>`, bounds: [60, 0, 105, 99] },
+    ledge: { path: `<path d="${TK_LEDGE}"/>`, bounds: [0, 0, 165, 99] },
+    shelf: { path: `<path d="${TK_SHELF}"/>`, bounds: [30, 0, 135, 99] }
   };
   const shape = shapes[d.photoShape];
   if (!shape) {
