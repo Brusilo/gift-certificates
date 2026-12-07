@@ -214,6 +214,93 @@ function tkFill(box, f) {
 }
 
 // Длинный текст уменьшаем до ширины поля, у стикера с поводом — до data-max мм
+
+const tkContrastSamples = new WeakMap();
+const tkLinear = Array.from({length: 256}, (_, i) => {
+  const value = i / 255;
+  return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+});
+const tkLuminance = (r, g, b) => 0.2126 * tkLinear[r] + 0.7152 * tkLinear[g] + 0.0722 * tkLinear[b];
+const tkDarkLuminance = tkLuminance(13, 11, 104);
+
+async function tkSampleUploadedArt(main, svg, photo) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 165;
+  canvas.height = 99;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  const image = new Image();
+  if (svg) {
+    const copy = svg.cloneNode(true);
+    copy.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    copy.removeAttribute('style');
+    copy.setAttribute('width', '165');
+    copy.setAttribute('height', '99');
+    copy.querySelector('rect')?.setAttribute('fill', getComputedStyle(main).getPropertyValue('--main').trim());
+    image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(copy));
+  } else {
+    image.src = photo;
+  }
+  await image.decode();
+  if (svg) {
+    ctx.drawImage(image, 0, 0, 165, 99);
+  } else {
+    const scale = Math.max(165 / image.naturalWidth, 99 / image.naturalHeight);
+    const width = image.naturalWidth * scale;
+    const height = image.naturalHeight * scale;
+    ctx.drawImage(image, (165 - width) / 2, (99 - height) / 2, width, height);
+  }
+  return ctx.getImageData(0, 0, 165, 99).data;
+}
+
+function tkApplyPhotoContrast(main, pixels) {
+  const bounds = main.getBoundingClientRect();
+  if (!bounds.width || !bounds.height) return;
+  for (const field of main.querySelectorAll('.tk-who > div:not([hidden])')) {
+    if (!pixels) {
+      field.dataset.photoContrast = 'backed';
+      continue;
+    }
+    const rect = field.getBoundingClientRect();
+    const left = Math.max(0, Math.floor((rect.left - bounds.left) * 165 / bounds.width));
+    const right = Math.min(165, Math.ceil((rect.right - bounds.left) * 165 / bounds.width));
+    const top = Math.max(0, Math.floor((rect.top - bounds.top) * 99 / bounds.height));
+    const bottom = Math.min(99, Math.ceil((rect.bottom - bounds.top) * 99 / bounds.height));
+    let white = Infinity;
+    let dark = Infinity;
+    for (let y = top; y < bottom; y++) {
+      for (let x = left; x < right; x++) {
+        const i = (y * 165 + x) * 4;
+        const light = tkLuminance(pixels[i], pixels[i + 1], pixels[i + 2]);
+        white = Math.min(white, 1.05 / (light + 0.05));
+        dark = Math.min(dark, (Math.max(light, tkDarkLuminance) + 0.05) /
+          (Math.min(light, tkDarkLuminance) + 0.05));
+      }
+    }
+    field.dataset.photoContrast = Math.max(white, dark) < 4.5 ? 'backed' : white >= dark ? 'white' : 'dark';
+  }
+}
+
+function tkFitPhotoContrast(tk) {
+  if (!tk.classList.contains('tk-card')) return;
+  const main = tk.querySelector('.tk-main');
+  const svg = main.querySelector('svg.tk-custom-photo');
+  const photo = svg?.querySelector('image')?.getAttribute('href') ||
+    main.querySelector('.tk-full')?.style.backgroundImage.match(/data:image\/jpeg;base64,[A-Za-z0-9+/=]+/)?.[0];
+  if (!photo?.startsWith('data:image/jpeg;base64,')) return;
+
+  let sample = tkContrastSamples.get(main);
+  if (!sample) {
+    sample = { pixels: null };
+    tkContrastSamples.set(main, sample);
+    const finish = (pixels) => {
+      sample.pixels = pixels;
+      if (main.isConnected) tkApplyPhotoContrast(main, pixels);
+    };
+    tkSampleUploadedArt(main, svg, photo).then(finish, () => finish(null));
+  }
+  tkApplyPhotoContrast(main, sample.pixels);
+}
+
 function tkFit(box) {
   const tk = box.querySelector('.tk');
   if (!tk) return;
@@ -232,6 +319,7 @@ function tkFit(box) {
   tkFitWish(box, mmPx);
   tkFitNames(box, mmPx);
   tkOverhang(box, mmPx);
+  tkFitPhotoContrast(tk);
 }
 
 // «Кому» и «От кого»: если два имени вместе не помещаются в строку (или одно шире своего места),
