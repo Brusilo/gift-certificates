@@ -69,7 +69,7 @@ h2{font-size:22px;font-weight:600;line-height:1.25;letter-spacing:-.15px}
 .greeting-message{margin-top:16px}
 .greeting-message .field-label{font:inherit;color:var(--checkout-muted);margin-bottom:4px}
 .greeting-text{font:inherit;overflow-wrap:anywhere;white-space:pre-wrap}
-.review-greeting .small-muted{font:inherit;color:var(--checkout-muted);margin-top:16px}
+.review-greeting .small-muted{font:inherit;color:var(--checkout-muted);margin-top:4px}
 .certificate-figure{width:240px;max-width:100%;margin:16px 0 0}
 .back-link{display:inline-flex;align-items:center;gap:8px;margin-top:4px;font-size:16px;line-height:24px}
 .back-link svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
