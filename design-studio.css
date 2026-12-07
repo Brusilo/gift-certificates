@@ -250,3 +250,10 @@ html.studio-open, html.studio-open body { overflow: hidden; }
   padding: 2px;
   border-radius: 12px;
 }
+
+/* Use the entire thumbnail viewport for the mask; the tile clips its corners. */
+#designStudio .studio-layouts .studio-option-visual > svg[role="presentation"] {
+  position: absolute;
+  inset: 0;
+  max-width: none;
+}
