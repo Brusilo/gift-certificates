@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="site.css?v=studio-b7">
 <link rel="stylesheet" href="ticket.css?v=studio-b2">
-<link rel="stylesheet" href="design-studio.css?v=studio-b9">
+<link rel="stylesheet" href="design-studio.css?v=studio-b11">
 </head>
 <body>
 
@@ -151,7 +151,7 @@
               <p class="err" id="fromNameErr" hidden></p>
             </div>
           </div>
-          <div class="msg-box"><textarea class="input" id="message" maxlength="200" aria-label="Текст поздравления" placeholder="Напишите пару слов или выберите готовый текст"></textarea><div class="counter"><span id="msgCount">0</span> / 200</div></div>
+          <div class="msg-box"><textarea class="input" id="message" maxlength="200" aria-label="Текст поздравления" placeholder="Напишите пару слов или выберите готовое поздравление"></textarea><div class="counter"><span id="msgCount">0</span> / 200</div></div>
           <div class="chips templates" id="templates"></div>
         </fieldset>
         <button type="button" class="btn btn-primary fnext" data-go="2">Далее</button>
@@ -167,7 +167,8 @@
             </div>
           </fieldset>
 
-        <fieldset class="field">
+        <div class="field">
+          <fieldset class="field" id="deliveryChoice">
           <legend class="field-title">Как подарить</legend>
           <div class="radio-cards">
             <label class="radio-card">
@@ -181,6 +182,8 @@
               <span id="selfHint">Пришлём сертификат вам на почту</span>
             </label>
           </div>
+
+          </fieldset>
 
           <div class="sub" id="recipientBlock">
             <span class="label">Когда отправить</span>
@@ -209,10 +212,10 @@
 
           <div class="sub" id="selfBlock" hidden>
             <label class="label" for="selfEmail">Ваша почта</label>
-            <input class="input" id="selfEmail" type="email" autocomplete="email" placeholder="name@mail.ru">
+            <input class="input" id="selfEmail" aria-describedby="selfEmailHint" type="email" autocomplete="email" placeholder="name@mail.ru">
             <p class="field-hint" id="selfEmailHint">Пришлём на неё сертификат и чек</p><p class="err" id="selfEmailErr" hidden></p>
           </div>
-        </fieldset>
+        </div>
 
         <div class="pay">
           <div class="pay-row"><button type="button" class="btn fback" data-go="1" aria-label="Назад к поздравлению"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="submit" class="btn btn-primary" id="payBtn">Оплатить</button></div>
@@ -399,9 +402,10 @@
         </div>
       </section>
       <section class="studio-section" aria-labelledby="studioShapeTitle">
-        <div class="studio-section-head"><span class="studio-step" aria-hidden="true">2</span><h3 id="studioShapeTitle">Форма и цвет</h3></div>
+        <div class="studio-section-head"><span class="studio-step" aria-hidden="true">2</span><h3 id="studioShapeTitle">Форма фотографии</h3></div>
         <fieldset class="studio-options studio-layouts" id="studioLayouts"><legend class="sr-only">Выберите форму</legend></fieldset>
-        <fieldset class="studio-options studio-colors" id="studioColors">
+        <p class="studio-color-heading" id="studioColorTitle">Цвет фона</p>
+        <fieldset class="studio-options studio-colors" id="studioColors" aria-labelledby="studioColorTitle">
           <legend class="sr-only">Выберите цвет</legend>
           <label class="studio-custom-color" id="studioCustomChoice" title="Выбрать свой цвет">
             <input type="color" id="studioCustomColor" name="customColor" value="#a181ff" aria-label="Выбрать свой цвет">
@@ -423,12 +427,12 @@
   <form method="dialog"><button class="btn btn-primary">Понятно</button></form>
 </dialog>
 
-<script src="ticket.js?v=studio-b6"></script>
+<script src="ticket.js?v=sender-2"></script>
 <script src="shared.js?v=studio-b7"></script>
 <script src="landing.js?v=20261202201017"></script>
 <script src="certificate-design.js?v=studio-b6"></script>
-<script src="design-studio.js?v=studio-b10"></script>
-<script src="buy-inline.js?v=shared-greeting-1"></script>
+<script src="design-studio.js?v=studio-b11"></script>
+<script src="buy-inline.js?v=delivery-3"></script>
 </body>
 </html>
 

@@ -150,7 +150,7 @@
               <p class="err" id="fromNameErr" hidden></p>
             </div>
           </div>
-          <div class="msg-box"><textarea class="input" id="message" maxlength="200" aria-label="Текст поздравления" placeholder="Напишите пару слов или выберите готовый текст"></textarea><div class="counter"><span id="msgCount">0</span> / 200</div></div>
+          <div class="msg-box"><textarea class="input" id="message" maxlength="200" aria-label="Текст поздравления" placeholder="Напишите пару слов или выберите готовое поздравление"></textarea><div class="counter"><span id="msgCount">0</span> / 200</div></div>
           <div class="chips templates" id="templates"></div>
         </fieldset>
         <button type="button" class="btn btn-primary fnext" data-go="2">Далее</button>
@@ -162,7 +162,8 @@
             <div class="designs" id="designs" role="group" aria-labelledby="designLabel"></div>
           </fieldset>
 
-        <fieldset class="field">
+        <div class="field">
+          <fieldset class="field" id="deliveryChoice">
           <legend class="field-title">Как подарить</legend>
           <div class="radio-cards">
             <label class="radio-card">
@@ -176,6 +177,8 @@
               <span id="selfHint">Пришлём сертификат вам на почту</span>
             </label>
           </div>
+
+          </fieldset>
 
           <div class="sub" id="recipientBlock">
             <span class="label">Когда отправить</span>
@@ -204,10 +207,10 @@
 
           <div class="sub" id="selfBlock" hidden>
             <label class="label" for="selfEmail">Ваша почта</label>
-            <input class="input" id="selfEmail" type="email" autocomplete="email" placeholder="name@mail.ru">
+            <input class="input" id="selfEmail" aria-describedby="selfEmailHint" type="email" autocomplete="email" placeholder="name@mail.ru">
             <p class="field-hint" id="selfEmailHint">Пришлём на неё сертификат и чек</p><p class="err" id="selfEmailErr" hidden></p>
           </div>
-        </fieldset>
+        </div>
 
         <div class="pay">
           <div class="pay-row"><button type="button" class="btn fback" data-go="1" aria-label="Назад к поздравлению"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="submit" class="btn btn-primary" id="payBtn">Оплатить</button></div>
@@ -371,9 +374,9 @@
   <form method="dialog"><button class="btn btn-primary">Понятно</button></form>
 </dialog>
 
-<script src="ticket.js?v=studio-b6"></script>
+<script src="ticket.js?v=sender-2"></script>
 <script src="shared.js?v=studio-b7"></script>
 <script src="landing.js?v=20261202201017"></script>
-<script src="buy-inline.js?v=shared-greeting-1"></script>
+<script src="buy-inline.js?v=delivery-3"></script>
 </body>
 </html>

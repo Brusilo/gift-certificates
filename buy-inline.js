@@ -110,9 +110,8 @@
     // Отправка. Несколько сертификатов приходят покупателю одним файлом, письмо получателю тогда недоступно
     const recipientRadio = document.querySelector('input[name="delivery"][value="recipient"]');
     recipientRadio.disabled = many;
-    $('recipientHint').textContent = many ? 'Только для 1 сертификата' : 'Отправим сразу или в выбранный день';
-    $('selfHint').textContent = many ? `Пришлём ${certs(state.qty)} вам на почту` : 'Пришлём сертификат вам на почту';
-    $('selfEmailHint').textContent = many ? 'Пришлём на неё сертификаты и чек' : 'Пришлём на неё сертификат и чек';
+    $('deliveryChoice').hidden = many;
+    $('selfEmailHint').textContent = `Пришлём на неё ${many ? certs(state.qty) : 'сертификат'} и чек`;
 
     // Вручу лично: лист А4 с той же открыткой, что в письме
     $('recipientBlock').hidden = !toRecipient;

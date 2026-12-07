@@ -138,6 +138,11 @@ function tkMount(box, side, d) {
 }
 
 // Тексты билета. Пустое поле показывает подсказку бледнее, длинное имя уменьшается, чтобы влезть.
+const tkSenderGenitive = new Map([
+  ['ваня', 'Вани'], ['иван', 'Ивана'], ['маша', 'Маши'], ['петя', 'Пети'],
+  ['саша', 'Саши'], ['аня', 'Ани'], ['оля', 'Оли'], ['дима', 'Димы']
+]);
+
 function tkFill(box, f) {
   const set = (name, value, placeholder) => {
     const el = box.querySelector(`[data-f="${name}"]`);
@@ -146,10 +151,20 @@ function tkFill(box, f) {
     el.classList.toggle('is-empty', !value && !!placeholder);
   };
   set('amount', f.amount);
+  const to = (f.to || '').trim();
+  const from = (f.from || '').trim();
+  const senderOnly = !to && !!from;
+  const sender = senderOnly
+    ? 'От ' + (tkSenderGenitive.get(from.toLocaleLowerCase('ru-RU')) || from.replace(/^от\s+/iu, ''))
+    : from;
+  const names = { to, from: sender };
   for (const name of ['to', 'from']) {
-    set(name, f[name]);
+    set(name, names[name]);
     const field = box.querySelector('[data-f="' + name + '"]');
-    if (field) field.parentElement.hidden = !f[name]?.trim();
+    if (!field) continue;
+    field.parentElement.hidden = !names[name];
+    const label = field.parentElement.querySelector('.tk-lab');
+    if (label) label.hidden = name === 'from' && senderOnly;
   }
   // На обороте только поздравление: имя получателя и дарителя уже есть на лицевой стороне.
   // Без поздравления там крупно «Подарок на поездку»

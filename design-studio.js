@@ -77,7 +77,7 @@ function initDesignStudio({ fields, onApply, onSelect }) {
     }
     const caption = document.createElement('span');
     caption.className = 'studio-option-caption';
-    if (group === 'scene' && data.file) caption.classList.add('sr-only');
+    if (group === 'scene' && data.file) option.title = data.name;
     caption.textContent = data.name;
     const check = document.createElement('span');
     check.className = 'studio-option-check';
