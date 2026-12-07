@@ -416,7 +416,7 @@ html.pv-lock{overflow:hidden}
 /* Стрелка в кружке справа: видно, что заголовок нажимается, а у открытого вопроса стрелка смотрит вверх */
 .faq-list summary::after{content:"";position:absolute;right:0;top:50%;width:32px;height:32px;border-radius:50%;background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5' fill='none' stroke='%237028EB' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat;transform:translateY(-50%);transition:transform .2s}
 .faq-list details[open] summary::after{transform:translateY(-50%) rotate(180deg)}
-.faq-list details p{padding-bottom:18px;color:var(--text);font-size:15px;line-height:1.6}
+.faq-list details p{font-weight:400;padding-bottom:18px;color:var(--text);font-size:15px;line-height:1.6}
 .faq-list a{color:var(--action)}
 
 /* Версия B: самостоятельные карточки вопросов, несколько ответов можно оставить открытыми. */
