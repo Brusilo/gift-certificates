@@ -784,16 +784,3 @@ dialog .btn{width:100%}
   /* Форма главнее: при сужении экрана сначала ужимается предпросмотр, форма не уже 560 px */
   .builder:has(.form-a){grid-template-columns:minmax(560px,1fr) minmax(0,560px)}
 }
-
-.field-title.greeting-heading{width:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
-.greeting-segments{display:inline-grid;grid-template-columns:repeat(2,1fr);border:1.5px solid var(--line);border-radius:12px;background:var(--white);overflow:hidden}
-.greeting-segments[aria-hidden="true"]{visibility:hidden}
-.greeting-segments label{position:relative;cursor:pointer;margin:0}
-.greeting-segments label+label{border-inline-start:1.5px solid var(--line)}
-.greeting-segments input{position:absolute;opacity:0;width:1px;height:1px}
-.greeting-segments label span{display:grid;place-items:center;min-height:36px;padding:0 10px;font:inherit;font-weight:600;font-size:14px;color:var(--text)}
-.greeting-segments input:checked+span{background:var(--bg-brand);color:var(--action)}
-.greeting-segments input:focus-visible+span{outline:2px solid var(--action);outline-offset:-3px}
-@media(max-width:480px){.field-title.greeting-heading{font-size:16px;column-gap:6px}.greeting-segments label span{padding:0 6px;font-size:13px}}
-.individual-greeting + .individual-greeting{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
-.greeting-number{line-height:1.3;font-family:inherit;font-weight:600;font-size:16px;margin:0 0 12px;color:var(--ink)}
