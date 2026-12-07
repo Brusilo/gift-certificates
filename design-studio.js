@@ -1,6 +1,7 @@
 function initDesignStudio({ fields, onApply, onSelect }) {
   const dialog = $('designStudio');
   const preview = $('studioPreview');
+  const scrollArea = $('studioScroll');
   const photos = $('studioScenes');
   const palettes = $('studioColors');
   const layouts = $('studioLayouts');
@@ -185,7 +186,7 @@ function initDesignStudio({ fields, onApply, onSelect }) {
     draft = { ...(custom || certificateDesign.defaults) };
     document.documentElement.classList.add('studio-open');
     dialog.showModal();
-    $('studioScroll').scrollTop = 0;
+    scrollArea.scrollTop = 0;
     updatePreview();
   });
   dialog.addEventListener('close', () => {
@@ -209,9 +210,16 @@ function initDesignStudio({ fields, onApply, onSelect }) {
   });
   saved.addEventListener('click', () => onSelect());
 
-  // Пересчитываем текст после смены ширины, в том числе при повороте телефона.
-  new ResizeObserver(() => {
-    if (dialog.open) tkFit(preview);
-  }).observe(preview);
+  // На широком экране сертификат закреплён по центру видимой области настроек.
+  // При смене ширины также подгоняем текст, в том числе после поворота телефона.
+  const previewObserver = new ResizeObserver(() => {
+    if (!dialog.open) return;
+    tkFit(preview);
+    const minTop = parseFloat(getComputedStyle(scrollArea).paddingTop) || 0;
+    const centerTop = (scrollArea.clientHeight - preview.getBoundingClientRect().height) / 2;
+    scrollArea.style.setProperty('--studio-preview-top', Math.max(minTop, centerTop) + 'px');
+  });
+  previewObserver.observe(preview);
+  previewObserver.observe(scrollArea);
 }
 

@@ -38,7 +38,7 @@ html.studio-open, html.studio-open body { overflow: hidden; }
   background: var(--white);
 }
 .studio-preview {
-  position: sticky; top: 0; grid-column: 2; grid-row: 1;
+  position: sticky; top: var(--studio-preview-top, 24px); grid-column: 2; grid-row: 1;
   min-width: 0; margin: 0; padding: 0;
   background: transparent;
 }
@@ -123,7 +123,7 @@ html.studio-open, html.studio-open body { overflow: hidden; }
   .studio-head, .studio-footer { padding: 20px 24px; }
   .studio-head h2 { font-size: 26px; }
   .studio-body { display: block; padding: 0 24px 24px; scroll-padding-top: min(260px, calc(25.2dvh + 44px)); }
-  .studio-preview { grid-column: 1; grid-row: 1; z-index: 2; padding: 16px 0; background: var(--white); }
+  .studio-preview { top: 0; grid-column: 1; grid-row: 1; z-index: 2; padding: 16px 0; background: var(--white); }
   .studio-preview .tk-box { width: min(100%, 360px, 42dvh); }
   .studio-controls { margin-top: 16px; }
   .studio-scenes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -173,7 +173,7 @@ html.studio-open, html.studio-open body { overflow: hidden; }
   .studio-head, .studio-footer { padding-block: 12px; }
   .studio-body { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); padding: 16px; scroll-padding-top: 16px; }
   .studio-controls { grid-column: 1; grid-row: 1; margin-top: 0; }
-  .studio-preview { grid-column: 2; grid-row: 1; padding: 0; background: transparent; }
+  .studio-preview { top: var(--studio-preview-top, 16px); grid-column: 2; grid-row: 1; padding: 0; background: transparent; }
   .studio-preview .tk-box { width: 100%; }
   .studio-scenes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .studio-layouts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
