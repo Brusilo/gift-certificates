@@ -29,10 +29,13 @@ const certificateDesign = (() => {
   };
   // Те же фирменные контуры, которые используются в готовых сертификатах.
   const shapes = {
-    figmaWindow: { name: 'Фирменная форма Туту' },
+    frame: { name: 'Волна' },
+    step: { name: 'Ступенька' },
+    window: { name: 'Мягкий скос' },
+    steps: { name: 'Ступени' },
     full: { name: 'Без формы' }
   };
-  const defaults = { color: 'violet', customColor: '#A181FF', scene: 'meadow', layout: 'figmaWindow', photo: '', revision: 0 };
+  const defaults = { color: 'violet', customColor: '#A181FF', scene: 'meadow', layout: 'frame', photo: '', revision: 0 };
 
   function luminance(hex) {
     const channels = hex.slice(1).match(/.{2}/g).map((part) => {
@@ -77,7 +80,7 @@ const certificateDesign = (() => {
         ...(photo && ['steps', 'band'].includes(layout) ? { whoDark: false, shadowL: true } : {})
       }),
       // На светлом однотонном фоне оба имени должны оставаться читаемыми.
-      whoDarkRight: !full && !!palette.whoDark && (!photo || ['figmaWindow'].includes(layout))
+      whoDarkRight: !full && !!palette.whoDark && (!photo || ['step', 'window', 'steps'].includes(layout))
     };
   }
 
