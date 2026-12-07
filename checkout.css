@@ -50,35 +50,39 @@ h2{font-size:22px;font-weight:600;line-height:1.25;letter-spacing:-.15px}
 .text-link{font-size:18px;font-weight:400;line-height:1.3}
 .subtle{font-size:18px;line-height:1.45;color:#62677C}
 .small-muted{font-size:15px;line-height:1.4;color:var(--checkout-muted)}
-.certificate-column{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;min-width:0}
-.certificate-column>.back-link{grid-column:1/-1;justify-self:start;margin-top:4px}
-.certificate-figure{width:100%;max-width:420px;margin:24px auto 0}
-.certificate-column>.checkout-card{padding:26px 28px}
+.certificate-column{min-width:0}
+.review-card{padding:28px 32px}
 .info-heading{flex-wrap:wrap;gap:8px 12px;align-items:baseline}
 .info-heading h2{font-size:21px}
 .info-heading .text-link{font-size:16px}
-.summary-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
-.summary-details dt{font-size:16px;color:var(--checkout-muted);margin-bottom:7px}
+.summary-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px;max-width:480px;margin-top:18px}
+.summary-details dt{font-size:15px;color:var(--checkout-muted);margin-bottom:5px}
 .summary-details dd{font-size:25px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
-.greeting-names .is-empty{color:var(--checkout-muted);font-weight:400}
-.section-icon{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.greeting-names{display:flex;flex-wrap:wrap;column-gap:28px;row-gap:12px;padding-top:22px}
+.review-delivery{margin-top:28px}
+.delivery-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px;margin-top:12px}
+.delivery-lead{font-size:18px;font-weight:500;line-height:1.35;margin:0}
+.delivery-time{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--checkout-muted);line-height:1.4;margin:0}
+.delivery-time svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.contact-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px;margin-top:18px}
+.contact-list.single-contact{grid-template-columns:minmax(0,1fr)}
+.contact-list>div{min-width:0}
+.contact-list dt{font-size:15px;color:var(--checkout-muted);margin-bottom:5px}
+.contact-list dd{overflow-wrap:anywhere;line-height:1.35;font-size:18px;font-weight:500}
+.contact-list .contact-note{font-size:14px;font-weight:400;line-height:1.4;color:var(--checkout-muted);margin-top:5px}
+.review-details{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;gap:28px;margin-top:28px}
+.review-details>section{min-width:0}
+.greeting-names{display:flex;flex-wrap:wrap;column-gap:28px;row-gap:12px;margin-top:16px}
 .greeting-names div{min-width:0;max-width:100%}
-.greeting-names dt{font-size:15px;color:var(--checkout-muted);margin-bottom:2px}
-.greeting-names dd{font-size:18px;overflow-wrap:anywhere;font-weight:500}
-.greeting-text{margin-top:22px;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
-.greeting-card .small-muted{margin-top:16px}
+.greeting-names dt{font-size:14px;color:var(--checkout-muted);margin-bottom:3px}
+.greeting-names dd{font-size:17px;overflow-wrap:anywhere;font-weight:500}
+.greeting-names .is-empty{color:var(--checkout-muted);font-weight:400}
+.greeting-text{margin-top:16px;font-size:17px;line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap}
 .greeting-text.is-empty{color:var(--checkout-muted)}
-.delivery-lead{font-size:20px;font-weight:500;line-height:1.35;margin-top:24px}
-.delivery-time{margin-top:22px;display:flex;align-items:flex-start;gap:10px;font-size:16px;color:#74778B;line-height:1.4}
-.delivery-time svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.back-link{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-size:17px}
+.review-greeting .small-muted{margin-top:12px;font-size:14px}
+.certificate-figure{width:100%;max-width:280px;margin:16px 0 0}
+.back-link{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:17px}
 .back-link svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .payment-column{min-width:0;display:flex;flex-direction:column;gap:20px}
-.contact-list>div{padding-top:20px}
-.contact-list dt{font-size:16px;color:#74778B;margin-bottom:5px}
-.contact-list dd{overflow-wrap:anywhere;line-height:1.3;font-size:19px;font-weight:500}
-.contact-list .contact-note{font-size:15px;font-weight:400;line-height:1.4;color:var(--checkout-muted);margin-top:6px}
 .payment-methods{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 10px;margin-top:16px}
 .payment-method{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-height:100px;border-radius:16px;border:1px solid var(--checkout-line);padding:12px 14px;cursor:pointer;background:#fff;transition:border-color .15s,background .15s}
 .payment-method:hover{background:#FAF8FF;border-color:#B796ED}
@@ -161,9 +165,6 @@ h2{font-size:22px;font-weight:600;line-height:1.25;letter-spacing:-.15px}
 @media(max-width:1250px){
   .checkout-grid{gap:28px;grid-template-columns:minmax(0,1.8fr) minmax(340px,1fr)}
   .checkout-card{padding:28px}
-  .certificate-column>.checkout-card{padding:24px}
-  .info-heading h2{font-size:20px}
-  .summary-details dd{font-size:22px}
   .payment-method{padding:12px;min-height:102px}
   .method-name{font-size:15px}
   .pay-button{font-size:21px}
@@ -172,7 +173,6 @@ h2{font-size:22px;font-weight:600;line-height:1.25;letter-spacing:-.15px}
   .checkout-container{width:calc(100% - 48px);max-width:760px}
   .checkout-grid{grid-template-columns:minmax(0,1fr);gap:28px}
   .header-inner{max-width:none}
-  .certificate-column{position:static}
   .payment-column{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:20px}
   .payment-methods-card{grid-column:1/-1}
   .payment-methods{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -198,23 +198,7 @@ h2{font-size:22px;font-weight:600;line-height:1.25;letter-spacing:-.15px}
   h2{font-size:21px}
   .checkout-card{padding:22px}
   .checkout-grid{gap:24px}
-  .certificate-column{grid-template-columns:minmax(0,1fr);gap:16px}
-  .summary-details{display:flex;flex-direction:column;gap:14px;margin-top:18px}
-  .summary-details>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-  .summary-details dt{font-size:15px;margin-bottom:0}
-  .summary-details dd{font-size:20px;text-align:right}
-  .certificate-figure{margin-top:20px}
-  .certificate-column>.checkout-card{padding:22px}
-  .info-heading h2{font-size:21px}
-  .greeting-names{padding-top:16px;column-gap:28px}
-  .greeting-names dd{font-size:17px}
-  .greeting-text{margin-top:16px;font-size:17px}
-  .delivery-lead{font-size:18px;margin-top:18px}
-  .delivery-time{margin-top:16px;font-size:15px}
-  .back-link{margin-top:20px;font-size:16px}
   .payment-column{display:flex;gap:16px}
-  .contact-list dt{font-size:15px}
-  .contact-list dd{font-size:18px}
   .payment-methods{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
   .payment-method{min-height:105px;padding:14px}
   .method-name{font-size:16px}
@@ -235,7 +219,7 @@ h2{font-size:22px;font-weight:600;line-height:1.25;letter-spacing:-.15px}
 }
 @media(max-width:360px){
   .checkout-container{width:calc(100% - 24px)}
-  .checkout-card,.certificate-column>.checkout-card{padding:20px}
+  .checkout-card{padding:20px}
   .breadcrumb-list{font-size:13px;gap:6px}
   .breadcrumb-list li{gap:6px}
   .payment-methods{gap:10px}
@@ -247,3 +231,16 @@ h2{font-size:22px;font-weight:600;line-height:1.25;letter-spacing:-.15px}
   .payment-caption{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+@media(max-width:650px){
+  .review-delivery,.review-details{margin-top:24px}
+  .review-details{grid-template-columns:minmax(0,1fr);gap:24px}
+  .contact-list{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px}
+  .summary-details{display:flex;flex-direction:column;gap:12px;max-width:none;margin-top:16px}
+  .summary-details>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .summary-details dt{font-size:15px;margin-bottom:0}
+  .summary-details dd{font-size:21px;text-align:right}
+  .review-summary h2{font-size:20px}
+  .info-heading h2{font-size:20px}
+  .back-link{margin-top:20px;font-size:16px}
+}

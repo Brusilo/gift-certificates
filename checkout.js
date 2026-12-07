@@ -23,9 +23,14 @@
   const order = demo ? demoOrder : store?.load();
   const source = order?.source || fallbackSource;
   const sourcePage = source === 'a' ? 'index.html' : 'index-b.html';
-  document.querySelectorAll('[data-source-link]').forEach((link) => { link.href = sourcePage + '#buy'; });
+  const sourceLink = (path) => {
+    const url = new URL(path, location.href);
+    url.searchParams.set('v', 'checkout-review-1');
+    return url.href;
+  };
+  document.querySelectorAll('[data-source-link]').forEach((link) => { link.href = sourceLink(sourcePage + '#buy'); });
   document.querySelectorAll('[data-edit-link]').forEach((link) => {
-    link.href = store ? store.sourceUrl(order || { source }, !!order && !demo, link.dataset.editLink || '') : sourcePage + '#buy';
+    link.href = sourceLink(store ? store.sourceUrl(order || { source }, !!order && !demo, link.dataset.editLink || '') : sourcePage + '#buy');
   });
 
   if (!order) {
@@ -35,7 +40,7 @@
 
   const total = order.amount * order.qty;
   const quantity = countText(order.qty);
-  const recipient = order.delivery === 'recipient' && !!order.recipientEmail;
+  const recipient = order.delivery === 'recipient';
   byId('checkoutContent').hidden = false;
   byId('demoTag').hidden = !demo;
 
@@ -69,12 +74,13 @@
 
   byId('orderQuantity').textContent = String(order.qty);
   byId('orderNominal').textContent = money(order.amount);
+  byId('deliveryContacts').classList.toggle('single-contact', !recipient);
+  byId('recipientContact').hidden = !recipient;
+  byId('buyerContact').hidden = false;
+  byId('recipientEmail').textContent = recipient ? order.recipientEmail : '';
+  byId('recipientEmailNote').textContent = recipient ? 'Пришлём сертификат и поздравление' : '';
   byId('buyerEmail').textContent = order.buyerEmail;
-  const certificateEmail = recipient ? order.recipientEmail : order.buyerEmail;
-  const sameEmail = certificateEmail.toLowerCase() === order.buyerEmail.toLowerCase();
-  byId('recipientEmail').textContent = certificateEmail;
-  byId('buyerContact').hidden = sameEmail;
-  byId('recipientEmailNote').textContent = recipient && !sameEmail ? 'Пришлём сертификат и поздравление'
+  byId('buyerEmailNote').textContent = recipient ? 'Пришлём чек после оплаты'
     : 'Пришлём ' + (order.qty > 1 ? 'сертификаты' : 'сертификат') + ' и чек';
   byId('totalAmount').textContent = money(total);
   byId('totalCaption').textContent = 'за ' + quantity;
