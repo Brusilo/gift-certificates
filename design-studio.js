@@ -61,6 +61,7 @@ function initDesignStudio({ fields, onApply, onSelect }) {
     } else if (group === 'layout') {
       // Контуры одинакового цвета: не меняются вместе с фото и палитрой.
       const icons = {
+        figmaWindow: '<svg viewBox="0 0 394 358"><path d="' + TK_FIGMA_WINDOW + '"/></svg>',
         frame: '<span class="studio-shape-wave"></span>',
         step: '<svg viewBox="82 0 83 74"><path d="' + TK_STEP + '"/></svg>',
         window: '<svg viewBox="0 0 51.2 36"><path d="' + TK_CARD + '"/></svg>',
@@ -78,6 +79,10 @@ function initDesignStudio({ fields, onApply, onSelect }) {
     const caption = document.createElement('span');
     caption.className = 'studio-option-caption';
     if (group === 'scene' && data.file) option.title = data.name;
+    if (group === 'layout' || (group === 'scene' && data.file)) {
+      caption.classList.add('sr-only');
+      option.title = data.name;
+    }
     caption.textContent = data.name;
     const check = document.createElement('span');
     check.className = 'studio-option-check';

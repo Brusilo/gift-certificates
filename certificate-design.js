@@ -36,6 +36,7 @@ const certificateDesign = (() => {
     frame: { name: 'Волна' },
     step: { name: 'Ступенька' },
     window: { name: 'Окно' },
+    figmaWindow: { name: 'Фирменная форма Туту' },
     arch: { name: 'Арка' },
     circle: { name: 'Круг' },
     steps: { name: 'Ступени' },

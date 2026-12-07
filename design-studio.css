@@ -180,17 +180,6 @@ html.studio-open, html.studio-open body { overflow: hidden; }
 }
 
 
-/* Подписи помогают различать сюжеты и показывают выбранное фото. */
-.studio-scenes .studio-option--photo .studio-option-caption {
-  display: block;
-  min-height: 2.6em;
-  padding: 6px 2px 2px;
-  font-size: 12px;
-  line-height: 1.3;
-}
-.studio-option--photo input:checked + .studio-choice .studio-option-caption {
-  color: var(--action);
-}
 .studio-color-heading {
   margin: 14px 0 6px;
   color: var(--ink);

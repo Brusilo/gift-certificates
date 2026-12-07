@@ -11,6 +11,8 @@ const TK_CARD = 'M7.70,9.13 Q10.32,0.00 19.82,0.00 L45.80,0.00 Q51.20,0.00 49.71
 const TK_ARCH = 'M76 99 V47 A47 47 0 0 1 170 47 V99 Z';
 const TK_CIRCLE = 'M180 47 A52 52 0 1 1 76 47 A52 52 0 1 1 180 47 Z';
 const TK_BAND = 'M-3 36 Q-3 30 3 29 L159 9 Q165 8 165 14 V52 Q165 58 159 59 L3 79 Q-3 80 -3 74 Z';
+// Контур из «Дизайношная (Copy)», страница «Новая графика гайд».
+const TK_FIGMA_WINDOW = 'M46.802 124.532C79.0204 21.9146 115.339 0 252.722 0C390.105 0 412.879 21.9146 381.668 124.532L349.059 231.752C317.468 335.644 280.912 357.99 142.09 357.99C3.26858 357.99 -19.4642 335.644 13.1448 231.752L46.802 124.532Z';
 let tkUid = 0;
 
 // В готовых вариантах используются имена файлов, в конструкторе — готовый путь
@@ -20,6 +22,7 @@ const tkPhotoPosition = (d) => /^\d{1,3}% \d{1,3}%$/.test(d.photoPosition) ? d.p
 
 function tkCustomPhoto(d) {
   const shapes = {
+    figmaWindow: { path: `<path d="${TK_FIGMA_WINDOW}" transform="translate(75 9) scale(.22)"/>`, bounds: [75, 9, 87, 79] },
     step: { path: `<path d="${TK_STEP}"/>`, bounds: [70, 0, 95, 74] },
     window: { path: `<path d="${TK_CARD}" transform="translate(69 -3) scale(2.1 2.15)"/>`, bounds: [69, -3, 107.52, 77.4] },
     arch: { path: `<path d="${TK_ARCH}"/>`, bounds: [76, 0, 94, 99] },
