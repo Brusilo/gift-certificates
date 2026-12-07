@@ -163,8 +163,8 @@ html.studio-open, html.studio-open body { overflow: hidden; }
   .studio-section { padding-inline: 10px; }
   .studio-layouts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .studio-layouts .studio-option-caption { font-size: 13px; }
-  .studio-option--color .studio-choice, .studio-custom-color { width: 40px; height: 40px; }
-  .studio-controls .studio-colors { gap: 6px; }
+  .studio-option--color .studio-choice, .studio-custom-color { width: 100%; height: auto; aspect-ratio: 1; }
+  .studio-controls .studio-colors { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
   #designStudio .btn { font-size: 14px; padding-inline: 12px; }
 }
 @media (max-height: 550px) and (min-width: 601px) {
