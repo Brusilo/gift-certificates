@@ -30,7 +30,7 @@ function initDesignStudio({ fields, onApply, onSelect }) {
     palettes.disabled = fullPhoto;
     const thumbnail = $('studioUploadThumb');
     thumbnail.hidden = !uploadedPhoto;
-    thumbnail.setAttribute('aria-pressed', String(!!draft.photo));
+    thumbnail.setAttribute('aria-pressed', String(!!uploadedPhoto && draft.photo === uploadedPhoto));
     const thumbnailImage = thumbnail.querySelector('img');
     if (uploadedPhoto) {
       if (thumbnailImage.getAttribute('src') !== uploadedPhoto) thumbnailImage.src = uploadedPhoto;
@@ -221,6 +221,7 @@ function initDesignStudio({ fields, onApply, onSelect }) {
   opener.addEventListener('click', () => {
     resetUpload();
     draft = { ...(custom || certificateDesign.defaults) };
+    if (!uploadedPhoto && draft.photo) uploadedPhoto = draft.photo;
     if (!custom) draft.baseDefault = true;
     document.documentElement.classList.add('studio-open');
     dialog.showModal();
