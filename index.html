@@ -12,8 +12,8 @@
 <meta name="theme-color" content="#986FF7">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="site.css?v=shared-greeting-1">
-<link rel="stylesheet" href="ticket.css?v=20261202201017">
+<link rel="stylesheet" href="site.css?v=studio-b7">
+<link rel="stylesheet" href="ticket.css?v=studio-b2">
 </head>
 <body>
 
@@ -24,7 +24,7 @@
       <a href="https://www.tutu.ru/juicy-offers/">Это выгодно!</a>
       <a href="https://provereno.tutu.ru/">Маршруты</a>
       <a href="https://www.tutu.ru/2read/">Справочная</a>
-      <a href="https://www.tutu.ru/geo/">Путеводитель</a>
+      <a href="https://www.tutu.ru/2read/poezda/gift_sertificat/">Условия использования</a>
     </nav>
     <button type="button" class="menu-btn" id="menuBtn" aria-label="Меню" aria-expanded="false" aria-controls="topNav"><svg class="menu-lines" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="menu-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
@@ -159,7 +159,7 @@
         <div class="fpart" data-part="2" hidden>
         <fieldset class="field" id="designField">
             <legend class="field-title" id="designLabel">Открытка</legend>
-            <div class="designs" id="designs"></div>
+            <div class="designs" id="designs" role="group" aria-labelledby="designLabel"></div>
           </fieldset>
 
         <fieldset class="field">
@@ -255,14 +255,18 @@
 <section class="section" id="faq">
   <div class="container">
     <h2>Частые вопросы</h2>
-    <div class="faq-list">
+    <div class="faq-list" data-multiple>
       <details>
         <summary>Что такое сертификат?</summary>
         <p>Это подарочная сумма от&nbsp;100 до&nbsp;200&nbsp;000&nbsp;₽, которую можно потратить на&nbsp;Туту: на&nbsp;ж/д и&nbsp;авиабилеты, автобусы, отели и&nbsp;аренду авто. Куда и&nbsp;когда поехать, выберет получатель.</p>
       </details>
       <details>
         <summary>Как получатель узнает о&nbsp;подарке?</summary>
-        <p>Если вы отправляете сертификат на&nbsp;почту, письмо придёт получателю сразу после оплаты или в&nbsp;выбранный день, а&nbsp;вам на&nbsp;почту придёт чек об&nbsp;оплате. В&nbsp;письме будут открытка, поздравление, код сертификата и&nbsp;срок действия. Если хотите вручить подарок лично, пришлём вам сертификат и&nbsp;чек.</p>
+        <p>Выберите «На&nbsp;почту получателю»&nbsp;— отправим сертификат сразу после оплаты или в&nbsp;выбранный день и&nbsp;время. Чек пришлём на&nbsp;вашу почту. Если хотите вручить подарок лично, выберите «Вручить лично»&nbsp;— отправим сертификат и&nbsp;чек вам на&nbsp;почту.</p>
+      </details>
+      <details>
+        <summary>Можно ли купить несколько сертификатов?</summary>
+        <p>Да. Выберите количество при оформлении&nbsp;— сертификаты и&nbsp;чек отправим вам на&nbsp;почту.</p>
       </details>
       <details>
         <summary>Как воспользоваться сертификатом?</summary>
@@ -367,8 +371,8 @@
   <form method="dialog"><button class="btn btn-primary">Понятно</button></form>
 </dialog>
 
-<script src="ticket.js?v=20261202201017"></script>
-<script src="shared.js?v=hero-impressions-1"></script>
+<script src="ticket.js?v=studio-b6"></script>
+<script src="shared.js?v=studio-b7"></script>
 <script src="landing.js?v=20261202201017"></script>
 <script src="buy-inline.js?v=shared-greeting-1"></script>
 </body>
