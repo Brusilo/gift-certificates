@@ -67,7 +67,7 @@
   byId('deliveryLead').textContent = recipient ? 'На почту получателю' : order.qty > 1 ? 'Все сертификаты — вам' : 'Вручить лично';
   byId('deliveryTime').textContent = deliveryTime();
 
-  byId('orderQuantity').textContent = quantity;
+  byId('orderQuantity').textContent = String(order.qty);
   byId('orderNominal').textContent = money(order.amount);
   byId('buyerEmail').textContent = order.buyerEmail;
   const certificateEmail = recipient ? order.recipientEmail : order.buyerEmail;
