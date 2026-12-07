@@ -62,7 +62,7 @@ function initDesignStudio({ fields, onApply, onSelect }) {
       // Миниатюры повторяют зелёные фото-блоки из графики Figma: фон фирменный, форма яркая и крупная.
       const masked = (path) => '<svg viewBox="0 0 165 99" role="presentation"><rect width="165" height="99" rx="14" fill="#A181FF"/><g fill="#D0FF1A">' + path + '</g></svg>';
       const icons = {
-        frame: masked('<path d="' + TK_CARD + '" transform="translate(24 0) scale(2.35 2.75)"/>'),
+        frame: masked('<path d="' + TK_BASE + '"/>'),
         step: masked('<path d="' + TK_STEP + '" transform="translate(-12 0) scale(1.1 1.25)"/>'),
         window: masked('<path d="' + TK_FIGMA_WINDOW + '" transform="translate(75 9) scale(.22)"/>'),
         steps: masked('<path d="' + TK_STEP + '"/><path d="' + TK_LOW + '"/>'),
