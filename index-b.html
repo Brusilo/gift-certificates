@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="site.css?v=shared-greeting-1">
 <link rel="stylesheet" href="ticket.css?v=studio-b2">
-<link rel="stylesheet" href="design-studio.css?v=studio-b3">
+<link rel="stylesheet" href="design-studio.css?v=studio-b4">
 </head>
 <body>
 
@@ -377,10 +377,8 @@
     <button type="button" class="studio-close" id="studioClose" aria-label="Закрыть конструктор" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
   </header>
   <div class="studio-body" id="studioScroll">
-    <figure class="studio-preview">
-      <figcaption>Предпросмотр</figcaption>
+    <figure class="studio-preview" aria-label="Сертификат">
       <div class="tk-box" id="studioPreview"></div>
-      <p class="studio-preview-note" id="studioPreviewNote" aria-live="polite"></p>
     </figure>
     <div class="studio-controls">
       <section class="studio-section" aria-labelledby="studioPhotoTitle">
@@ -400,10 +398,14 @@
       </section>
       <section class="studio-section" aria-labelledby="studioShapeTitle">
         <div class="studio-section-head"><span class="studio-step" aria-hidden="true">2</span><h3 id="studioShapeTitle">Форма и цвет</h3></div>
-        <fieldset class="studio-options studio-layouts" id="studioLayouts" aria-describedby="studioLayoutHint"><legend class="sr-only">Выберите форму</legend></fieldset>
-        <p class="studio-meta studio-layout-hint" id="studioLayoutHint">Без формы фото займёт весь сертификат</p>
-        <fieldset class="studio-options studio-colors" id="studioColors" aria-describedby="studioColorHint"><legend>Цвет <span id="studioColorName"></span></legend></fieldset>
-        <p class="studio-meta" id="studioColorHint" hidden>Чтобы выбрать цвет, добавьте форму</p>
+        <fieldset class="studio-options studio-layouts" id="studioLayouts"><legend class="sr-only">Выберите форму</legend></fieldset>
+        <fieldset class="studio-options studio-colors" id="studioColors">
+          <legend class="sr-only">Выберите цвет</legend>
+          <label class="studio-custom-color" id="studioCustomChoice" title="Выбрать свой цвет">
+            <input type="color" id="studioCustomColor" name="customColor" value="#a181ff" aria-label="Выбрать свой цвет">
+            <span class="studio-custom-choice" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+          </label>
+        </fieldset>
       </section>
     </div>
   </div>
@@ -420,10 +422,10 @@
 </dialog>
 
 <script src="ticket.js?v=studio-b2"></script>
-<script src="shared.js?v=hero-impressions-1"></script>
+<script src="shared.js?v=studio-b4"></script>
 <script src="landing.js?v=20261202201017"></script>
-<script src="certificate-design.js?v=studio-b2"></script>
-<script src="design-studio.js?v=studio-b2"></script>
+<script src="certificate-design.js?v=studio-b4"></script>
+<script src="design-studio.js?v=studio-b4"></script>
 <script src="buy-inline.js?v=shared-greeting-1"></script>
 </body>
 </html>

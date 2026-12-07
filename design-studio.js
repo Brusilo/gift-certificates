@@ -9,7 +9,7 @@ function initDesignStudio({ fields, onApply, onSelect }) {
   const apply = $('studioApply');
   const saved = $('useCustomDesign');
   const opener = $('openDesignStudio');
-  const shapePreviews = new Map();
+  const customColor = $('studioCustomColor');
   let custom = null;
   let draft;
   let revision = 0;
@@ -21,26 +21,15 @@ function initDesignStudio({ fields, onApply, onSelect }) {
     const fullPhoto = hasPhoto && draft.layout === 'full';
     tkMount(preview, 'card', certificateDesign.renderable(draft));
     tkFill(preview, fields());
-    palettes.querySelectorAll('input').forEach((radio) => { radio.checked = radio.value === draft.color; });
+    palettes.querySelectorAll('input[type="radio"]').forEach((radio) => { radio.checked = radio.value === draft.color; });
     photos.querySelectorAll('input').forEach((radio) => { radio.checked = !draft.photo && radio.value === draft.scene; });
     layouts.querySelectorAll('input').forEach((radio) => { radio.checked = radio.value === draft.layout; });
     layouts.disabled = !hasPhoto;
     palettes.disabled = fullPhoto;
     $('studioRemove').hidden = !draft.photo;
     $('studioUploadText').textContent = draft.photo ? 'Заменить своё фото' : 'Загрузить своё фото';
-    $('studioColorName').textContent = fullPhoto ? '' : certificateDesign.colors[draft.color].name;
-    $('studioColorHint').hidden = !fullPhoto;
-    $('studioLayoutHint').textContent = hasPhoto
-      ? 'Без формы фото займёт весь сертификат'
-      : 'Добавьте фото, чтобы выбрать форму';
-    const photoName = draft.photo ? 'Ваше фото' : certificateDesign.scenes[draft.scene].name;
-    $('studioPreviewNote').textContent = [photoName,
-      hasPhoto && certificateDesign.shapes[draft.layout].name,
-      !fullPhoto && certificateDesign.colors[draft.color].name].filter(Boolean).join(' · ');
-    shapePreviews.forEach((box, layout) => {
-      const design = certificateDesign.renderable({ ...draft, layout });
-      tkMount(box, 'card', { ...design, id: 'studio-' + layout + '-' + revision });
-    });
+    customColor.value = draft.customColor || certificateDesign.defaults.customColor;
+    $('studioCustomChoice').classList.toggle('is-selected', draft.color === 'custom');
   }
 
   function addOption(container, group, key, data) {
@@ -67,10 +56,14 @@ function initDesignStudio({ fields, onApply, onSelect }) {
         visual.innerHTML = '<svg viewBox="0 0 40 30"><rect x="3" y="3" width="34" height="24" rx="4"/><path d="m4 24 10-10 7 7 5-5 10 10M5 4l30 22"/></svg>';
       }
     } else if (group === 'layout') {
-      const sample = document.createElement('span');
-      sample.className = 'tk-box studio-shape-sample';
-      visual.append(sample);
-      shapePreviews.set(key, sample);
+      // Контуры одинакового цвета: не меняются вместе с фото и палитрой.
+      const icons = {
+        frame: '<span class="studio-shape-wave"></span>',
+        step: '<svg viewBox="82 0 83 74"><path d="' + TK_STEP + '"/></svg>',
+        window: '<svg viewBox="0 0 51.2 36"><path d="' + TK_CARD + '"/></svg>',
+        full: '<svg class="studio-shape-none" viewBox="0 0 64 40"><rect x="4" y="4" width="56" height="32" rx="5"/><path d="m8 8 48 24"/></svg>'
+      };
+      visual.innerHTML = icons[key];
     } else {
       visual.style.backgroundColor = data.main;
       option.title = data.name;
@@ -84,12 +77,22 @@ function initDesignStudio({ fields, onApply, onSelect }) {
     check.innerHTML = '<svg viewBox="0 0 16 16"><path d="m4 8 3 3 5-6"/></svg>';
     choice.append(visual, caption, check);
     option.append(radio, choice);
-    container.append(option);
+    if (group === 'color') container.insertBefore(option, $('studioCustomChoice'));
+    else container.append(option);
   }
 
   Object.entries(certificateDesign.scenes).forEach(([key, data]) => addOption(photos, 'scene', key, data));
   Object.entries(certificateDesign.shapes).forEach(([key, data]) => addOption(layouts, 'layout', key, data));
   Object.entries(certificateDesign.colors).forEach(([key, data]) => addOption(palettes, 'color', key, data));
+
+  function chooseCustomColor() {
+    if (!draft) return;
+    draft.color = 'custom';
+    draft.customColor = customColor.value.toUpperCase();
+    updatePreview();
+  }
+  customColor.addEventListener('input', chooseCustomColor);
+  customColor.addEventListener('change', chooseCustomColor);
 
   function resetUpload() {
     upload += 1;

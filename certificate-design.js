@@ -23,11 +23,30 @@ const certificateDesign = (() => {
     window: { name: 'Окно' },
     full: { name: 'Без формы' }
   };
-  const defaults = { color: 'violet', scene: 'meadow', layout: 'frame', photo: '', revision: 0 };
+  const defaults = { color: 'violet', customColor: '#A181FF', scene: 'meadow', layout: 'frame', photo: '', revision: 0 };
+
+  function luminance(hex) {
+    const channels = hex.slice(1).match(/.{2}/g).map((part) => {
+      const value = parseInt(part, 16) / 255;
+      return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+    });
+    return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+  }
+
+  function customPalette(value) {
+    const main = typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value)
+      ? value.toUpperCase() : defaults.customColor;
+    const light = luminance(main);
+    const navyContrast = (light + 0.05) / (luminance('#011F90') + 0.05);
+    const whiteContrast = 1.05 / (light + 0.05);
+    const dark = navyContrast >= whiteContrast;
+    return { main, logo: dark ? 'navy' : 'plain', whoDark: dark };
+  }
 
   function renderable(options = defaults) {
     options = options || defaults;
-    const color = Object.hasOwn(colors, options.color) ? colors[options.color] : colors.violet;
+    const color = options.color === 'custom' ? customPalette(options.customColor)
+      : Object.hasOwn(colors, options.color) ? colors[options.color] : colors.violet;
     const scene = Object.hasOwn(scenes, options.scene) ? scenes[options.scene] : scenes.meadow;
     const uploaded = typeof options.photo === 'string' && options.photo.length <= 2000000 &&
       /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(options.photo);
