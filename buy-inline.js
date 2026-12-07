@@ -254,7 +254,7 @@
     if (!checkout?.save(order)) { showCheckoutError(); return; }
     // Безопасная ссылка в истории позволяет восстановить форму и через кнопку браузера «Назад».
     try { history.replaceState(history.state, '', checkout.sourceUrl(order)); } catch {}
-    location.assign('checkout.html?v=checkout-review-2&from=' + source);
+    location.assign('checkout.html?v=checkout-vertical-1&from=' + source);
   });
 
   // Как только поле поправили, красная подсветка уходит
