@@ -211,6 +211,7 @@ html.studio-open, html.studio-open body { overflow: hidden; }
 .studio-layouts + .sr-only + .studio-colors { margin-top: 8px; }
 
 /* Рамка и миниатюра привязаны к одной и той же карточке. */
+#designStudio .studio-option--photo .studio-choice,
 #designStudio .studio-layouts .studio-choice,
 #designStudio .studio-option--color .studio-choice {
   display: block;
@@ -225,6 +226,7 @@ html.studio-open, html.studio-open body { overflow: hidden; }
   min-height: 54px;
   border-radius: 14px;
 }
+#designStudio .studio-option--photo .studio-option-visual,
 #designStudio .studio-layouts .studio-option-visual,
 #designStudio .studio-option--color .studio-option-visual {
   position: absolute;
@@ -241,22 +243,33 @@ html.studio-open, html.studio-open body { overflow: hidden; }
   min-width: 0;
   min-height: 0;
 }
+#designStudio .studio-option--photo input:checked + .studio-choice,
 #designStudio .studio-layouts input:checked + .studio-choice,
 #designStudio .studio-option--color input:checked + .studio-choice {
   box-shadow: inset 0 0 0 2px var(--action);
 }
 
-/* Match the gap between the image and the selection ring to the shape tiles. */
-#designStudio .studio-option--photo .studio-choice {
-  padding: 2px;
-  border-radius: 12px;
-}
 
 /* Use the entire thumbnail viewport for the mask; the tile clips its corners. */
 #designStudio .studio-layouts .studio-option-visual > svg[role="presentation"] {
   position: absolute;
-  inset: 0;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
   max-width: none;
 }
 
 .studio-upload-thumb { width: 44px; height: 44px; flex: none; border-radius: 8px; object-fit: cover; }
+
+#designStudio .studio-option--photo .studio-choice {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+}
+#designStudio .studio-option--photo .studio-option-visual {
+  border-radius: 10px;
+}
+#designStudio .studio-option--photo .studio-option-visual > img {
+  position: absolute;
+  inset: 0;
+}
