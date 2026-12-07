@@ -52,7 +52,7 @@
 /* Без синей подсветки при нажатии на телефоне */
 *{-webkit-tap-highlight-color:transparent}
 :focus:not(:focus-visible){outline:none}
-::placeholder{color:#8C8CA1;opacity:1}
+::placeholder{color:#8C8CA1;opacity:1;font-weight:400}
 /* Фон за краями страницы, когда её тянут пальцем дальше края: сверху шапка и снизу подвал фиолетовые */
 html{background:var(--berry)}
 html{scroll-behavior:smooth;scroll-padding-top:16px;scrollbar-gutter:stable}
