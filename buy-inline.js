@@ -11,6 +11,8 @@
     const { amount, qty, design, custom, delivery, draft } = restoredOrder;
     Object.assign(state, { step: 2, amount, qty, design, custom, delivery, when: draft.when });
     Object.entries(draft.fields).forEach(([id, value]) => { if ($(id)) $(id).value = value; });
+    // В заказе одна почта покупателя: скрытое поле черновика могло сохранить старый адрес.
+    ['fromEmail', 'selfEmail'].forEach((id) => { $(id).value = restoredOrder.buyerEmail; });
     document.querySelector(`input[name="delivery"][value="${delivery}"]`).checked = true;
   }
 
@@ -18,8 +20,22 @@
   const commonGreeting = { own: restoredOrder?.draft.ownMessage || '' };
   const commonValue = () => Object.fromEntries(greetingFields.map(id => [id, $(id).value]));
 
+  // Оба способа доставки используют одну почту покупателя; пустое значение тоже переносим.
+  const syncBuyerEmail = () => {
+    const value = $(state.delivery === 'recipient' ? 'fromEmail' : 'selfEmail').value;
+    ['fromEmail', 'selfEmail'].forEach((id) => {
+      if ($(id).value !== value) { $(id).value = value; $(id).classList.remove('is-invalid'); }
+    });
+  };
+  ['fromEmail', 'selfEmail'].forEach((id) => ['input', 'change'].forEach((event) => $(id).addEventListener(event, syncBuyerEmail)));
+
   let deliveryBeforeMany = restoredOrder?.draft.deliveryBeforeMany || null;
-  const setDelivery = (v) => { state.delivery = v; document.querySelector(`input[name="delivery"][value="${v}"]`).checked = true; };
+  const setDelivery = (v) => {
+    // Читаем поле до смены способа: автозаполнение браузера может не вызвать input.
+    syncBuyerEmail();
+    state.delivery = v;
+    document.querySelector(`input[name="delivery"][value="${v}"]`).checked = true;
+  };
   initQty((n) => {
     state.qty = n;
     if (n > 1 && state.delivery === 'recipient') { deliveryBeforeMany = 'recipient'; setDelivery('self'); }
@@ -76,7 +92,7 @@
 
   // Отправка
   document.querySelectorAll('input[name="delivery"]').forEach((r) =>
-    r.addEventListener('change', () => { state.delivery = r.value; render(); })
+    r.addEventListener('change', () => { setDelivery(r.value); render(); })
   );
   document.querySelectorAll('#whenChips .chip').forEach((c) =>
     c.addEventListener('click', () => { state.when = c.dataset.when; render(); })
@@ -203,6 +219,7 @@
     e.preventDefault();
     if ($('checkoutSaveError')) $('checkoutSaveError').hidden = true;
     if (!stepOneOk()) return;
+    syncBuyerEmail();
     const emails = state.delivery === 'recipient'
       ? [checkEmail('toEmail'), checkEmail('fromEmail')].every(Boolean)
       : checkEmail('selfEmail');

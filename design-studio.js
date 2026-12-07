@@ -18,7 +18,7 @@ function initDesignStudio({ fields, onApply, onSelect, initialCustom = null }) {
   let upload = 0;
   if (custom) {
     saved.hidden = false;
-    opener.textContent = 'Редактировать свой дизайн';
+    opener.textContent = 'Редактировать дизайн';
   }
 
   function updatePreview() {
@@ -247,7 +247,7 @@ function initDesignStudio({ fields, onApply, onSelect, initialCustom = null }) {
   apply.addEventListener('click', () => {
     custom = { ...draft };
     saved.hidden = false;
-    opener.textContent = 'Редактировать свой дизайн';
+    opener.textContent = 'Редактировать дизайн';
     onApply(custom);
     dialog.close();
   });

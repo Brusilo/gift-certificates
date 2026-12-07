@@ -1,6 +1,13 @@
-.studio-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.studio-actions .chip { min-height: 48px; padding: 11px 20px; font-family: var(--font); font-weight: 600; }
+.studio-actions { display: flex; flex-wrap: nowrap; gap: 8px; margin-top: 12px; }
+.studio-actions .chip { flex: none; min-height: 48px; padding: 11px 20px; font-family: var(--font); font-weight: 600; white-space: nowrap; }
 #openDesignStudio { color: #000; background: var(--white); font-family: 'Tutu Sans', sans-serif; font-size: 16px; font-weight: 600; }
+@media (max-width: 720px) {
+  .studio-actions { gap: 6px; }
+  .studio-actions .chip, .studio-actions #openDesignStudio { padding-inline: 10px; font-size: 14px; }
+}
+@media (max-width: 360px) {
+  .studio-actions .chip, .studio-actions #openDesignStudio { padding-inline: 6px; font-size: 13px; }
+}
 @media (hover: hover) { #openDesignStudio:hover { background: var(--surface-neutral-2); } }
 html.studio-open, html.studio-open body { overflow: hidden; }
 
