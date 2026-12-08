@@ -119,12 +119,6 @@
                 <svg class="method-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 5"/></svg>
                 <span class="method-name">Банковская карта</span>
               </label>
-              <label class="payment-method" data-method="alfa">
-                <input type="radio" name="payment" value="alfa">
-                <img class="method-icon" src="assets/checkout/alfa.svg" width="32" height="32" alt="">
-                <svg class="method-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 5"/></svg>
-                <span class="method-name">Новая карта Альфа-Банка</span>
-              </label>
               <label class="payment-method extra-method" data-method="foreign" hidden>
                 <input type="radio" name="payment" value="foreign">
                 <img class="method-icon" src="assets/checkout/bank-card.svg" width="32" height="32" alt="">
@@ -150,13 +144,6 @@
               </fieldset>
               <div class="bonus-balance"><strong>0</strong><img src="assets/checkout/bonus.svg" width="22" height="22" alt="бонусов"><span class="bonus-note" id="bonusNote" aria-live="polite"></span></div>
             </div>
-            <button type="button" class="disclosure-link promo-toggle" id="promoToggle" aria-expanded="false" aria-controls="promoFields">Промокод, сертификат<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-            <form class="promo-form" id="promoFields" hidden novalidate>
-              <label class="sr-only" for="promoCode">Промокод или номер сертификата</label>
-              <input id="promoCode" name="promo" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="80" aria-describedby="promoMessage">
-              <button type="submit" class="secondary-button">Применить</button>
-              <p class="field-message" id="promoMessage" role="status" hidden></p>
-            </form>
           </section>
 
           <section class="checkout-card total-card" aria-labelledby="totalTitle">
@@ -200,6 +187,6 @@
   <script src="shared.js?v=conditions-1"></script>
   <script src="certificate-design.js?v=photo-crops-1"></script>
   <script src="checkout-store.js?v=single-a"></script>
-  <script src="checkout.js?v=single-a"></script>
+  <script src="checkout.js?v=payment-options-2"></script>
 </body>
 </html>
