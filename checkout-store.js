@@ -46,7 +46,7 @@ window.CertificateCheckout = (() => {
     const sendTime = value.sendTime || (when === 'now' ? '09:00' : '');
     if (typeof sendDate !== 'string' || !validDate(sendDate) || typeof sendTime !== 'string' || !/^([01]\d|2[0-3]):[0-5]\d$/.test(sendTime)) return null;
     const order = {
-      version: 1, source: value.source, amount: value.amount, qty: value.qty,
+      version: 1, source: value.source, amount: value.amount, qty: value.source === 'a' ? 1 : value.qty,
       design: value.design, custom, toName: value.toName.trim(), fromName: value.fromName.trim(), message: value.message.trim(),
       recipientEmail: value.delivery === 'recipient' ? value.recipientEmail.trim() : '',
       buyerEmail: value.buyerEmail.trim(), delivery: value.delivery, when, sendDate, sendTime
@@ -59,7 +59,7 @@ window.CertificateCheckout = (() => {
       deliveryBeforeMany: ['self', 'recipient'].includes(draft.deliveryBeforeMany) ? draft.deliveryBeforeMany : null,
       ownMessage: string(draft.ownMessage, 200),
       fields: {
-        amount: value.amount.toLocaleString('ru-RU'), qty: String(value.qty),
+        amount: value.amount.toLocaleString('ru-RU'), qty: String(order.qty),
         toName: string(fields.toName, 40, value.toName), fromName: string(fields.fromName, 80, value.fromName),
         message: string(fields.message, 200, value.message),
         toEmail: string(fields.toEmail, 320, order.recipientEmail),
