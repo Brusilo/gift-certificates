@@ -258,15 +258,13 @@ h2{font-size:22px;font-weight:600;line-height:1.25;letter-spacing:-.15px}
 .checkout-card.buyer-card { grid-column: 1 / -1; padding: 32px 35px 25px; border-radius: 30px; }
 .buyer-card h2 { font-size: 20px; line-height: 26px; }
 .buyer-card > p { margin: 4px 0 0; color: #565c70; font-size: 14px; line-height: 20px; }
-.buyer-chip { display: inline-flex; align-items: center; margin-top: 24px; padding: 0 15px; height: 40px; border-radius: 20px; color: white; background: #7525e7; }
-.buyer-chip[hidden] { display: none; }
-.buyer-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px 15px; max-width: 570px; margin-top: 24px; }
-.buyer-field { position: relative; }
-.buyer-field input { box-sizing: border-box; width: 100%; height: 60px; padding: 24px 16px 6px; border: 0; border-radius: 16px; background: #eff0f5; color: inherit; font: inherit; font-size: 18px; }
+.buyer-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px 15px; max-width: 570px; margin: 18px 0 0; }
+.buyer-field { position: relative; display: block; min-width: 0; }
+.buyer-field input { display: block; box-sizing: border-box; width: 100%; height: 60px; padding: 24px 16px 6px; border: 0; border-radius: 16px; background: #eff0f5; color: inherit; font: inherit; font-size: 18px; }
 .buyer-field input:focus { outline: 2px solid currentColor; outline-offset: -2px; }
-.buyer-field span { position: absolute; top: 8px; left: 16px; color: #565c70; font-size: 14px; pointer-events: none; }
-.buyer-field input:placeholder-shown:not(:focus) + span { top: 50%; transform: translateY(-50%); font-size: 18px; }
-.buyer-field input:user-invalid { background: #fff29e; }
+.buyer-field span { position: absolute; top: 8px; left: 16px; color: #565c70; font-size: 14px; line-height: 18px; pointer-events: none; }
+.buyer-field input:placeholder-shown + span { top: 50%; transform: translateY(-50%); font-size: 16px; line-height: 20px; color: #707386; }
+.buyer-field input.is-checked:invalid { background: #fff29e; }
 @media (max-width: 600px) {
   .checkout-card.buyer-card { padding: 20px; }
   .buyer-fields { grid-template-columns: 1fr; gap: 12px; }
