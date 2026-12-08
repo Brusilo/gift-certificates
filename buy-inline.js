@@ -41,7 +41,7 @@
     state.delivery = v;
     document.querySelector(`input[name="delivery"][value="${v}"]`).checked = true;
   };
-  initQty((n) => {
+  if (source === 'b') initQty((n) => {
     state.qty = n;
     if (n > 1 && state.delivery === 'recipient') { deliveryBeforeMany = 'recipient'; setDelivery('self'); }
     if (n === 1 && deliveryBeforeMany) { setDelivery(deliveryBeforeMany); deliveryBeforeMany = null; }
@@ -138,7 +138,7 @@
     syncPicker('designs', d.id, amountText);
 
     // Количество
-    syncQty(state.qty);
+    if (source === 'b') syncQty(state.qty);
     const many = state.qty > 1;
 
     // Отправка. Несколько сертификатов приходят покупателю одним файлом, письмо получателю тогда недоступно
@@ -237,7 +237,7 @@
 
     const toRecipient = state.delivery === 'recipient';
     const item = commonValue();
-    const draftFields = ['amount', 'qty', ...greetingFields, 'toEmail', 'fromEmail', 'selfEmail', 'sendDate', 'sendTime'];
+    const draftFields = ['amount', ...greetingFields, 'toEmail', 'fromEmail', 'selfEmail', 'sendDate', 'sendTime'];
     const order = {
       version: 1, source, amount: state.amount, qty: state.qty, design: state.design, custom: state.custom,
       toName: item.toName.trim(), fromName: item.fromName.trim(), message: item.message.trim(),
