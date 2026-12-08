@@ -13,7 +13,7 @@
 
   // The explicit demo URL is for design review; it never replaces the customer's saved order.
   const demoOrder = {
-    version: 1, source: fallbackSource, amount: 1000, qty: 3,
+    version: 1, source: fallbackSource, amount: 1000, qty: fallbackSource === 'a' ? 1 : 3,
     design: 'meadow', custom: null, toName: '', fromName: '',
     message: 'Пусть впереди будет много отличных путешествий!',
     recipientEmail: '', buyerEmail: 'you@example.com', delivery: 'self',
