@@ -150,7 +150,37 @@
   });
 
   // No payment API, card form, or certificate issuance is invoked by this prototype.
+  const buyerForm = byId('buyerForm');
+  if (buyerForm) {
+    const fields = buyerForm.elements;
+    fields.email.value = order.buyerEmail;
+    function updateBuyer() {
+      const first = fields['given-name'].value.trim();
+      const last = fields['family-name'].value.trim();
+      for (const name of ['given-name', 'family-name']) {
+        const input = fields[name];
+        input.setCustomValidity(input.value.trim() ? '' : 'Заполните поле');
+      }
+      const phone = fields.tel.value.trim();
+      fields.tel.setCustomValidity(/^[+\d\s()\-]+$/.test(phone) && /^\d{7,15}$/.test(phone.replace(/\D/g, '')) ? '' : 'Введите номер телефона');
+      byId('buyerChip').hidden = !(first && last);
+      byId('buyerChip').textContent = last + ' ' + first.charAt(0) + '.';
+      if (fields.email.validity.valid) {
+        byId('buyerEmail').textContent = fields.email.value;
+        if (!demo && fields.email.value !== order.buyerEmail) {
+          order.buyerEmail = fields.email.value;
+          order.draft.fields[recipient ? 'fromEmail' : 'selfEmail'] = order.buyerEmail;
+          store.save(order);
+        }
+      }
+    }
+    buyerForm.addEventListener('input', updateBuyer);
+    buyerForm.addEventListener('submit', event => event.preventDefault());
+    updateBuyer();
+  }
+
   byId('checkoutPay').addEventListener('click', () => {
+    if (buyerForm && !buyerForm.reportValidity()) return;
     byId('dialogOrder').textContent = quantity + ' по ' + money(order.amount);
     byId('dialogMethod').textContent = methods[selectedMethod()].name;
     byId('dialogTotal').textContent = money(total);
