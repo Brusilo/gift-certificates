@@ -12,7 +12,7 @@
   <link rel="preload" href="fonts/tutu_sans_regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/tutu_sans_demibold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="ticket.css?v=figma-shape-33">
-  <link rel="stylesheet" href="checkout.css?v=checkout-spacing-2">
+  <link rel="stylesheet" href="checkout.css?v=buyer-1">
 </head>
 <body>
   <a class="skip-link" href="#checkoutMain">К содержимому</a>
@@ -82,6 +82,17 @@
           <section class="checkout-card review-section review-design" aria-labelledby="designTitle">
             <header class="card-heading info-heading"><h2 id="designTitle">Дизайн</h2><a class="text-link" href="index-b.html?edit=design#buy" data-edit-link="design" aria-label="Изменить дизайн">Изменить</a></header>
             <figure class="certificate-figure" aria-label="Выбранное оформление сертификата"><div id="checkoutCertificate" class="tk-box"></div></figure>
+          </section>
+          <section class="checkout-card buyer-card" aria-labelledby="buyerTitle">
+            <h2 id="buyerTitle">Покупатель</h2>
+            <p>Отправим чек на вашу электронную почту</p>
+            <span class="buyer-chip" id="buyerChip" hidden></span>
+            <form id="buyerForm" class="buyer-fields">
+                <label class="buyer-field"><input name="family-name" type="text" autocomplete="family-name" required placeholder=" "><span>Фамилия</span></label>
+                <label class="buyer-field"><input name="given-name" type="text" autocomplete="given-name" required placeholder=" "><span>Имя</span></label>
+                <label class="buyer-field"><input name="email" type="email" autocomplete="email" required placeholder=" "><span>Электронная почта</span></label>
+                <label class="buyer-field"><input name="tel" type="tel" autocomplete="tel" required placeholder=" "><span>Телефон</span></label>
+            </form>
           </section>
           <a class="back-link" href="index-b.html#buy" data-edit-link><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>Вернуться к оформлению</a>
         </div>
@@ -189,6 +200,6 @@
   <script src="shared.js?v=conditions-1"></script>
   <script src="certificate-design.js?v=photo-crops-1"></script>
   <script src="checkout-store.js?v=checkout-hierarchy-1"></script>
-  <script src="checkout.js?v=checkout-spacing-2"></script>
+  <script src="checkout.js?v=buyer-1"></script>
 </body>
 </html>
