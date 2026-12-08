@@ -93,7 +93,6 @@
     wallet: { name: 'Кошелёк Туту', button: 'Пополнить и оплатить', caption: 'Пополнение через СБП', icon: 'sbp' },
     sbp: { name: 'СБП', button: 'Оплатить', caption: 'Через приложение вашего банка', icon: 'sbp' },
     card: { name: 'Банковская карта', button: 'Оплатить', caption: 'Банковская карта', icon: 'bank-card' },
-    alfa: { name: 'Новая карта Альфа-Банка', button: 'Оплатить', caption: 'Новая карта Альфа-Банка', icon: 'alfa' },
     foreign: { name: 'Зарубежная карта', button: 'Оплатить', caption: 'Зарубежная карта', icon: 'bank-card' },
     digital: { name: 'Цифровой рубль', button: 'Оплатить', caption: 'Цифровой рубль', icon: 'digital-ruble' }
   };
@@ -124,25 +123,6 @@
   document.querySelectorAll('input[name="bonus"]').forEach((input) => input.addEventListener('change', () => {
     byId('bonusNote').textContent = input.value === 'spend' ? 'Нет бонусов для списания' : '';
   }));
-  byId('promoToggle').addEventListener('click', () => {
-    const expand = byId('promoToggle').getAttribute('aria-expanded') !== 'true';
-    byId('promoToggle').setAttribute('aria-expanded', String(expand));
-    byId('promoFields').hidden = !expand;
-    if (expand) byId('promoCode').focus({ preventScroll: true });
-  });
-  byId('promoFields').addEventListener('submit', (event) => {
-    event.preventDefault();
-    const empty = !byId('promoCode').value.trim();
-    byId('promoCode').setAttribute('aria-invalid', String(empty));
-    byId('promoMessage').hidden = false;
-    byId('promoMessage').classList.toggle('is-error', empty);
-    byId('promoMessage').textContent = empty ? 'Введите промокод или номер сертификата' : 'В прототипе код не применяется к сумме заказа.';
-    if (empty) byId('promoCode').focus();
-  });
-  byId('promoCode').addEventListener('input', () => {
-    byId('promoCode').removeAttribute('aria-invalid');
-    byId('promoMessage').hidden = true;
-  });
   byId('totalToggle').addEventListener('click', () => {
     const expand = byId('totalToggle').getAttribute('aria-expanded') !== 'true';
     byId('totalToggle').setAttribute('aria-expanded', String(expand));
