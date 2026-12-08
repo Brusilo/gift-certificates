@@ -155,16 +155,12 @@
     const fields = buyerForm.elements;
     fields.email.value = order.buyerEmail;
     function updateBuyer() {
-      const first = fields['given-name'].value.trim();
-      const last = fields['family-name'].value.trim();
       for (const name of ['given-name', 'family-name']) {
         const input = fields[name];
         input.setCustomValidity(input.value.trim() ? '' : 'Заполните поле');
       }
       const phone = fields.tel.value.trim();
       fields.tel.setCustomValidity(/^[+\d\s()\-]+$/.test(phone) && /^\d{7,15}$/.test(phone.replace(/\D/g, '')) ? '' : 'Введите номер телефона');
-      byId('buyerChip').hidden = !(first && last);
-      byId('buyerChip').textContent = last + ' ' + first.charAt(0) + '.';
       if (fields.email.validity.valid) {
         byId('buyerEmail').textContent = fields.email.value;
         if (!demo && fields.email.value !== order.buyerEmail) {
@@ -174,7 +170,13 @@
         }
       }
     }
-    buyerForm.addEventListener('input', updateBuyer);
+    buyerForm.addEventListener('input', event => {
+      event.target.classList.add('is-checked');
+      updateBuyer();
+    });
+    buyerForm.addEventListener('invalid', event => {
+      event.target.classList.add('is-checked');
+    }, true);
     buyerForm.addEventListener('submit', event => event.preventDefault());
     updateBuyer();
   }
