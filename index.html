@@ -119,11 +119,9 @@
         <div class="fpart" data-part="1">
         <fieldset class="field">
           <legend class="sr-only">Номинал</legend>
-          <div class="nom-row">
+          <div class="nom-row" style='grid-template-columns: minmax(0, 1fr); grid-template-areas: "tl" "f" "c" "e";'>
             <span class="field-title nom-t" aria-hidden="true">Номинал</span>
-            <span class="field-title qty-t" id="qtyLabel">Количество</span>
             <div class="float-field"><input class="float-input" id="amount" inputmode="numeric" autocomplete="off" placeholder=" " value="1 000"><label for="amount">Любая сумма от&nbsp;100 до&nbsp;200&nbsp;000&nbsp;₽</label></div>
-            <div class="qty-seg" role="group" aria-labelledby="qtyLabel"><button type="button" id="qtyMinus" aria-label="Меньше"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><input id="qty" inputmode="numeric" autocomplete="off" value="1" aria-label="Количество сертификатов"><button type="button" id="qtyPlus" aria-label="Больше"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
             <div class="chips" id="amountChips">
               <button type="button" class="chip" data-amount="1000">1&nbsp;000&nbsp;₽</button>
               <button type="button" class="chip" data-amount="3000">3&nbsp;000&nbsp;₽</button>
@@ -270,10 +268,6 @@
         <p>Выберите «На&nbsp;почту получателю»&nbsp;— отправим сертификат сразу после оплаты или в&nbsp;выбранный день и&nbsp;время. Чек пришлём на&nbsp;вашу почту. Если хотите вручить подарок лично, выберите «Вручить лично»&nbsp;— отправим сертификат и&nbsp;чек вам на&nbsp;почту.</p>
       </details>
       <details>
-        <summary>Можно ли купить несколько сертификатов?</summary>
-        <p>Да. Выберите количество при оформлении&nbsp;— сертификаты и&nbsp;чек отправим вам на&nbsp;почту.</p>
-      </details>
-      <details>
         <summary>Как воспользоваться сертификатом?</summary>
         <p>Выберите билеты, отель или авто на&nbsp;сайте или в&nbsp;приложении Туту. При оплате нажмите «Промокоды и&nbsp;сертификаты» над кнопкой «Оплатить», введите код и&nbsp;проверьте, что сумма заказа уменьшилась. Если заказ дороже, разницу доплатите картой.</p>
       </details>
@@ -379,7 +373,7 @@
 <script src="ticket.js?v=conditions-1"></script>
 <script src="shared.js?v=conditions-1"></script>
 <script src="landing.js?v=20261202201017"></script>
-<script src="checkout-store.js?v=checkout-hierarchy-1"></script>
-<script src="buy-inline.js?v=checkout-spacing-2"></script>
+<script src="checkout-store.js?v=single-a"></script>
+<script src="buy-inline.js?v=single-a"></script>
 </body>
 </html>
