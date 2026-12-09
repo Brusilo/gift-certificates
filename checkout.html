@@ -122,17 +122,6 @@
             </fieldset>
           </section>
 
-          <section class="checkout-card benefits-card" aria-labelledby="benefitsTitle">
-            <h2 id="benefitsTitle">Ваша выгода</h2>
-            <div class="bonus-panel">
-              <fieldset class="bonus-tabs"><legend class="sr-only">Что делать с бонусами</legend>
-                <label><input type="radio" name="bonus" value="earn" checked><span>Копить</span></label>
-                <label style="cursor: not-allowed; color: var(--checkout-muted)" title="При покупке сертификатов списание баллов недоступно"><input type="radio" name="bonus" value="spend" disabled><span>Списать</span></label>
-              </fieldset>
-              <div class="bonus-balance"><strong>0</strong><img src="assets/checkout/bonus.svg" width="22" height="22" alt="бонусов"><span class="bonus-note" id="bonusNote" aria-live="polite"></span></div>
-            </div>
-          </section>
-
           <section class="checkout-card total-card" aria-labelledby="totalTitle">
             <h2 id="totalTitle" class="sr-only">Итого к оплате</h2>
             <button type="button" class="total-toggle" id="totalToggle" aria-expanded="false" aria-controls="priceDetails">
@@ -174,6 +163,6 @@
   <script src="shared.js?v=conditions-1"></script>
   <script src="certificate-design.js?v=photo-crops-1"></script>
   <script src="checkout-store.js?v=single-a"></script>
-  <script src="checkout.js?v=three-methods"></script>
+  <script src="checkout.js?v=no-bonus"></script>
 </body>
 </html>
