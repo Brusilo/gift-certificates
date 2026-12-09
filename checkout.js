@@ -90,11 +90,9 @@
   byId('detailTotal').textContent = money(total);
 
   const methods = {
-    wallet: { name: 'Кошелёк Туту', button: 'Пополнить и оплатить', caption: 'Пополнение через СБП', icon: 'sbp' },
+    wallet: { name: 'Туту Кошелёк', button: 'Пополнить и оплатить', caption: 'Пополнение через СБП', icon: 'sbp' },
     sbp: { name: 'СБП', button: 'Оплатить', caption: 'Через приложение вашего банка', icon: 'sbp' },
-    card: { name: 'Банковская карта', button: 'Оплатить', caption: 'Банковская карта', icon: 'bank-card' },
-    foreign: { name: 'Зарубежная карта', button: 'Оплатить', caption: 'Зарубежная карта', icon: 'bank-card' },
-    digital: { name: 'Цифровой рубль', button: 'Оплатить', caption: 'Цифровой рубль', icon: 'digital-ruble' }
+    card: { name: 'Банковская карта РФ', button: 'Оплатить', caption: 'Банковская карта РФ', icon: 'bank-card' },
   };
   const selectedMethod = () => document.querySelector('input[name="payment"]:checked')?.value || 'wallet';
   function updatePayment() {
@@ -102,24 +100,10 @@
     byId('checkoutPay').textContent = method.button;
     byId('paymentCaptionText').textContent = method.caption;
     byId('paymentCaptionIcon').src = 'assets/checkout/' + method.icon + '.svg';
-    updateMethodVisibility();
-  }
-  function updateMethodVisibility() {
-    const expanded = byId('allMethods').getAttribute('aria-expanded') === 'true';
-    byId('paymentMethods').classList.toggle('is-collapsed', !expanded);
-    // Keep an extra method visible when it is selected, even after collapsing the alternatives.
-    document.querySelectorAll('.extra-method').forEach((method) => {
-      method.hidden = !expanded && !method.querySelector('input').checked;
-    });
   }
   byId('paymentMethods').addEventListener('change', updatePayment);
   updatePayment();
 
-  byId('allMethods').addEventListener('click', () => {
-    const expand = byId('allMethods').getAttribute('aria-expanded') !== 'true';
-    byId('allMethods').setAttribute('aria-expanded', String(expand));
-    updateMethodVisibility();
-  });
   document.querySelectorAll('input[name="bonus"]').forEach((input) => input.addEventListener('change', () => {
     byId('bonusNote').textContent = input.value === 'spend' ? 'Нет бонусов для списания' : '';
   }));
