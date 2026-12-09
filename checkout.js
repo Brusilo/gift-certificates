@@ -104,9 +104,6 @@
   byId('paymentMethods').addEventListener('change', updatePayment);
   updatePayment();
 
-  document.querySelectorAll('input[name="bonus"]').forEach((input) => input.addEventListener('change', () => {
-    byId('bonusNote').textContent = input.value === 'spend' ? 'Нет бонусов для списания' : '';
-  }));
   byId('totalToggle').addEventListener('click', () => {
     const expand = byId('totalToggle').getAttribute('aria-expanded') !== 'true';
     byId('totalToggle').setAttribute('aria-expanded', String(expand));
