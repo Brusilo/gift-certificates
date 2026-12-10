@@ -802,3 +802,47 @@ dialog .btn{width:100%}
   .builder:has(.form-a){grid-template-columns:minmax(560px,1fr) minmax(0,560px)}
 }
 
+
+/* Показываем настоящий макет сертификата сразу и в трёх форматах перед оформлением. */
+.hero-grid .hero-art-current{display:block;position:relative;inset:auto;order:6;width:min(100%,550px);max-width:550px;margin:12px auto 0;padding:0;opacity:1;filter:none;mask-image:none;-webkit-mask-image:none}
+.hero-art-current img{display:block;width:100%;height:auto;border-radius:clamp(16px,3vw,34px);box-shadow:0 12px 32px rgb(13 11 104 / 20%)}
+.format-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.format{min-width:0;background:#f6f5ff;border-radius:24px;padding:16px 16px 20px}
+.format-visual{display:flex;justify-content:center;align-items:flex-start;height:clamp(210px,25vw,340px);overflow:hidden;background:#ededff;border-radius:16px;padding:16px}
+.format-visual img{display:block;max-width:100%;height:auto;object-fit:contain}
+.format-visual:hover,.format-visual:focus-visible{outline:2px solid var(--action);outline-offset:3px}
+.format-postcard{align-items:center}
+.format-postcard img{width:100%;border-radius:12px}
+.format-email img{width:min(100%,250px)}
+.format-print img{max-height:100%;width:auto;box-shadow:0 4px 14px rgb(13 11 104 / 12%)}
+.format h3{margin:16px 0 6px;font-size:23px;line-height:1.15}
+.format p{margin:0;color:var(--text);font-size:15px;line-height:1.4}
+.format-link{display:inline-block;margin-top:8px;color:var(--action);font-size:15px;text-decoration:underline;text-underline-offset:2px}
+@media (max-width:760px){
+  .format-grid{gap:12px}
+  .format-visual{height:210px}
+}
+@media (max-width:620px){
+  .hero-grid .hero-art-current{margin:24px auto 0;max-width:440px}
+  .format-grid{grid-template-columns:1fr}
+  .format-visual{height:clamp(225px,65vw,330px)}
+  .format-postcard{height:auto;min-height:180px}
+}
+#emailPreview .mail{background:#ebedfc;border-radius:24px;padding:16px 12px 24px}
+#emailPreview .mail-card{box-shadow:none}
+.mail-header,.mail-footer{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.mail-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.mail-menu span{background:#fff;border-radius:14px;padding:7px 12px;font-size:13px;font-weight:600}
+.mail-code-value{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mail-copy{display:grid;place-items:center;flex:none;width:36px;height:36px;padding:4px;border:0;border-radius:9px;background:transparent;color:inherit;cursor:pointer}
+.mail-copy:hover,.mail-copy:focus-visible{background:#dedfff}
+.mail-copy svg{width:24px;height:24px}
+.mail-copy svg:last-child,.mail-copy.is-copied svg:first-child{display:none}
+.mail-copy.is-copied svg:last-child{display:block}
+#emailPreview .mail-btn{cursor:pointer;text-decoration:none}
+#emailPreview .mail-btn:hover{background:#875ef7}
+#emailPreview .mail-links{gap:8px;font-size:15px;line-height:1.4}
+.mail-links a{color:#634bda}
+.mail-links p,.mail-footer p{margin:0}
+.mail-footer{gap:9px;font-size:14px;line-height:1.35}
+.mail-footer img{width:184px;height:auto}

@@ -12,8 +12,8 @@
 <meta name="theme-color" content="#986FF7">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="site.css?v=delivery-spacing-2">
-<link rel="stylesheet" href="ticket.css?v=studio-b2">
+<link rel="stylesheet" href="site.css?v=certificate-look-1210">
+<link rel="stylesheet" href="ticket.css?v=certificate-look-1210">
 </head>
 <body>
 
@@ -45,9 +45,8 @@
       </ul>
       <a class="btn btn-primary hero-cta" href="#buy">Оформить сертификат</a>
     </div>
-    <div class="hero-art" aria-label="Подарочный сертификат Туту">
-      <div class="hero-back tk-box" id="heroBack"></div>
-      <div class="hero-front tk-box" id="heroFront"></div>
+    <div class="hero-art hero-art-current">
+      <img src="assets/certificate-preview/postcard.png" width="550" height="330" alt="Подарочный сертификат Туту на 5 000 рублей, открытка «Чемодан в поле»" fetchpriority="high">
     </div>
   </div>
 </section>
@@ -98,7 +97,37 @@
   </div>
 </section>
 
-<!-- Форма оформления подарка -->
+<section class="section gift-formats" id="formats" aria-labelledby="formats-title">
+  <div class="container">
+    <h2 id="formats-title">Как выглядит подарок</h2>
+    <div class="format-grid">
+      <article class="format">
+        <a class="format-visual format-postcard" href="assets/certificate-preview/postcard.png" target="_blank" rel="noopener" aria-label="Открыть открытку в полном размере">
+          <img src="assets/certificate-preview/postcard.png" width="550" height="330" alt="" loading="lazy">
+        </a>
+        <h3>Открытка</h3>
+        <p>На ней будут выбранная сумма и имена, если вы их добавите.</p>
+      </article>
+      <article class="format">
+        <a class="format-visual format-email" href="assets/certificate-preview/recipient.png" target="_blank" rel="noopener" aria-label="Открыть полный пример письма получателю">
+          <img src="assets/certificate-preview/recipient.png" width="1000" height="1798" alt="" loading="lazy">
+        </a>
+        <h3>Письмо</h3>
+        <p>Получателю придут открытка, поздравление, код и кнопка скачивания.</p>
+        <a class="format-link" href="assets/certificate-preview/buyer.png" target="_blank" rel="noopener">Письмо, если отправить себе</a>
+      </article>
+      <article class="format">
+        <a class="format-visual format-print" href="assets/certificate-preview/print.png" target="_blank" rel="noopener" aria-label="Открыть лист А4 в полном размере">
+          <img src="assets/certificate-preview/print.png" width="794" height="1123" alt="" loading="lazy">
+        </a>
+        <h3>Лист А4</h3>
+        <p>Файл можно переслать или распечатать и вручить лично.</p>
+        <a class="format-link" href="assets/certificate-preview/sample-a4.pdf" download="Туту-образец-сертификата-А4.pdf">Скачать пример PDF</a>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="section buy" id="buy">
   <div class="container">
     <h2>Оформите сертификат</h2>
@@ -221,24 +250,38 @@
         <div id="emailPreview">
           <div class="mail-fit" id="mailFit">
           <div class="mail" id="mail">
+            <div class="mail-header">
+              <img src="assets/letter/logo.svg" width="119" height="32" alt="Туту">
+              <div class="mail-menu" aria-label="Разделы Туту"><span>Авиабилеты</span><span>Ж/д билеты</span><span>Автобусы</span><span>Отели</span><span>Профиль</span></div>
+            </div>
             <div class="tk-box pv-tk mail-cover" id="pvFront"></div>
             <div class="mail-card">
               <p class="mail-wish" id="letterMsg"></p>
-              <div class="mail-code"><div class="mail-code-l"><span>Код сертификата</span><span class="mail-till" id="certValid"></span></div><b>XXXX-XXXX-XXXX-XXXX-XXXX</b></div>
-              <span class="mail-btn" aria-disabled="true">Скачать сертификат</span>
+              <div class="mail-code"><div class="mail-code-l"><span>Код сертификата</span><span class="mail-till" id="certValid"></span></div><div class="mail-code-value"><b id="letterCode">XXXX-XXXX-XXXX-XXXX-XXXX</b><button class="mail-copy" id="mailCopy" type="button" aria-label="Скопировать пример кода" title="Скопировать код"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></button><span class="sr-only" id="mailCopyStatus" role="status"></span></div></div>
+              <a class="mail-btn" id="letterDownload" href="certificate.html" target="_blank" rel="noopener">Скачать сертификат</a>
             </div>
             <div class="mail-card">
               <p class="mail-h">Как использовать</p>
               <ol class="mail-steps">
                 <li><img src="assets/letter/digit-1.png" width="34" height="36" alt="1"><span>Выберите билеты, отель или авто на&nbsp;<a href="https://www.tutu.ru/" target="_blank" rel="noopener">tutu.ru</a> или в&nbsp;<a href="https://c.tutu.ru/mobileapp" target="_blank" rel="noopener">приложении Туту</a>.</span></li>
                 <li><img src="assets/letter/digit-2.png" width="34" height="36" alt="2"><span>При оплате нажмите «Промокоды и&nbsp;сертификаты» над кнопкой «Оплатить» и&nbsp;введите код.</span></li>
-                <li><img src="assets/letter/digit-3.png" width="34" height="36" alt="3"><span>Если заказ дороже сертификата, доплатите картой. Если дешевле, остаток отправим новым сертификатом.</span></li>
+                <li><img src="assets/letter/digit-3.png" width="34" height="36" alt="3"><span>Если заказ дороже сертификата, доплатите разницу. Если дешевле, отправим новый сертификат на остаток.</span></li>
               </ol>
-              <p class="mail-conditions"><a href="https://www.tutu.ru/2read/poezda/gift_sertificat/" target="_blank" rel="noopener">Подробные условия</a></p>
             </div>
             <div class="mail-card">
               <p class="mail-h">Любые направления и&nbsp;даты</p>
-              <div class="mail-modes"><span><i><img src="assets/letter/train.svg" alt=""></i>Поезда</span><span><i><img src="assets/letter/plane.svg" alt=""></i>Самолёты</span><span><i><img src="assets/letter/bus.svg" alt=""></i>Автобусы</span><span><i><img src="assets/letter/bed.svg" alt=""></i>Отели</span><span><i><img src="assets/letter/car.svg" alt=""></i>Аренда авто</span></div>
+              <div class="mail-modes"><span><i><img src="assets/letter/train.svg" alt=""></i>Поезда</span><span><i><img src="assets/letter/plane.svg" alt=""></i>Самолёты</span><span><i><img src="assets/letter/bed.svg" alt=""></i>Отели</span><span><i><img src="assets/letter/bus.svg" alt=""></i>Автобусы</span><span><i><img src="assets/letter/car.svg" alt=""></i>Аренда авто</span></div>
+            </div>
+            <div class="mail-card mail-links">
+              <a href="https://www.tutu.ru/2read/poezda/gift_sertificat/" target="_blank" rel="noopener">Подробные условия использования сертификата</a>
+              <p>Если остались вопросы, обратитесь в <a href="https://www.tutu.ru/feedback.php" target="_blank" rel="noopener">чат поддержки</a>, он работает 24/7.</p>
+            </div>
+            <div class="mail-footer">
+              <p>Вы получили это письмо, потому что вам подарили сертификат Туту</p>
+              <p><b>Мы в социальных сетях</b></p>
+              <img src="assets/letter/social.svg" alt="" loading="lazy">
+              <p><b>Скачайте приложение Туту</b></p>
+              <img src="assets/letter/apps.svg" alt="" loading="lazy">
             </div>
           </div>
           </div>
@@ -367,9 +410,9 @@
   <form method="dialog"><button class="btn btn-primary">Понятно</button></form>
 </dialog>
 
-<script src="ticket.js?v=conditions-1"></script>
-<script src="shared.js?v=conditions-1"></script>
-<script src="landing.js?v=20261202201017"></script>
+<script src="ticket.js?v=certificate-look-1210"></script>
+<script src="shared.js?v=certificate-look-1210"></script>
+<script src="landing.js?v=certificate-look-1210"></script>
 <script src="checkout-store.js?v=single-a"></script>
 <script src="buy-inline.js?v=single-a"></script>
 </body>

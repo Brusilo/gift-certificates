@@ -129,8 +129,11 @@ function tkWho(d, fit = 9) {
 const tkLogo = (d) => `<img class="tk-logo" src="${TK}${d.logo === 'navy' ? 'lg-navy.svg?v=2' : ['plain', 'white'].includes(d.logo) ? 'lg-white.svg' : [TK_BLUEBERRY, '#5F17C5'].includes(d.main.toUpperCase()) ? 'lg-on-navy.svg?v=2' : 'lg-on-violet.svg?v=2'}" alt="Туту">`;
 
 // Стикеры: сверху сумма на лаймовом, под ней на красном «на путешествие». Читаются вместе: «5 000 ₽ на путешествие»
-function tkStickers(d) {
+function tkStickers(d, certificateLabel = false) {
   const w = d.stkW || 15.6, s = d.stkS || 20.9;
+  if (certificateLabel) {
+    return `<div class="tk-stks tk-stks-label"><span class="tk-stk tk-stk-w" data-fit="15.6" data-max="108">Сертификат</span><span class="tk-stk tk-stk-s" data-f="amount" data-fit="22" data-max="112"></span></div>`;
+  }
   return `<div class="tk-stks"><span class="tk-stk tk-stk-s" data-f="amount" data-fit="${s}" data-max="${d.stkSMax || 117}" style="--fs:${s}"></span><span class="tk-stk tk-stk-w" data-fit="${w}" data-max="${d.stkWMax || 112}" style="--fs:${w}">на&nbsp;путешествие</span></div>`;
 }
 
@@ -138,7 +141,7 @@ function tkStickers(d) {
 function tkCardHtml(d) {
   return `<div class="tk tk-card${d.full || d.logo === 'white' ? ' tk-on-photo' : ''}${d.bigSuit ? ' tk-bigsuit' : ''}" style="--main:${d.main}">
 <div class="tk-main">${tkArt(d)}${tkLogo(d)}
-${tkStickers(d)}
+${tkStickers(d, d.certificateLabel)}
 ${tkWho(d, 10.5)}
 </div></div>`;
 }

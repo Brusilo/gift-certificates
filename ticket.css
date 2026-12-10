@@ -132,3 +132,8 @@
   color: #0D0B68;
   text-shadow: none;
 }
+
+/* Компоновка выбранной открытки из Figma: название над номиналом. */
+.tk-card .tk-stks-label{left:calc(6 * var(--mm));top:calc(25 * var(--mm))}
+.tk-card .tk-stks-label .tk-stk-w{margin:0}
+.tk-card .tk-stks-label .tk-stk-s{margin:calc(-1.6 * var(--mm)) 0 0 calc(10 * var(--mm))}

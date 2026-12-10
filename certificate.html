@@ -9,8 +9,8 @@
      Поэтому заявляем «light dark», а цвета везде задаём светлые сами (site.css) -->
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="stylesheet" href="site.css?v=conditions-1">
-<link rel="stylesheet" href="ticket.css?v=studio-b2">
+<link rel="stylesheet" href="site.css?v=certificate-look-1210">
+<link rel="stylesheet" href="ticket.css?v=certificate-look-1210">
 <style>
 /* Сертификат для печати на одной стороне листа А4: ничего не вырезать и не переворачивать.
    Этот же лист уходит покупателю и получателю в PDF.
@@ -46,6 +46,7 @@ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .a4-trio{flex:none;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .a4-c{background:#fff;border-radius:32px;padding:18px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
 .a4-t{font-size:15px;line-height:20px;font-weight:600}
+.a4-rule-url{font-size:11px;line-height:14px;overflow-wrap:anywhere}
 .a4-qr{display:block;width:118px;height:118px}
 .a4-modes{display:flex;flex-direction:column;align-items:center;gap:8px}
 .a4-modes div{display:flex;gap:8px}
@@ -89,19 +90,19 @@ html.embed,html.embed body{background:#EDEFFF;overflow:hidden}
     <ol class="a4-steps">
       <li><img src="assets/letter/digit-1.png" width="34" height="36" alt="1"><span>Выберите билеты, отель или авто на&nbsp;<a href="https://www.tutu.ru/">tutu.ru</a> или в&nbsp;<a href="https://c.tutu.ru/mobileapp">приложении Туту</a>.</span></li>
       <li><img src="assets/letter/digit-2.png" width="34" height="36" alt="2"><span>При оплате нажмите «Промокоды и&nbsp;сертификаты» над кнопкой «Оплатить» и&nbsp;введите код.</span></li>
-      <li><img src="assets/letter/digit-3.png" width="34" height="36" alt="3"><span>Если заказ дороже сертификата, доплатите картой. Если дешевле, остаток отправим новым сертификатом.</span></li>
+      <li><img src="assets/letter/digit-3.png" width="34" height="36" alt="3"><span>Если заказ дороже сертификата, доплатите разницу. Если дешевле, отправим новый сертификат на остаток.</span></li>
     </ol>
   </div>
 
   <div class="a4-trio">
     <div class="a4-c">
       <img class="a4-qr" src="assets/ticket/qr.svg?v=conditions-1" alt="QR-код с условиями сертификата">
-      <p class="a4-t"><a href="https://www.tutu.ru/2read/poezda/gift_sertificat/" target="_blank" rel="noopener">Подробные условия</a><br>по&nbsp;QR-коду</p>
+      <p class="a4-t"><a href="https://www.tutu.ru/2read/poezda/gift_sertificat/" target="_blank" rel="noopener">Подробные условия</a><br><span class="a4-rule-url">tutu.ru/2read/poezda/gift_sertificat/</span></p>
     </div>
     <div class="a4-c">
       <div class="a4-modes">
-        <div><i><img src="assets/letter/train.svg" alt="Поезда"></i><i><img src="assets/letter/plane.svg" alt="Самолёты"></i><i><img src="assets/letter/bus.svg" alt="Автобусы"></i></div>
-        <div><i><img src="assets/letter/bed.svg" alt="Отели"></i><i><img src="assets/letter/car.svg" alt="Аренда авто"></i></div>
+        <div><i><img src="assets/letter/train.svg" alt="Поезда"></i><i><img src="assets/letter/bed.svg" alt="Отели"></i><i><img src="assets/letter/plane.svg" alt="Самолёты"></i></div>
+        <div><i><img src="assets/letter/bus.svg" alt="Автобусы"></i><i><img src="assets/letter/car.svg" alt="Аренда авто"></i></div>
       </div>
       <p class="a4-t">Любые направления<br>и&nbsp;любые даты</p>
     </div>
@@ -112,8 +113,8 @@ html.embed,html.embed body{background:#EDEFFF;overflow:hidden}
   </div>
 </div>
 
-<script src="ticket.js?v=conditions-1"></script>
-<script src="shared.js?v=conditions-1"></script>
+<script src="ticket.js?v=certificate-look-1210"></script>
+<script src="shared.js?v=certificate-look-1210"></script>
 <script src="certificate-design.js?v=photo-crops-1"></script>
 <script>
 // Данные сертификата из адреса, например certificate.html?amount=5000&design=meadow&to=Маша&from=Петя&msg=...
@@ -153,7 +154,7 @@ $('till').textContent = 'Действует до ' + untilText(until);
 // Открытка занимает место, которое осталось на листе после блоков, но не шире колонки
 function fitCard() {
   const wrap = $('cardWrap');
-  $('card').style.width = Math.min(wrap.clientWidth, wrap.clientHeight * 165 / 99) + 'px';
+  $('card').style.width = Math.min(550, wrap.clientWidth, wrap.clientHeight * 165 / 99) + 'px';
 }
 
 // На экране лист уменьшается под ширину окна, в печати всегда настоящий А4

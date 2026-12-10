@@ -28,7 +28,7 @@ const CONFIG = {
   // logo: 'navy' — тёмно-синий логотип на светлом фоне, 'white' — белый с тенью на фото, 'plain' — белый без тени; whoDark — «Кому» тёмно-синим;
   // shadowL — «Кому» с тенью; bigSuit — крупный чемодан, стикеры мельче (stkW, stkS)
   designs: [
-    { id: 'meadow',   name: 'Чемодан в поле',      main: '#A181FF', blob: 'blob-meadow.jpg' },
+    { id: 'meadow',   name: 'Чемодан в поле',      main: '#A181FF', blob: 'blob-meadow.jpg', certificateLabel: true },
     { id: 'fruit',    name: 'Пляж и фрукты',       main: '#BA61FF', art: 'art-beach-fruit.jpg?v=2', logo: 'plain' },
     { id: 'georgia',  name: 'Грузия',              main: '#D6C8FF', art: 'art-georgia.jpg', logo: 'navy', whoDark: true },
     { id: 'dog',      name: 'Собака на пляже',     main: '#A181FF', art: 'art-dog-beach.jpg' },
@@ -90,18 +90,6 @@ const findIn = (list, id, fallback) => list.find((d) => d.id === id) || list.fin
 const findDesign = (id) => findIn(CONFIG.designs, id, CONFIG.defaultDesign);
 const findTicket = (id) => findIn(CONFIG.tickets, id, CONFIG.defaultTicket);
 const untilText = (d) => d.toLocaleDateString('ru-RU');
-
-// Первый экран: две открытки для письма, одна поверх другой. Те же открытки, что приходят получателю на почту.
-// Передняя синяя: фиолетовая сливалась бы с фоном первого экрана
-function mountHero() {
-  // На задней только сумма: имена на ней всё равно закрыла бы передняя
-  tkMount($('heroBack'), 'card', { ...findDesign('meadow'), id: 'hero-back' });
-  $('heroBack').firstElementChild.classList.add('no-who');
-  tkFill($('heroBack'), { amount: fmt(5000) });
-  tkMount($('heroFront'), 'card', { id: 'hero-front', main: '#011F90', blob: 'blob-pool.jpg' });
-  $('heroFront').querySelector('.tk-stk-w').textContent = 'впечатления';
-  tkFill($('heroFront'), { amount: 'Дарите', to: 'Маша', from: 'Петя' });
-}
 
 // Карточка «Кому подарить»: фото, фиолетовая волна, заголовок и подпись
 function fillGiftCard(el, c) {
@@ -327,6 +315,39 @@ function fillLetter(f) {
   $('letterMsg').classList.toggle('is-long', $('letterMsg').textContent.length > 90);
   fitMail();
   $('certValid').textContent = 'Действует до ' + f.till;
+  const download = $('letterDownload');
+  if (download) {
+    const params = new URLSearchParams({ amount: f.amountNum, design: f.design, to: f.to, from: f.from, msg: f.msg });
+    download.href = 'certificate.html?' + params;
+  }
+}
+
+// Копируем демонстрационный код из предпросмотра письма.
+const mailCopy = $('mailCopy');
+if (mailCopy) {
+  let resetCopy;
+  mailCopy.addEventListener('click', async () => {
+    const status = $('mailCopyStatus');
+    try {
+      await navigator.clipboard.writeText($('letterCode').textContent);
+      mailCopy.classList.add('is-copied');
+      mailCopy.title = 'Код скопирован';
+      status.textContent = 'Код скопирован';
+      clearTimeout(resetCopy);
+      resetCopy = setTimeout(() => {
+        mailCopy.classList.remove('is-copied');
+        mailCopy.title = 'Скопировать код';
+        status.textContent = '';
+      }, 1800);
+    } catch {
+      const selection = getSelection();
+      const range = document.createRange();
+      range.selectNodeContents($('letterCode'));
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = 'Код выделен для копирования';
+    }
+  });
 }
 
 // День и время отправки: свой календарь и список часов в стиле tutu.ru вместо системных полей.
