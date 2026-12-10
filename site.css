@@ -359,7 +359,7 @@ html.pv-lock{overflow:hidden}
 .letter-mode img{width:22px;height:22px;object-fit:contain}
 .letter-info{margin:16px 0 0;padding:14px 0 0;border-top:1px solid rgba(112,40,235,.15);list-style:none;display:grid;gap:6px;font-size:14px;line-height:1.35;color:var(--ink)}
 .letter a:not(.btn){color:var(--action)}
-/* В предпросмотре кнопка только показывает, как будет в письме, и не нажимается */
+/* Кнопка в предпросмотре письма. */
 .letter-pdf{display:flex;width:100%;margin-top:18px;cursor:default;pointer-events:none}
 .letter-msg{color:var(--ink);font-size:22px;font-weight:700;line-height:1.25;white-space:pre-wrap;word-break:break-word;min-height:24px}
 .letter-msg.is-empty{color:var(--muted)}
@@ -376,7 +376,7 @@ html.pv-lock{overflow:hidden}
 .mail-fit{margin:-12px}
 .mail{width:624px;padding:12px;color:#0D0B68;font-family:'Tutu Sans',sans-serif;display:flex;flex-direction:column;gap:20px}
 .mail p{margin:0}
-.mail a{color:#6B58FC;text-decoration:none}
+.mail a:not(.mail-btn){color:#6B58FC;text-decoration:none}
 .mail-cover .tk{border-radius:32px;-webkit-mask:none;mask:none;box-shadow:0 2px 12px rgba(13,11,104,.1)}
 .mail-card{background:#fff;border-radius:32px;padding:32px;display:flex;flex-direction:column;gap:24px;box-shadow:0 2px 12px rgba(13,11,104,.1)}
 .mail-wish{font-size:32px;line-height:36px;font-weight:700;white-space:pre-wrap;word-break:break-word}
@@ -386,7 +386,7 @@ html.pv-lock{overflow:hidden}
 .mail-code-l{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:17px;line-height:22px;font-weight:600}
 .mail-till{background:#0D0B68;color:#fff;border-radius:8px;padding:4px 10px;font-size:13px;line-height:16px;font-weight:700;white-space:nowrap}
 .mail-code b{font-size:28px;line-height:34px;font-weight:900;white-space:nowrap}
-/* В предпросмотре кнопка только показывает, как будет в письме, и не нажимается */
+/* Кнопка в предпросмотре письма. */
 .mail-btn{display:flex;align-items:center;justify-content:center;height:56px;border-radius:44px;color:#fff;font-size:20px;line-height:24px;font-weight:600;cursor:default}
 .mail-btn,.letter-pdf,.mail-btn:hover,.letter-pdf:hover,.mail-btn:focus,.letter-pdf:focus,.mail-btn:active,.letter-pdf:active{background:#A181FF}
 .mail-h{font-size:32px;line-height:32px;font-weight:700}

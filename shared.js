@@ -317,7 +317,7 @@ function fillLetter(f) {
   $('certValid').textContent = 'Действует до ' + f.till;
   const download = $('letterDownload');
   if (download) {
-    const params = new URLSearchParams({ amount: f.amountNum, design: f.design, to: f.to, from: f.from, msg: f.msg });
+    const params = new URLSearchParams({ v: 'certificate-layout-2', amount: f.amountNum, design: f.design, to: f.to, from: f.from, msg: f.msg });
     download.href = 'certificate.html?' + params;
   }
 }
@@ -522,7 +522,7 @@ function showA4(frame, f, designId, custom = null) {
   frame._cert = data;
   if (!frame.src) {
     frame.addEventListener('load', () => frame.contentWindow.postMessage(frame._cert, location.origin));
-    frame.src = 'certificate.html?v=conditions-1&embed=1&design=' + encodeURIComponent(designId);
+    frame.src = 'certificate.html?v=certificate-layout-2&embed=1&design=' + encodeURIComponent(designId);
     return;
   }
   frame.contentWindow?.postMessage(data, location.origin);
