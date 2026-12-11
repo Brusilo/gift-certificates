@@ -91,6 +91,18 @@ const findDesign = (id) => findIn(CONFIG.designs, id, CONFIG.defaultDesign);
 const findTicket = (id) => findIn(CONFIG.tickets, id, CONFIG.defaultTicket);
 const untilText = (d) => d.toLocaleDateString('ru-RU');
 
+// Первый экран: две открытки, одна поверх другой.
+function mountHero() {
+  const back = $('heroBack');
+  const front = $('heroFront');
+  tkMount(back, 'card', { ...findDesign('meadow'), id: 'hero-back', certificateLabel: false });
+  back.firstElementChild.classList.add('no-who');
+  tkFill(back, { amount: fmt(5000) });
+  tkMount(front, 'card', { id: 'hero-front', main: '#011F90', blob: 'blob-pool.jpg' });
+  front.querySelector('.tk-stk-w').textContent = 'впечатления';
+  tkFill(front, { amount: 'Дарите', to: 'Маша', from: 'Петя' });
+}
+
 // Карточка «Кому подарить»: фото, фиолетовая волна, заголовок и подпись
 function fillGiftCard(el, c) {
   el.className = 'gift';

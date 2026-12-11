@@ -803,12 +803,6 @@ dialog .btn{width:100%}
 }
 
 
-/* Макет сертификата на первом экране. */
-.hero-grid .hero-art-current{display:block;position:relative;inset:auto;order:6;width:min(100%,550px);max-width:550px;margin:12px auto 0;padding:0;opacity:1;filter:none;mask-image:none;-webkit-mask-image:none}
-.hero-art-current img{display:block;width:100%;height:auto;border-radius:clamp(16px,3vw,34px);box-shadow:0 12px 32px rgb(13 11 104 / 20%)}
-@media (max-width:620px){
-  .hero-grid .hero-art-current{margin:24px auto 0;max-width:440px}
-}
 #emailPreview .mail{background:#ebedfc;border-radius:24px;padding:16px 12px 24px}
 #emailPreview .mail-card{box-shadow:none}
 .mail-header,.mail-footer{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
