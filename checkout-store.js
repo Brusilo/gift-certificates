@@ -71,11 +71,18 @@ window.CertificateCheckout = (() => {
     return order;
   }
 
-  function save(order, paid = false) {
+  function newOrderNumber() {
+    return String(crypto.getRandomValues(new Uint32Array(1))[0]).padStart(10, '0');
+  }
+
+  function save(order, orderNumber = '') {
     try {
       const value = normalize(order);
       if (!value) return false;
-      if (paid) value.paid = true;
+      if (orderNumber) {
+        value.paid = true;
+        value.orderNumber = orderNumber;
+      }
       sessionStorage.setItem(key, JSON.stringify(value));
       return true;
     } catch { return false; }
@@ -87,7 +94,12 @@ window.CertificateCheckout = (() => {
       if (!value || value.length > 2100000) return null;
       const raw = JSON.parse(value);
       const order = normalize(raw);
-      if (order && raw.paid === true) order.paid = true;
+      if (order && raw.paid === true) {
+        order.paid = true;
+        order.orderNumber = typeof raw.orderNumber === 'string' && /^\d{10}$/.test(raw.orderNumber)
+          ? raw.orderNumber : newOrderNumber();
+        if (order.orderNumber !== raw.orderNumber) save(order, order.orderNumber);
+      }
       return order;
     } catch { return null; }
   }
@@ -100,7 +112,7 @@ window.CertificateCheckout = (() => {
   }
 
   function complete(order) {
-    return save(order, true);
+    return save(order, newOrderNumber());
   }
 
   function demoOrder(source) {
@@ -109,16 +121,17 @@ window.CertificateCheckout = (() => {
       design: 'meadow', custom: null, toName: '', fromName: '',
       message: 'Пусть впереди будет много отличных путешествий!',
       recipientEmail: '', buyerEmail: 'you@example.com', delivery: 'self',
-      when: 'now', sendDate: '', sendTime: '', draft: {}, paid: true
+      when: 'now', sendDate: '', sendTime: '', draft: {}, paid: true,
+      orderNumber: source === 'a' ? '0000000001' : '0000000002'
     };
   }
 
-  function scheduledTime(order) {
+  function scheduledTime(order, compact = false) {
     const date = new Date(order.sendDate + 'T12:00:00Z');
     const dateText = new Intl.DateTimeFormat('ru-RU', {
-      day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
+      day: 'numeric', month: 'long', year: compact ? undefined : 'numeric', timeZone: 'UTC'
     }).format(date);
-    return dateText + ', ' + order.sendTime + ' мск';
+    return dateText + (compact ? ' в ' + order.sendTime : ', ' + order.sendTime + ' мск');
   }
 
   return { save, load, complete, demoOrder, sourceUrl, scheduledTime };

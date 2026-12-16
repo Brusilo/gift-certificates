@@ -45,6 +45,17 @@
   line-height: 1.15;
 }
 
+.success-order {
+  margin-top: 6px;
+  color: #62677C;
+  font-size: 15px;
+}
+
+.success-order strong {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
 .success-delivery {
   margin-top: 12px;
   overflow-wrap: anywhere;

@@ -18,13 +18,20 @@
   const multiple = order.source === 'b' && order.qty > 1;
   const recipient = order.delivery === 'recipient';
   const scheduled = recipient && order.when === 'date';
-  const subject = multiple ? 'Сертификаты' : 'Сертификат';
   document.title = 'Спасибо за покупку! — Туту';
-  byId('deliveryMessage').textContent = subject + (scheduled ? ' придёт на почту' : ' ' + (multiple ? 'отправлены' : 'отправлен') + ' на почту');
-  byId('deliveryEmail').textContent = recipient ? order.recipientEmail : order.buyerEmail;
-  byId('deliveryEnd').textContent = scheduled ? ' ' + store.scheduledTime(order) + '.' : '.';
-  byId('receiptNote').hidden = !recipient;
+  byId('orderNumber').textContent = order.orderNumber;
   const downloadTarget = multiple ? 'сертификаты' : 'сертификат';
+  byId('deliveryMessage').textContent = multiple
+    ? 'Сертификаты будут отправлены на почту'
+    : 'Сертификат будет отправлен на почту';
+  byId('deliveryEmail').textContent = recipient ? order.recipientEmail : order.buyerEmail;
+  if (scheduled) {
+    const time = byId('deliveryTime');
+    time.dateTime = order.sendDate + 'T' + order.sendTime + ':00+03:00';
+    time.textContent = store.scheduledTime(order, true);
+    byId('deliverySchedule').hidden = false;
+  }
+  byId('receiptNote').hidden = !recipient;
   byId('downloadNote').textContent = scheduled
     ? 'Скачать сертификат можно уже сейчас.'
     : 'Также вы можете скачать ' + downloadTarget + ' по кнопке ниже.';
