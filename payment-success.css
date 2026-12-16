@@ -67,22 +67,18 @@
 .success-order {
   margin-bottom: 8px;
   color: #62677C;
-  font-size: 15px;
-  overflow-wrap: anywhere;
+  font-size: 14px;
 }
 
-.success-order strong {
-  font-weight: 500;
+.success-order-number {
+  display: inline-block;
+  margin-inline-start: 4px;
   font-variant-numeric: tabular-nums;
 }
 
 .success-delivery {
   margin-top: 12px;
   overflow-wrap: anywhere;
-}
-
-.success-delivery strong {
-  font-weight: 600;
 }
 
 .success-note {
@@ -117,9 +113,14 @@
   margin-top: 12px;
 }
 
+.success-summary-label,
+.success-summary-total {
+  color: #080A0F;
+}
+
 .success-summary-label {
-  color: #62677C;
-  font-size: 16px;
+  font-size: 18px;
+  font-weight: 500;
 }
 
 .success-summary-total {

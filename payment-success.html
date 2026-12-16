@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="site.css?v=hero-restored-1211">
   <link rel="stylesheet" href="checkout.css?v=payment-success-2">
-  <link rel="stylesheet" href="payment-success.css?v=6">
+  <link rel="stylesheet" href="payment-success.css?v=7">
 </head>
 <body>
   <a class="skip-link" href="#successMain">К содержимому</a>
@@ -46,14 +46,13 @@
   <main class="checkout-container success-main" id="successMain">
     <section class="success-layout" id="successContent" hidden aria-labelledby="successTitle">
       <div class="checkout-card success-card">
-        <p class="success-order">Заказ на Туту&nbsp;<strong id="orderNumber"></strong></p>
+        <p class="success-order"><span>Заказ на Туту</span> <span class="success-order-number">№&nbsp;<span id="orderNumber"></span></span></p>
         <h1 id="successTitle">Спасибо за покупку!</h1>
         <div class="success-delivery">
           <p id="deliveryMessage"></p>
-          <p><strong id="deliveryEmail"></strong></p>
+          <p id="deliveryEmail"></p>
           <p class="success-note" id="deliverySchedule" hidden><time id="deliveryTime"></time></p>
         </div>
-        <p class="success-note" id="receiptNote">Чек придёт на вашу почту.</p>
         <p class="success-note" id="downloadNote">Также вы можете скачать сертификат по кнопке ниже.</p>
         <button class="primary-button success-download" id="downloadCertificate" type="button">
           <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
