@@ -37,7 +37,9 @@
     time.textContent = store.scheduledTime(order, true);
     byId('deliverySchedule').hidden = false;
   }
-  byId('downloadNote').textContent = 'Сохраните PDF, чтобы переслать или распечатать ' + downloadTarget + '.';
+  byId('downloadNote').textContent = recipient
+    ? 'Сертификат также можно скачать и распечатать, чтобы вручить подарок лично.'
+    : 'Можно скачать ' + downloadTarget + ' из письма или по кнопке ниже.';
 
   const button = byId('downloadCertificate');
   const label = byId('downloadLabel');
