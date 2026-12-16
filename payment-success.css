@@ -10,6 +10,32 @@
   background: var(--checkout-bg);
 }
 
+.success-header {
+  background: #fff;
+  box-shadow: 0 1px var(--checkout-line);
+}
+
+.success-header .top-inner {
+  padding-block: 8px;
+}
+
+.success-header .top-nav a {
+  color: var(--checkout-link);
+}
+
+.success-account {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+
+.success-account:hover {
+  background: var(--checkout-lavender);
+}
+
 .success-main {
   flex: 1;
   padding-block: 48px 0;
@@ -22,27 +48,6 @@
   text-align: center;
 }
 
-.success-status {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 12px;
-  font-weight: 600;
-}
-
-.success-icon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  color: #177A50;
-  background: #E1F7EC;
-}
-
-.success-icon svg,
 .success-download svg {
   fill: none;
   stroke: currentColor;
@@ -97,6 +102,16 @@
 }
 
 @media (max-width: 720px) {
+  .success-header .menu-btn {
+    background: var(--checkout-lavender);
+    color: var(--checkout-link);
+  }
+
+  .success-header.is-menu-open .top-nav {
+    border-top-color: var(--checkout-line);
+  }
+
+
   .success-main,
   .success-page .checkout-footer { width: calc(100% - 32px); }
   .success-main { padding-top: 32px; }

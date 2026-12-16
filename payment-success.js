@@ -15,7 +15,7 @@
     return;
   }
 
-  const multiple = order.qty > 1;
+  const multiple = order.source === 'b' && order.qty > 1;
   const recipient = order.delivery === 'recipient';
   const scheduled = recipient && order.when === 'date';
   const subject = multiple ? 'Сертификаты' : 'Сертификат';
