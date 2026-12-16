@@ -17,7 +17,7 @@
   const sourcePage = source === 'a' ? 'index.html' : 'index-b.html';
   const sourceLink = (path) => {
     const url = new URL(path, location.href);
-    url.searchParams.set('v', 'payment-success-1');
+    url.searchParams.set('v', 'payment-success-2');
     return url.href;
   };
   document.querySelectorAll('[data-source-link]').forEach((link) => { link.href = sourceLink(sourcePage + '#buy'); });
@@ -139,6 +139,6 @@
       byId('paymentError').hidden = false;
       return;
     }
-    location.assign('payment-success.html?from=' + source + (demo ? '&demo=1' : ''));
+    location.assign('payment-success.html?v=2&from=' + source + (demo ? '&demo=1' : ''));
   });
 })();

@@ -15,12 +15,6 @@ giftCards.forEach((c) => {
 });
 makeRail($('giftRow'));
 
-// Телефон: разделы страницы прячутся в меню под кнопкой в шапке, как на индийском лендинге
-const topBar = document.querySelector('.top');
-const menu = (open) => { topBar.classList.toggle('is-menu-open', open); $('menuBtn').setAttribute('aria-expanded', open); };
-$('menuBtn').addEventListener('click', () => menu(!topBar.classList.contains('is-menu-open')));
-$('topNav').addEventListener('click', (e) => { if (e.target.closest('a')) menu(false); });
-
 // «Как подарить»: блок текста по ширине самой длинной строки, чтобы стоял ровно по центру фигуры,
 // а строки внутри шли по левому краю. Пересчитываем при смене ширины и после загрузки шрифтов
 function fitSteps() {

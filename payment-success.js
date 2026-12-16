@@ -6,7 +6,7 @@
   const order = demo ? store.demoOrder(fallbackSource) : store.load();
   const byId = (id) => document.getElementById(id);
   const source = order?.source || fallbackSource;
-  document.querySelector('[data-home]').href = source === 'b' ? 'index-b.html' : 'index.html';
+  document.querySelector('[data-certificates-link]').href = source === 'b' ? 'index-b.html' : 'index.html';
 
   if (!order?.paid) {
     document.title = 'Заказ не найден — Туту';
@@ -19,13 +19,12 @@
   const recipient = order.delivery === 'recipient';
   const scheduled = recipient && order.when === 'date';
   const subject = multiple ? 'Сертификаты' : 'Сертификат';
-  document.title = 'Оплата прошла успешно — Туту';
-  byId('deliveryMessage').textContent = subject + (scheduled ? ' отправим на почту' : ' ' + (multiple ? 'отправлены' : 'отправлен') + ' на почту');
+  document.title = 'Спасибо за покупку! — Туту';
+  byId('deliveryMessage').textContent = subject + (scheduled ? ' придёт на почту' : ' ' + (multiple ? 'отправлены' : 'отправлен') + ' на почту');
   byId('deliveryEmail').textContent = recipient ? order.recipientEmail : order.buyerEmail;
   byId('deliveryEnd').textContent = scheduled ? ' ' + store.scheduledTime(order) + '.' : '.';
-  byId('downloadNote').textContent = multiple
-    ? 'Также их можно скачать здесь.'
-    : scheduled ? 'Скачать его можно уже сейчас.' : 'Также его можно скачать здесь.';
+  byId('receiptNote').hidden = !recipient;
+  byId('downloadNote').hidden = !scheduled;
 
   const button = byId('downloadCertificate');
   const label = byId('downloadLabel');
