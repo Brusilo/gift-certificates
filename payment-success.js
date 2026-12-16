@@ -7,6 +7,7 @@
   const byId = (id) => document.getElementById(id);
   const source = order?.source || fallbackSource;
   document.querySelector('[data-certificates-link]').href = source === 'b' ? 'index-b.html' : 'index.html';
+  document.querySelector('[data-checkout-step]').href = store.sourceUrl({ source }, false);
 
   if (!order?.paid) {
     document.title = 'Заказ не найден — Туту';
@@ -20,6 +21,11 @@
   const scheduled = recipient && order.when === 'date';
   document.title = 'Спасибо за покупку! — Туту';
   byId('orderNumber').textContent = order.orderNumber;
+  const amount = new Intl.NumberFormat('ru-RU');
+  const quantityForms = { one: 'сертификат', few: 'сертификата', many: 'сертификатов' };
+  const quantityForm = new Intl.PluralRules('ru').select(order.qty);
+  byId('orderTotal').textContent = amount.format(order.amount * order.qty) + ' ₽';
+  byId('orderCount').textContent = order.qty + ' ' + quantityForms[quantityForm];
   const downloadTarget = multiple ? 'сертификаты' : 'сертификат';
   byId('deliveryMessage').textContent = multiple
     ? 'Сертификаты будут отправлены на почту'
@@ -31,7 +37,6 @@
     time.textContent = store.scheduledTime(order, true);
     byId('deliverySchedule').hidden = false;
   }
-  byId('receiptNote').hidden = !recipient;
   byId('downloadNote').textContent = scheduled
     ? 'Скачать сертификат можно уже сейчас.'
     : 'Также вы можете скачать ' + downloadTarget + ' по кнопке ниже.';
@@ -54,5 +59,6 @@
       label.textContent = buttonText;
     }
   });
+  byId('successSteps').hidden = false;
   byId('successContent').hidden = false;
 })();

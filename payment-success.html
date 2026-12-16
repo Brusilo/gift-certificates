@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="site.css?v=hero-restored-1211">
   <link rel="stylesheet" href="checkout.css?v=payment-success-2">
-  <link rel="stylesheet" href="payment-success.css?v=5">
+  <link rel="stylesheet" href="payment-success.css?v=6">
 </head>
 <body>
   <a class="skip-link" href="#successMain">К содержимому</a>
@@ -26,22 +26,46 @@
     </div>
   </header>
 
+  <nav class="checkout-breadcrumbs success-breadcrumbs" id="successSteps" aria-label="Шаги оформления" hidden>
+    <ol class="checkout-container breadcrumb-list">
+      <li>
+        <a href="index.html#buy" data-checkout-step><span class="step-full">Подарочные сертификаты</span><span class="step-short">Сертификаты</span></a>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </li>
+      <li>
+        <span class="step-full">Проверка и оплата</span><span class="step-short">Оплата</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </li>
+      <li aria-current="step">
+        <svg class="step-walk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.8" cy="4.3" r="1.7" fill="currentColor" stroke="none"/><path d="m6 11 3.2-3.1 3-.1 2.9 3.8 3.8.8m-7.1-4.3-.9 6.1 3.4 3.1 1 4M10.9 14l-2 4.1-3.8 3"/></svg>
+        Готово!
+      </li>
+    </ol>
+  </nav>
+
   <main class="checkout-container success-main" id="successMain">
-    <section class="checkout-card success-card" id="successContent" hidden aria-labelledby="successTitle">
-      <h1 id="successTitle">Спасибо за покупку!</h1>
-      <p class="success-order">Заказ №&nbsp;<strong id="orderNumber"></strong></p>
-      <div class="success-delivery">
-        <p id="deliveryMessage"></p>
-        <p><strong id="deliveryEmail"></strong></p>
-        <p class="success-note" id="deliverySchedule" hidden><time id="deliveryTime"></time></p>
+    <section class="success-layout" id="successContent" hidden aria-labelledby="successTitle">
+      <div class="checkout-card success-card">
+        <p class="success-order">Заказ на Туту&nbsp;<strong id="orderNumber"></strong></p>
+        <h1 id="successTitle">Спасибо за покупку!</h1>
+        <div class="success-delivery">
+          <p id="deliveryMessage"></p>
+          <p><strong id="deliveryEmail"></strong></p>
+          <p class="success-note" id="deliverySchedule" hidden><time id="deliveryTime"></time></p>
+        </div>
+        <p class="success-note" id="receiptNote">Чек придёт на вашу почту.</p>
+        <p class="success-note" id="downloadNote">Также вы можете скачать сертификат по кнопке ниже.</p>
+        <button class="primary-button success-download" id="downloadCertificate" type="button">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+          <span id="downloadLabel">Скачать сертификат</span>
+        </button>
+        <p class="payment-error" id="downloadError" role="alert" hidden>Не удалось скачать PDF. Попробуйте ещё раз.</p>
       </div>
-      <p class="success-note" id="receiptNote" hidden>Чек придёт на вашу почту.</p>
-      <p class="success-note" id="downloadNote">Также вы можете скачать сертификат по кнопке ниже.</p>
-      <button class="primary-button success-download" id="downloadCertificate" type="button">
-        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
-        <span id="downloadLabel">Скачать сертификат</span>
-      </button>
-      <p class="payment-error" id="downloadError" role="alert" hidden>Не удалось скачать PDF. Попробуйте ещё раз.</p>
+      <aside class="checkout-card success-summary" aria-label="Сумма заказа">
+        <p class="success-summary-label">Оплачено</p>
+        <p class="success-summary-total" id="orderTotal"></p>
+        <p class="success-note" id="orderCount"></p>
+      </aside>
     </section>
 
     <section class="checkout-card success-card" id="successEmpty" hidden aria-labelledby="emptyTitle">
@@ -63,6 +87,6 @@
   <script src="header-menu.js?v=1"></script>
   <script src="checkout-store.js?v=order-details-1"></script>
   <script src="certificate-download.js?v=1"></script>
-  <script src="payment-success.js?v=5"></script>
+  <script src="payment-success.js?v=6"></script>
 </body>
 </html>
