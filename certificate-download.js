@@ -1,5 +1,5 @@
 // Собираем PDF из существующего шаблона А4. Все данные остаются в текущей вкладке.
-window.downloadGiftCertificates = async (order) => {
+window.renderGiftCertificatePDF = async (order) => {
   const frame = document.createElement('iframe');
   frame.className = 'certificate-export-frame';
   frame.tabIndex = -1;
@@ -36,21 +36,8 @@ window.downloadGiftCertificates = async (order) => {
     const canvas = await template.htmlToImage.toCanvas(sheet, { pixelRatio: 2, preferredFontFormat: 'woff2' });
     const pageImage = canvas.toDataURL('image/jpeg', 0.94);
     const pdf = new template.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
-    const width = pdf.internal.pageSize.getWidth();
-    const height = pdf.internal.pageSize.getHeight();
-    for (let index = 0; index < order.qty; index++) {
-      if (index > 0) pdf.addPage();
-      pdf.addImage(pageImage, 'JPEG', 0, 0, width, height, 'certificate');
-    }
-    const filename = order.qty > 1 ? 'Подарочные сертификаты Туту.pdf' : 'Подарочный сертификат Туту.pdf';
-    const url = URL.createObjectURL(pdf.output('blob'));
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = filename;
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 30000);
+    pdf.addImage(pageImage, 'JPEG', 0, 0, pdf.internal.pageSize.getWidth(), pdf.internal.pageSize.getHeight());
+    return pdf.output('blob');
   } finally {
     frame.remove();
   }

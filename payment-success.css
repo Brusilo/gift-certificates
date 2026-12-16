@@ -86,6 +86,31 @@
   margin-top: 6px;
 }
 
+.success-download-files {
+  margin-top: 12px;
+  font-size: 15px;
+}
+
+.success-download-files summary {
+  width: fit-content;
+  color: var(--checkout-link);
+  cursor: pointer;
+}
+
+.success-download-files ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.success-download-files a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .success-support {
   margin-top: 14px;
   color: #62677C;

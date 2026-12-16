@@ -45,12 +45,46 @@
   const label = byId('downloadLabel');
   const buttonText = 'Скачать ' + downloadTarget;
   label.textContent = buttonText;
+  const filename = 'Подарочный сертификат Туту';
+  let fileUrl;
+
+  function downloadLink(suffix = '') {
+    const link = document.createElement('a');
+    link.href = fileUrl;
+    link.download = filename + suffix + '.pdf';
+    return link;
+  }
+
   button.addEventListener('click', async () => {
     button.disabled = true;
-    label.textContent = 'Готовим PDF…';
+    label.textContent = multiple ? 'Готовим файлы…' : 'Готовим PDF…';
     byId('downloadError').hidden = true;
     try {
-      await window.downloadGiftCertificates(order);
+      fileUrl ||= URL.createObjectURL(await window.renderGiftCertificatePDF(order));
+      if (multiple) {
+        // Сертификаты заказа используют одну открытку и один демонстрационный шаблон.
+        const items = Array.from({ length: order.qty }, (_, index) => {
+          const number = index + 1;
+          const link = downloadLink(' ' + String(number).padStart(2, '0'));
+          link.textContent = 'Сертификат ' + number;
+          const item = document.createElement('li');
+          item.append(link);
+          return item;
+        });
+        byId('downloadFileList').replaceChildren(...items);
+        // Не отправляем весь большой заказ одним всплеском запросов к браузеру.
+        const batchSize = 8;
+        for (let start = 0; start < items.length; start += batchSize) {
+          if (start > 0) await new Promise(resolve => setTimeout(resolve, 1150));
+          for (const item of items.slice(start, start + batchSize)) item.firstElementChild.click();
+        }
+        byId('downloadFiles').hidden = false;
+      } else {
+        const link = downloadLink();
+        document.body.append(link);
+        link.click();
+        link.remove();
+      }
     } catch (error) {
       console.error('Ошибка сборки PDF сертификата', error);
       byId('downloadError').hidden = false;

@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="site.css?v=hero-restored-1211">
   <link rel="stylesheet" href="checkout.css?v=payment-success-2">
-  <link rel="stylesheet" href="payment-success.css?v=8">
+  <link rel="stylesheet" href="payment-success.css?v=10">
 </head>
 <body>
   <a class="skip-link" href="#successMain">К содержимому</a>
@@ -57,6 +57,10 @@
           <span id="downloadLabel">Скачать сертификат</span>
         </button>
         <p class="payment-error" id="downloadError" role="alert" hidden>Не удалось скачать PDF. Попробуйте ещё раз.</p>
+        <details class="success-download-files" id="downloadFiles" hidden>
+          <summary>Скачать файлы по отдельности</summary>
+          <ul id="downloadFileList"></ul>
+        </details>
         <p class="success-support">Нужна помощь? <a href="https://www.tutu.ru/feedback.php" target="_blank" rel="noopener noreferrer">Напишите в поддержку</a>.</p>
       </div>
       <aside class="checkout-card success-summary" aria-label="Сумма заказа">
@@ -84,7 +88,7 @@
 
   <script src="header-menu.js?v=1"></script>
   <script src="checkout-store.js?v=order-details-1"></script>
-  <script src="certificate-download.js?v=1"></script>
-  <script src="payment-success.js?v=9"></script>
+  <script src="certificate-download.js?v=2"></script>
+  <script src="payment-success.js?v=10"></script>
 </body>
 </html>
