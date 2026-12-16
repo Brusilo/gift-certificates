@@ -24,11 +24,14 @@
   byId('deliveryEmail').textContent = recipient ? order.recipientEmail : order.buyerEmail;
   byId('deliveryEnd').textContent = scheduled ? ' ' + store.scheduledTime(order) + '.' : '.';
   byId('receiptNote').hidden = !recipient;
-  byId('downloadNote').hidden = !scheduled;
+  const downloadTarget = multiple ? 'сертификаты' : 'сертификат';
+  byId('downloadNote').textContent = scheduled
+    ? 'Скачать сертификат можно уже сейчас.'
+    : 'Также вы можете скачать ' + downloadTarget + ' по кнопке ниже.';
 
   const button = byId('downloadCertificate');
   const label = byId('downloadLabel');
-  const buttonText = multiple ? 'Скачать сертификаты' : 'Скачать сертификат';
+  const buttonText = 'Скачать ' + downloadTarget;
   label.textContent = buttonText;
   button.addEventListener('click', async () => {
     button.disabled = true;

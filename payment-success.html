@@ -10,19 +10,19 @@
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="site.css?v=hero-restored-1211">
   <link rel="stylesheet" href="checkout.css?v=payment-success-2">
-  <link rel="stylesheet" href="payment-success.css?v=3">
+  <link rel="stylesheet" href="payment-success.css?v=4">
 </head>
 <body>
   <a class="skip-link" href="#successMain">К содержимому</a>
-  <header class="top success-header">
-    <div class="container top-inner">
-      <a href="https://www.tutu.ru/" aria-label="Туту — главная страница"><img class="success-logo" src="assets/checkout/logo-tutu.svg" width="127" height="48" alt="Туту"></a>
+  <header class="top checkout-header success-header">
+    <div class="checkout-container header-inner">
+      <a href="https://www.tutu.ru/" class="checkout-home" aria-label="Туту — главная страница"><img src="assets/checkout/logo-tutu.svg" width="127" height="48" alt="Туту"></a>
       <nav class="top-nav" id="topNav" aria-label="Навигация по сайту">
         <a href="index.html" data-certificates-link>Подарочные сертификаты</a>
         <a href="https://www.tutu.ru/2read/">Справочная</a>
       </nav>
       <button type="button" class="menu-btn" id="menuBtn" aria-label="Меню" aria-expanded="false" aria-controls="topNav"><svg class="menu-lines" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="menu-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      <a class="success-account" href="https://id.tutu.ru/" aria-label="Войти в профиль Туту"><img src="assets/checkout/account.svg" width="32" height="32" alt=""></a>
+      <a class="account-icon" href="https://id.tutu.ru/" aria-label="Войти в профиль Туту"><img src="assets/checkout/account.svg" width="32" height="32" alt=""></a>
     </div>
   </header>
 
@@ -31,7 +31,7 @@
       <h1 id="successTitle">Спасибо за покупку!</h1>
       <p class="success-delivery"><span id="deliveryMessage"></span> <strong id="deliveryEmail"></strong><span id="deliveryEnd">.</span></p>
       <p class="success-note" id="receiptNote" hidden>Чек придёт на вашу почту.</p>
-      <p class="success-note" id="downloadNote" hidden>Скачать сертификат можно уже сейчас.</p>
+      <p class="success-note" id="downloadNote">Также вы можете скачать сертификат по кнопке ниже.</p>
       <button class="primary-button success-download" id="downloadCertificate" type="button">
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
         <span id="downloadLabel">Скачать сертификат</span>
@@ -58,6 +58,6 @@
   <script src="header-menu.js?v=1"></script>
   <script src="checkout-store.js?v=payment-success-1"></script>
   <script src="certificate-download.js?v=1"></script>
-  <script src="payment-success.js?v=3"></script>
+  <script src="payment-success.js?v=4"></script>
 </body>
 </html>
