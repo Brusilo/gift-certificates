@@ -38,8 +38,8 @@
     byId('deliverySchedule').hidden = false;
   }
   byId('downloadNote').textContent = recipient
-    ? 'Сертификат также можно скачать и распечатать, чтобы вручить подарок лично.'
-    : 'Можно скачать ' + downloadTarget + ' из письма или по кнопке ниже.';
+    ? 'Вы также можете скачать сертификат, чтобы подарить получателю лично.'
+    : 'Вы можете скачать ' + downloadTarget + ' из письма или по кнопке ниже.';
 
   const button = byId('downloadCertificate');
   const label = byId('downloadLabel');
