@@ -11,21 +11,13 @@
     return value + ' ' + (last === 1 && lastTwo !== 11 ? 'сертификат' : last >= 2 && last <= 4 && (lastTwo < 12 || lastTwo > 14) ? 'сертификата' : 'сертификатов');
   };
 
-  // The explicit demo URL is for design review; it never replaces the customer's saved order.
-  const demoOrder = {
-    version: 1, source: fallbackSource, amount: 1000, qty: fallbackSource === 'a' ? 1 : 3,
-    design: 'meadow', custom: null, toName: '', fromName: '',
-    message: 'Пусть впереди будет много отличных путешествий!',
-    recipientEmail: '', buyerEmail: 'you@example.com', delivery: 'self',
-    when: 'now', sendDate: '', sendTime: '', draft: {}
-  };
   const store = window.CertificateCheckout;
-  const order = demo ? demoOrder : store?.load();
+  const order = demo ? store.demoOrder(fallbackSource) : store.load();
   const source = order?.source || fallbackSource;
   const sourcePage = source === 'a' ? 'index.html' : 'index-b.html';
   const sourceLink = (path) => {
     const url = new URL(path, location.href);
-    url.searchParams.set('v', 'checkout-spacing-2');
+    url.searchParams.set('v', 'payment-success-1');
     return url.href;
   };
   document.querySelectorAll('[data-source-link]').forEach((link) => { link.href = sourceLink(sourcePage + '#buy'); });
@@ -62,15 +54,9 @@
   byId('greetingText').classList.toggle('is-empty', !order.message);
   byId('sameGreeting').hidden = order.qty === 1 || !order.message;
 
-  function deliveryTime() {
-    if (!recipient || order.when !== 'date') return 'Сразу после оплаты';
-    const date = new Date(order.sendDate + 'T12:00:00');
-    if (Number.isNaN(date.getTime())) return 'В выбранный день';
-    const dateText = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
-    return dateText + ', ' + (order.sendTime || '09:00') + ' мск';
-  }
   byId('deliveryLead').textContent = recipient ? 'На почту получателя' : 'На вашу почту';
-  byId('deliveryTime').textContent = deliveryTime();
+  byId('deliveryTime').textContent = recipient && order.when === 'date'
+    ? store.scheduledTime(order) : 'Сразу после оплаты';
 
   byId('orderQuantity').textContent = String(order.qty);
   byId('nominalLabel').textContent = order.qty > 1 ? 'Номинал каждого' : 'Номинал';
@@ -90,9 +76,9 @@
   byId('detailTotal').textContent = money(total);
 
   const methods = {
-    wallet: { name: 'Туту Кошелёк', button: 'Пополнить и оплатить', caption: 'Пополнение через СБП', icon: 'sbp' },
-    sbp: { name: 'СБП', button: 'Оплатить', caption: 'Через приложение вашего банка', icon: 'sbp' },
-    card: { name: 'Банковская карта РФ', button: 'Оплатить', caption: 'Банковская карта РФ', icon: 'bank-card' },
+    wallet: { button: 'Пополнить и оплатить', caption: 'Пополнение через СБП', icon: 'sbp' },
+    sbp: { button: 'Оплатить', caption: 'Через приложение вашего банка', icon: 'sbp' },
+    card: { button: 'Оплатить', caption: 'Банковская карта РФ', icon: 'bank-card' },
   };
   const selectedMethod = () => document.querySelector('input[name="payment"]:checked')?.value || 'wallet';
   function updatePayment() {
@@ -115,6 +101,11 @@
   if (buyerForm) {
     const fields = buyerForm.elements;
     fields.email.value = order.buyerEmail;
+    if (demo) {
+      fields['given-name'].value = 'Иван';
+      fields['family-name'].value = 'Иванов';
+      fields.tel.value = '+7 900 000-00-00';
+    }
     function updateBuyer() {
       for (const name of ['given-name', 'family-name']) {
         const input = fields[name];
@@ -144,17 +135,10 @@
 
   byId('checkoutPay').addEventListener('click', () => {
     if (buyerForm && !buyerForm.reportValidity()) return;
-    byId('dialogOrder').textContent = quantity + ' по ' + money(order.amount);
-    byId('dialogMethod').textContent = methods[selectedMethod()].name;
-    byId('dialogTotal').textContent = money(total);
-    byId('paymentDialog').showModal();
-  });
-  const closePayment = () => byId('paymentDialog').close();
-  byId('closePaymentDialog').addEventListener('click', closePayment);
-  byId('returnToOrder').addEventListener('click', closePayment);
-  byId('paymentDialog').addEventListener('click', (event) => {
-    if (event.target !== byId('paymentDialog')) return;
-    const rect = byId('paymentDialog').getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closePayment();
+    if (!demo && !store.complete(order)) {
+      byId('paymentError').hidden = false;
+      return;
+    }
+    location.assign('payment-success.html?from=' + source + (demo ? '&demo=1' : ''));
   });
 })();

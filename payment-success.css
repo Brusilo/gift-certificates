@@ -1,0 +1,90 @@
+.success-page {
+  scrollbar-gutter: auto;
+}
+
+.success-main {
+  padding-block: 72px 64px;
+}
+
+.success-card {
+  width: min(100%, 560px);
+  margin-inline: auto;
+  padding: 48px;
+  text-align: center;
+}
+
+.success-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 24px;
+  border-radius: 50%;
+  color: #177A50;
+  background: #E1F7EC;
+}
+
+.success-icon svg,
+.success-download svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.success-card h1 {
+  font-size: 32px;
+  line-height: 1.15;
+}
+
+.success-delivery {
+  margin-top: 16px;
+  overflow-wrap: anywhere;
+}
+
+.success-delivery strong {
+  font-weight: 600;
+}
+
+.success-note {
+  margin-top: 8px;
+  color: #62677C;
+}
+
+.success-download {
+  min-height: 56px;
+  margin-top: 28px;
+  gap: 10px;
+  padding: 14px 18px;
+  font-size: 18px;
+}
+
+.success-download:disabled {
+  opacity: .7;
+}
+
+.success-card .payment-error {
+  margin-top: 12px;
+}
+
+.certificate-export-frame {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  width: 794px;
+  height: 1124px;
+  border: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 650px) {
+  .success-main { padding-block: 32px; }
+  .success-card { padding: 30px 22px; border-radius: 24px; }
+  .success-card h1 { font-size: 28px; }
+}
+
+@media (max-width: 360px) {
+  .success-card h1 { font-size: 24px; }
+  .success-download { font-size: 16px; }
+}

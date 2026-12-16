@@ -71,10 +71,11 @@ window.CertificateCheckout = (() => {
     return order;
   }
 
-  function save(order) {
+  function save(order, paid = false) {
     try {
       const value = normalize(order);
       if (!value) return false;
+      if (paid) value.paid = true;
       sessionStorage.setItem(key, JSON.stringify(value));
       return true;
     } catch { return false; }
@@ -84,7 +85,10 @@ window.CertificateCheckout = (() => {
     try {
       const value = sessionStorage.getItem(key);
       if (!value || value.length > 2100000) return null;
-      return normalize(JSON.parse(value));
+      const raw = JSON.parse(value);
+      const order = normalize(raw);
+      if (order && raw.paid === true) order.paid = true;
+      return order;
     } catch { return null; }
   }
 
@@ -95,5 +99,27 @@ window.CertificateCheckout = (() => {
     return (order?.source === 'b' ? 'index-b.html' : 'index.html') + (query.length ? '?' + query.join('&') : '') + '#buy';
   }
 
-  return { save, load, sourceUrl };
+  function complete(order) {
+    return save(order, true);
+  }
+
+  function demoOrder(source) {
+    return {
+      version: 1, source, amount: 1000, qty: source === 'a' ? 1 : 3,
+      design: 'meadow', custom: null, toName: '', fromName: '',
+      message: 'Пусть впереди будет много отличных путешествий!',
+      recipientEmail: '', buyerEmail: 'you@example.com', delivery: 'self',
+      when: 'now', sendDate: '', sendTime: '', draft: {}, paid: true
+    };
+  }
+
+  function scheduledTime(order) {
+    const date = new Date(order.sendDate + 'T12:00:00Z');
+    const dateText = new Intl.DateTimeFormat('ru-RU', {
+      day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
+    }).format(date);
+    return dateText + ', ' + order.sendTime + ' мск';
+  }
+
+  return { save, load, complete, demoOrder, sourceUrl, scheduledTime };
 })();

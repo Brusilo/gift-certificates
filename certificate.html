@@ -139,7 +139,8 @@ function renderCert(c) {
   });
   // Поздравление по умолчанию подходит к любому поводу. Больше 200 знаков не бывает, как в форме.
   // Длиннее 90 знаков мельче, как в макете
-  $('wish').textContent = nbsp((c.msg || 'Пусть впереди будет много отличных путешествий!').slice(0, 200));
+  $('wish').hidden = c.export && !c.msg;
+  $('wish').textContent = nbsp((c.msg || (c.export ? '' : 'Пусть впереди будет много отличных путешествий!')).slice(0, 200));
   $('wish').classList.toggle('is-long', $('wish').textContent.length > 90);
   if (ready) fit();
 }

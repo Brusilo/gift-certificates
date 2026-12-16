@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru" class="success-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Оплата сертификата — Туту</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="checkout.css?v=payment-success-1">
+  <link rel="stylesheet" href="payment-success.css?v=1">
+</head>
+<body>
+  <a class="skip-link" href="#successMain">К содержимому</a>
+  <header class="checkout-header">
+    <div class="checkout-container header-inner">
+      <a href="index.html" class="checkout-home" data-home aria-label="Туту — подарочные сертификаты"><img src="assets/checkout/logo-tutu.svg" width="127" height="48" alt="Туту"></a>
+      <span class="account-icon" aria-hidden="true"><img src="assets/checkout/account.svg" width="32" height="32" alt=""></span>
+    </div>
+  </header>
+
+  <main class="checkout-container success-main" id="successMain">
+    <section class="checkout-card success-card" id="successContent" hidden aria-labelledby="successTitle">
+      <span class="success-icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32"><path d="m8 16 5.5 5.5L24 11"/></svg></span>
+      <h1 id="successTitle">Оплата прошла успешно</h1>
+      <p class="success-delivery"><span id="deliveryMessage"></span> <strong id="deliveryEmail"></strong><span id="deliveryEnd">.</span></p>
+      <p class="success-note" id="downloadNote">Сертификат также можно скачать здесь.</p>
+      <button class="primary-button success-download" id="downloadCertificate" type="button">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+        <span id="downloadLabel">Скачать сертификат</span>
+      </button>
+      <p class="payment-error" id="downloadError" role="alert" hidden>Не удалось скачать PDF. Попробуйте ещё раз.</p>
+    </section>
+
+    <section class="checkout-card success-card" id="successEmpty" hidden aria-labelledby="emptyTitle">
+      <h1 id="emptyTitle">Заказ не найден</h1>
+      <p class="success-note">Выберите сертификат и оформите заказ на лендинге.</p>
+      <a class="primary-button success-download" href="index.html#buy" id="startOrder">К оформлению сертификата</a>
+    </section>
+    <noscript>
+      <section class="checkout-card success-card"><h1>Включите JavaScript</h1><p class="success-note">Он нужен, чтобы показать данные заказа и скачать сертификат.</p></section>
+    </noscript>
+  </main>
+
+  <script src="checkout-store.js?v=payment-success-1"></script>
+  <script src="certificate-download.js?v=1"></script>
+  <script src="payment-success.js?v=1"></script>
+</body>
+</html>

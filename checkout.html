@@ -12,7 +12,7 @@
   <link rel="preload" href="fonts/tutu_sans_regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/tutu_sans_demibold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="ticket.css?v=figma-shape-33">
-  <link rel="stylesheet" href="checkout.css?v=buyer-fields-2">
+  <link rel="stylesheet" href="checkout.css?v=payment-success-1">
 </head>
 <body>
   <a class="skip-link" href="#checkoutMain">К содержимому</a>
@@ -137,6 +137,7 @@
             <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.4;">Нажимая кнопку оплаты, вы соглашаетесь с <a href="https://www.tutu.ru/2read/legal_information/sertificat/" target="_blank" rel="noopener noreferrer">Правилами приобретения и использования сертификатов</a>.</p>
             <p class="payment-caption" id="paymentCaption"><img id="paymentCaptionIcon" src="assets/checkout/sbp.svg" width="24" height="24" alt=""><span id="paymentCaptionText">Пополнение через СБП</span></p>
           </section>
+          <p id="paymentError" class="payment-error" role="alert" hidden>Не удалось сохранить данные заказа. Попробуйте ещё раз.</p>
           <p class="prototype-note">Прототип: деньги не списываются.</p>
         </aside>
       </div>
@@ -150,19 +151,10 @@
     <a href="https://www.tutu.ru/2read/poezda/gift_sertificat/" target="_blank" rel="noopener noreferrer">Условия использования сертификатов</a>
   </footer>
 
-  <dialog class="payment-dialog" id="paymentDialog" aria-labelledby="paymentDialogTitle" aria-describedby="paymentDialogText">
-    <button class="dialog-close" type="button" id="closePaymentDialog" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
-    <span class="dialog-payment-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="19" rx="4"/><path d="M3 13h26M8 20h6"/></svg></span>
-    <h2 id="paymentDialogTitle">Переход к оплате</h2>
-    <p id="paymentDialogText">Это прототип. Оплата и отправка сертификатов пока не подключены.</p>
-    <dl class="dialog-summary"><div><dt>Заказ</dt><dd id="dialogOrder"></dd></div><div><dt>Способ оплаты</dt><dd id="dialogMethod"></dd></div><div><dt>К оплате</dt><dd id="dialogTotal"></dd></div></dl>
-    <button type="button" class="primary-button" id="returnToOrder">Вернуться к заказу</button>
-  </dialog>
-
   <script src="ticket.js?v=conditions-1"></script>
   <script src="shared.js?v=conditions-1"></script>
   <script src="certificate-design.js?v=photo-crops-1"></script>
-  <script src="checkout-store.js?v=single-a"></script>
-  <script src="checkout.js?v=no-bonus"></script>
+  <script src="checkout-store.js?v=payment-success-1"></script>
+  <script src="checkout.js?v=payment-success-1"></script>
 </body>
 </html>
