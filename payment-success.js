@@ -20,7 +20,7 @@
   const recipient = order.delivery === 'recipient';
   const scheduled = recipient && order.when === 'date';
   document.title = 'Спасибо за покупку! — Туту';
-  byId('orderNumber').textContent = order.orderNumber;
+  byId('orderNumber').textContent = 'TUTU' + order.orderNumber;
   const amount = new Intl.NumberFormat('ru-RU');
   const quantityForms = { one: 'сертификат', few: 'сертификата', many: 'сертификатов' };
   const quantityForm = new Intl.PluralRules('ru').select(order.qty);
@@ -37,9 +37,7 @@
     time.textContent = store.scheduledTime(order, true);
     byId('deliverySchedule').hidden = false;
   }
-  byId('downloadNote').textContent = scheduled
-    ? 'Скачать сертификат можно уже сейчас.'
-    : 'Также вы можете скачать ' + downloadTarget + ' по кнопке ниже.';
+  byId('downloadNote').textContent = 'Сохраните PDF, чтобы переслать или распечатать ' + downloadTarget + '.';
 
   const button = byId('downloadCertificate');
   const label = byId('downloadLabel');

@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="site.css?v=hero-restored-1211">
   <link rel="stylesheet" href="checkout.css?v=payment-success-2">
-  <link rel="stylesheet" href="payment-success.css?v=7">
+  <link rel="stylesheet" href="payment-success.css?v=8">
 </head>
 <body>
   <a class="skip-link" href="#successMain">К содержимому</a>
@@ -46,19 +46,18 @@
   <main class="checkout-container success-main" id="successMain">
     <section class="success-layout" id="successContent" hidden aria-labelledby="successTitle">
       <div class="checkout-card success-card">
-        <p class="success-order"><span>Заказ на Туту</span> <span class="success-order-number">№&nbsp;<span id="orderNumber"></span></span></p>
+        <p class="success-order"><span>Заказ на Туту</span> <span class="success-order-number" id="orderNumber"></span></p>
         <h1 id="successTitle">Спасибо за покупку!</h1>
-        <div class="success-delivery">
-          <p id="deliveryMessage"></p>
-          <p id="deliveryEmail"></p>
-          <p class="success-note" id="deliverySchedule" hidden><time id="deliveryTime"></time></p>
+        <div class="success-copy">
+          <p><span id="deliveryMessage"></span> <span id="deliveryEmail"></span><span id="deliverySchedule" hidden> <time id="deliveryTime"></time></span>.</p>
+          <p id="downloadNote">Сохраните PDF, чтобы переслать или распечатать сертификат.</p>
         </div>
-        <p class="success-note" id="downloadNote">Также вы можете скачать сертификат по кнопке ниже.</p>
         <button class="primary-button success-download" id="downloadCertificate" type="button">
           <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
           <span id="downloadLabel">Скачать сертификат</span>
         </button>
         <p class="payment-error" id="downloadError" role="alert" hidden>Не удалось скачать PDF. Попробуйте ещё раз.</p>
+        <p class="success-support">Нужна помощь? <a href="https://www.tutu.ru/feedback.php" target="_blank" rel="noopener noreferrer">Напишите в поддержку</a>.</p>
       </div>
       <aside class="checkout-card success-summary" aria-label="Сумма заказа">
         <p class="success-summary-label">Оплачено</p>
@@ -86,6 +85,6 @@
   <script src="header-menu.js?v=1"></script>
   <script src="checkout-store.js?v=order-details-1"></script>
   <script src="certificate-download.js?v=1"></script>
-  <script src="payment-success.js?v=6"></script>
+  <script src="payment-success.js?v=8"></script>
 </body>
 </html>

@@ -76,9 +76,25 @@
   font-variant-numeric: tabular-nums;
 }
 
-.success-delivery {
+.success-copy {
   margin-top: 12px;
+  font-size: 16px;
   overflow-wrap: anywhere;
+}
+
+.success-copy p + p {
+  margin-top: 6px;
+}
+
+.success-support {
+  margin-top: 14px;
+  color: #62677C;
+  font-size: 15px;
+}
+
+.success-support a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .success-note {
